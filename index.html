@@ -232,59 +232,6 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 .journal-day-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .journal-mini-day small{display:block;font:9px/1.1 'Caveat','Comic Sans MS',cursive;white-space:normal;overflow:hidden;max-height:23px;color:#514538}
 .journal-mini-day{min-width:0}
-</style><style id="journal-canvas-styles">
-.journal-canvas-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
-.journal-tool-button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--orange,#f36b32);background:#fffaf1;color:#171411!important;padding:9px 13px;font:700 10px 'DM Mono',monospace;letter-spacing:.08em;cursor:pointer;opacity:1}
-.journal-canvas-hint{font:10px 'DM Mono',monospace;color:#24211e!important;flex:1 1 180px;opacity:1}
-.journal-canvas{position:relative;min-height:270px;padding:18px;background:#f5ecdc;color:#342a27;border:1px solid #c9b99e;outline:none;font:16px/1.65 Georgia,serif;white-space:pre-wrap;overflow:hidden;touch-action:pan-y}
-.journal-canvas:empty:before{content:attr(data-placeholder);color:#9c8f7f;pointer-events:none}
-.journal-canvas:focus{border-color:#e66b36;box-shadow:0 0 0 2px #e66b3622}
-.journal-canvas p{margin:0 0 10px}
-.journal-canvas .journal-sticker-inline{display:inline-block;font-size:1.55em;vertical-align:middle;line-height:1.2}
-.journal-canvas .journal-photo-wrap{position:absolute;width:42%;max-width:75%;z-index:2;cursor:move;touch-action:none}
-.journal-canvas .journal-photo-object{display:block;width:100%;max-height:220px;object-fit:cover;user-select:none;border:4px solid #fffaf1;box-shadow:2px 4px 12px #382a2833;pointer-events:none;clip-path:var(--photo-cutout,none)}
-.journal-canvas .journal-photo-wrap[data-shape="circle"],.journal-canvas .journal-photo-wrap[data-shape="oval"]{background:transparent}
-.journal-canvas .journal-photo-wrap[data-shape="polaroid"]{padding:7px 7px 22px;background:#fffaf1;box-shadow:2px 4px 12px #382a2833}
-.journal-canvas .journal-photo-wrap[data-shape="torn"]{filter:drop-shadow(2px 4px 4px #382a2833)}
-.journal-canvas .journal-photo-wrap.is-active{outline:2px dashed #e66b36;outline-offset:4px}
-.journal-photo-shape-circle{clip-path:circle(49% at 50% 50%)}
-.journal-photo-shape-oval{clip-path:ellipse(49% 43% at 50% 50%)}
-.journal-photo-shape-heart{clip-path:path("M 50 90 C 40 80 0 55 0 27 C 0 -5 40 -5 50 22 C 60 -5 100 -5 100 27 C 100 55 60 80 50 90 Z")}
-.journal-photo-shape-star{clip-path:polygon(50% 0%,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%)}
-.journal-photo-shape-blob{clip-path:polygon(50% 0%,68% 5%,83% 18%,100% 38%,93% 61%,80% 82%,58% 100%,34% 94%,13% 82%,0% 58%,8% 32%,25% 10%)}
-.journal-photo-shape-torn{clip-path:polygon(0 3%,8% 0,16% 3%,24% 0,32% 3%,40% 0,48% 3%,56% 0,64% 3%,72% 0,80% 3%,88% 0,96% 3%,100% 0,97% 12%,100% 24%,97% 36%,100% 48%,97% 60%,100% 72%,97% 84%,100% 96%,92% 100%,84% 97%,76% 100%,68% 97%,60% 100%,52% 97%,44% 100%,36% 97%,28% 100%,20% 97%,12% 100%,4% 97%,0 88%,3% 76%,0 64%,3% 52%,0 40%,3% 28%,0 16%)}
-.journal-photo-shape-soft{border-radius:22%}
-.journal-photo-shape-polaroid{clip-path:none}
-.journal-canvas .journal-photo-object.is-active{outline:2px dashed #e66b36;outline-offset:3px}
-.journal-canvas .journal-photo-resize{position:absolute;width:16px;height:16px;right:-7px;bottom:-7px;background:#e66b36;border:2px solid #fff;border-radius:50%;cursor:nwse-resize;z-index:5}
-.journal-inline-emoji{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#292725;margin-bottom:10px}
-.journal-inline-emoji button{border:1px solid #6b5b4c;background:#39332d;padding:7px;font-size:20px;cursor:pointer}
-.journal-custom-emoji-input{max-width:180px;margin-top:8px}
-.journal-tool-button:disabled{color:#77716a!important;background:#eee7dc;border-color:#c9bba8;opacity:1;cursor:not-allowed}
-.journal-tool-button:focus-visible{outline:2px solid #171411;outline-offset:3px}
-@media(max-width:600px){.journal-canvas{min-height:240px;padding:13px}.journal-canvas-hint{font-size:9px}}
-</style><style id="journal-inline-day-styles">
-.journal-inline-tools{margin:14px 0 10px}
-.journal-inline-controls{margin-top:16px}
-.journal-day{cursor:text;min-height:clamp(100px,13vw,170px)}
-.journal-day-content{display:block;min-height:54px;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;font:600 clamp(10px,1.15vw,14px)/1.25 'Caveat','Comic Sans MS',cursive;color:#29251f;position:relative;z-index:1}
-.journal-day-content:empty:after{content:"";display:block}
-.journal-day-content:focus{outline:1px dashed #df7548;outline-offset:2px;background:#fff9e9}.journal-day-content[contenteditable="true"]{cursor:text;user-select:text}
-.journal-day-content .journal-sticker-inline{font-size:1.45em;vertical-align:middle}
-.journal-day-photo{display:inline-block;position:relative;max-width:100%;margin:3px;vertical-align:middle;cursor:pointer}
-.journal-day-photo img{display:block;width:100%;max-width:95px;max-height:95px;object-fit:cover;pointer-events:none}
-.journal-day-photo[data-shape="circle"] img{clip-path:circle(49%)}
-.journal-day-photo[data-shape="oval"] img{clip-path:ellipse(49% 40%)}
-.journal-day-photo[data-shape="heart"] img{clip-path:polygon(50% 0%,61% 12%,76% 5%,91% 20%,100% 38%,88% 59%,50% 100%,12% 59%,0% 38%,9% 20%,24% 5%,39% 12%)}
-.journal-day-photo[data-shape="star"] img{clip-path:polygon(50% 0%,61% 34%,98% 35%,68% 57%,79% 94%,50% 72%,21% 94%,32% 57%,2% 35%,39% 34%)}
-.journal-day-photo[data-shape="blob"] img{clip-path:polygon(50% 0%,68% 5%,83% 18%,100% 38%,93% 61%,80% 82%,58% 100%,34% 94%,13% 82%,0% 58%,8% 32%,25% 10%)}
-.journal-day-photo[data-shape="torn"] img{clip-path:polygon(0 3%,8% 0,16% 3%,24% 0,32% 3%,40% 0,48% 3%,56% 0,64% 3%,72% 0,80% 3%,88% 0,96% 3%,100% 0,97% 12%,100% 24%,97% 36%,100% 48%,97% 60%,100% 72%,97% 84%,100% 96%,92% 100%,84% 97%,76% 100%,68% 97%,60% 100%,52% 97%,44% 100%,36% 97%,28% 100%,20% 97%,12% 100%,4% 97%,0 88%,3% 76%,0 64%,3% 52%,0 40%,3% 28%,0 16%)}
-.journal-day-photo[data-shape="soft"] img{border-radius:22%}
-.journal-day-photo[data-shape="polaroid"]{padding:4px 4px 12px;background:#fffaf1;box-shadow:1px 2px 5px #3334}
-.journal-day-photo[data-shape="natural"] img{clip-path:none}
-.journal-day-photo.is-selected{outline:1px dashed #e65a24;outline-offset:2px}
-.journal-day.has-entry:after{pointer-events:none}
-.journal-day .journal-day-number{position:relative;z-index:2}
 </style>
 <style id="rift-recent-games-styles">
 #rift-records .rift-recent-panel{margin-top:auto;padding:14px;border:1px solid var(--line);background:rgba(230,90,36,.045);display:flex;flex:1;flex-direction:column;min-height:245px;box-sizing:border-box}
@@ -448,10 +395,6 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
       <summary data-en="Press Room" data-ko="프레스룸">Press Room</summary>
       <a href="#press-room" data-en="Interviews & features" data-ko="인터뷰 및 특집">Interviews & features</a>
       <a href="#press-room" data-en="Articles & coverage" data-ko="기사 및 보도">Articles & coverage</a>
-    </details>
-    <details>
-      <summary data-en="Journal" data-ko="저널">Journal</summary>
-      <a href="#orange-journal" data-en="The Orange Journal" data-ko="오렌지 저널">The Orange Journal</a>
     </details>
 
     <div class="sidebar-group-label" data-en="04 — COMMUNITY" data-ko="04 — 커뮤니티">04 — COMMUNITY</div>
@@ -880,41 +823,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
  </div>
  <p class="press-room-empty" data-en="Press room entries can be added as the collection grows." data-ko="컬렉션이 확장되면 프레스룸 콘텐츠를 추가할 수 있습니다.">Press room entries can be added as the collection grows.</p>
 </section>
-<section class="section" id="orange-journal">
- <div class="section-top"><div><div class="kicker" data-en="A LITTLE PLACE TO KEEP HLE MEMORIES" data-ko="HLE의 추억을 간직하는 작은 공간">A LITTLE PLACE TO KEEP HLE MEMORIES</div><h2 data-en="THE ORANGE<br>JOURNAL." data-ko="오렌지<br>저널.">THE ORANGE<br>JOURNAL.</h2></div><p class="section-note" data-en="A dated fan diary for match days, favourite moments and everyday memories. Choose what stays yours and what you share." data-ko="경기 날, 좋아하는 순간, 일상의 추억을 날짜별로 기록하는 팬 다이어리입니다. 나만 간직할 기록과 공유할 기록을 선택하세요.">A dated fan diary for match days, favourite moments and everyday memories. Choose what stays yours and what you share.</p></div>
- <div class="journal-shell">
-  <div class="journal-head">
-   <button type="button" class="journal-month-button" id="journalPrev" aria-label="Previous month">←</button>
-   <h3 id="journalMonthLabel">November 2026</h3>
-   <button type="button" class="journal-month-button" id="journalNext" aria-label="Next month">→</button>
-  </div>
-  <div class="journal-date-label" id="journalSelectedLabel" data-empty-en="Select a date to write" data-empty-ko="기록할 날짜를 선택하세요">Select a date to write</div>
-  <div class="journal-canvas-tools journal-inline-tools">
-   <label class="journal-tool-button" for="journalPhotoFiles" data-en="＋ PHOTO" data-ko="＋ 사진">＋ PHOTO</label>
-   <input id="journalPhotoFiles" type="file" accept="image/*" multiple hidden>
-   <button type="button" id="journalEmojiToggle" class="journal-tool-button" data-en="＋ EMOJI" data-ko="＋ 이모지">＋ EMOJI</button>
-   <span class="journal-canvas-hint" data-en="Tap a date to write directly · tap a photo to change its shape" data-ko="날짜 칸을 눌러 바로 작성하고 · 사진을 눌러 모양을 바꾸세요">Tap a date to write directly · tap a photo to change its shape</span>
-  </div>
-  <div id="journalStickerPicker" class="journal-inline-emoji" hidden></div>
-  <div class="journal-calendar" id="journalCalendar" aria-label="Journal calendar" data-en-aria="Journal calendar" data-ko-aria="저널 달력"></div>
-  <div class="journal-controls journal-inline-controls">
-   <label for="journalVisibility" data-en="Who can read this?" data-ko="누가 읽을 수 있나요?">Who can read this?</label>
-   <select id="journalVisibility"><option value="private" data-en="🔒 Private · only me" data-ko="🔒 비공개 · 나만 보기">🔒 Private · only me</option><option value="public" data-en="🧡 Public · share with fans" data-ko="🧡 공개 · 팬들과 공유">🧡 Public · share with fans</option></select>
-   <button type="button" id="journalSave" data-en="Save entry ↗" data-ko="기록 저장 ↗">Save entry ↗</button>
-  </div>
-  <p class="journal-note" data-en="Tap inside a date to type. Photos and emojis can be added directly to that date. Private entries are visible only to you." data-ko="날짜 칸을 눌러 바로 입력하세요. 사진과 이모지도 해당 날짜에 직접 추가할 수 있습니다. 비공개 기록은 본인만 볼 수 있습니다.">Tap inside a date to type. Photos and emojis can be added directly to that date. Private entries are visible only to you.</p>
-  <p id="journalStatus" class="journal-status" aria-live="polite">Select a date to begin.</p>
-  <div class="journal-public">
-   <div class="journal-public-heading journal-gallery-heading">
-    <div><div class="kicker" data-en="ORANGE HIDEOUT SCRAPBOOKS" data-ko="오렌지 아지트 스크랩북">ORANGE HIDEOUT SCRAPBOOKS</div><h3 data-en="PUBLIC JOURNALS" data-ko="공개 저널">PUBLIC JOURNALS</h3></div>
-    <label class="journal-sort-control" for="journalPublicSort" data-en="SORT BY" data-ko="정렬" >SORT BY
-     <select id="journalPublicSort"><option value="newest" data-en="Newest first ↓" data-ko="최신순 ↓">Newest first ↓</option><option value="oldest" data-en="Oldest first ↑" data-ko="오래된 순 ↑">Oldest first ↑</option></select>
-    </label>
-   </div>
-   <div id="journalPublicCalendars" class="journal-public-calendars"></div>
-  </div>
- </div>
-</section>
+
 
 <section class="section" id="fan-contributions">
  <div class="section-top"><div><div class="kicker" data-en="Orange Hideout" data-ko="오렌지 아지트">Orange Hideout</div><h2 data-en="ORANGE<br>HIDEOUT." data-ko="오렌지<br>아지트.">ORANGE<br>HIDEOUT.</h2></div><p class="section-note" data-en="A little place for fan videos, clips, art, edits and recommendations, organised by roster and player." data-ko="로스터와 선수별로 정리된 팬 영상, 클립, 팬아트, 편집물과 추천 콘텐츠를 둘러보고 제출하세요.">Browse and submit fan videos, clips, fan art, edits and recommendations, organised by roster and player.</p></div>
@@ -1259,7 +1168,7 @@ function importArchive(event){
  const file=event.target.files&&event.target.files[0];if(!file)return;
  const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!Array.isArray(parsed.items))throw new Error("Invalid backup");data=parsed.items;book=Array.isArray(parsed.bookmarks)?parsed.bookmarks:[];persist();alert("Archive backup imported.");}catch(e){alert("That backup file could not be read.");}};reader.readAsText(file);event.target.value="";
 }
-function applyJournalAndFanLanguage(){
+function applyFanLanguage(){
  const ko=lang==="ko";
  const words=ko?{
   anonTitle:"익명으로 로그인하고 콘텐츠를 공유하세요",
@@ -1354,7 +1263,7 @@ function applyLanguage(){
  applySeasonState();
  renderRoster();
  render();
- applyJournalAndFanLanguage();
+ applyFanLanguage();
  // Re-render the currently open profile synchronously after all other page
  // updates. This avoids leaving the previously selected player's old-language
  // DOM in place.
@@ -1665,313 +1574,6 @@ function setupOrangeRoomVideoTools(){
  });
  applyHiddenVideoState();
 }
-
-// The Orange Journal — entries are protected by Supabase RLS.
-let journalMonth=new Date();journalMonth.setDate(1);
-let journalSelectedDate=new Date().toISOString().slice(0,10);
-let journalRows=[];
-let journalEditingId=null;
-let journalOwnerId=null;
-let journalSelectedStickers=[];
-let journalExistingPhotos=[];
-let journalPendingPhotoFiles=[];
-let journalPublicView=null;
-const JOURNAL_STICKERS=["🧡","⭐","✨","🌷","🎀","🐻","🐣","🦋","⚡","🌙","☁️","🍀","📌","🎧","🏆","🎮","🌼","🍊","💌","🫧","🪄","💫","🥹","🎉"];
-const journalDateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const journalEsc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderJournalStickerPicker(){
- $("journalStickerPicker").innerHTML=JOURNAL_STICKERS.map(st=>`<button type="button" data-inline-emoji="${journalEsc(st)}" aria-label="Insert ${journalEsc(st)}">${st}</button>`).join("");
- $("journalStickerPicker").querySelectorAll("[data-inline-emoji]").forEach(b=>b.addEventListener("click",()=>insertJournalEmoji(b.dataset.inlineEmoji)));
-}
-function toggleJournalSticker(sticker){
- if(journalSelectedStickers.includes(sticker))journalSelectedStickers=journalSelectedStickers.filter(x=>x!==sticker);
- else if(journalSelectedStickers.length<12)journalSelectedStickers.push(sticker);
- renderJournalStickerPicker();renderJournalCalendar();
-}
-let journalActiveCell=null;
-let journalActivePhoto=null;
-const JOURNAL_PHOTO_SHAPES=["natural","circle","oval","heart","star","blob","torn","soft","polaroid"];
-function renderJournalCalendar(){
- const year=journalMonth.getFullYear(),month=journalMonth.getMonth();
- $("journalMonthLabel").textContent=journalMonth.toLocaleDateString(lang==="ko"?"ko-KR":"en-US",{month:"long",year:"numeric"});
- const first=new Date(year,month,1),offset=first.getDay(),days=new Date(year,month+1,0).getDate();
- const ownRows=journalRows.filter(r=>r.owner_id===journalOwnerId);
- const names=lang==="ko"?["일","월","화","수","목","금","토"]:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
- let out=names.map(n=>`<div class="journal-weekday">${n}</div>`).join("");
- const total=Math.ceil((offset+days)/7)*7;
- for(let cell=0;cell<total;cell++){
-  const day=cell-offset+1,valid=day>0&&day<=days,date=valid?journalDateKey(new Date(year,month,day)):"";
-  const entry=valid?ownRows.find(r=>r.entry_date===date):null;
-  const isSelected=date===journalSelectedDate;
-  const content=entry?.content||"";
-  out+=`<div class="journal-day ${valid?"":"is-outside"} ${isSelected?"is-selected":""} ${entry?"has-entry":""}" ${valid?`data-date="${date}"`:""}><span class="journal-day-number">${valid?day:""}</span><div class="journal-day-content" ${valid?'contenteditable="true" spellcheck="true" role="textbox" aria-label="Write journal entry"':''}>${valid?content:""}</div></div>`;
- }
- $("journalCalendar").innerHTML=out;
- $("journalCalendar").querySelectorAll(".journal-day[data-date]").forEach(cell=>{
-  cell.addEventListener("pointerdown",()=>{if(journalActiveCell!==cell)selectJournalDate(cell.dataset.date,false);});
-  const content=cell.querySelector(".journal-day-content");
-  content.addEventListener("focus",()=>{journalActiveCell=cell;selectJournalDate(cell.dataset.date,false);});
-  content.addEventListener("input",()=>{cell.classList.toggle("has-entry",!!content.innerText.trim()||!!content.querySelector("img"));});
-  content.addEventListener("click",e=>{
-   const photo=e.target.closest(".journal-day-photo");
-   if(photo){e.preventDefault();e.stopPropagation();cycleJournalPhotoShape(photo);journalActivePhoto=photo;}
-   else{journalActivePhoto=null;cell.querySelectorAll(".journal-day-photo").forEach(x=>x.classList.remove("is-selected"));}
-  });
-  content.querySelectorAll("img[data-photo-path]").forEach(img=>hydrateDayPhoto(img));
- });
- $("journalSelectedLabel").textContent=new Date(journalSelectedDate+"T12:00:00").toLocaleDateString(lang==="ko"?"ko-KR":"en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
- journalActiveCell=$("journalCalendar").querySelector(`[data-date="${journalSelectedDate}"]`);
-}
-function hydrateDayPhoto(img){
- const path=img.dataset.photoPath;
- journalPhotoUrl(path).then(url=>{if(url)img.src=url;});
-}
-function cycleJournalPhotoShape(photo){
- const current=photo.dataset.shape||"natural",next=JOURNAL_PHOTO_SHAPES[(JOURNAL_PHOTO_SHAPES.indexOf(current)+1)%JOURNAL_PHOTO_SHAPES.length];
- photo.dataset.shape=next;photo.classList.add("is-selected");
- photo.parentElement?.querySelectorAll(".journal-day-photo").forEach(x=>{if(x!==photo)x.classList.remove("is-selected");});
- journalActivePhoto=photo;
-}
-function journalCanvas(){return journalActiveCell?.querySelector(".journal-day-content")||null;}
-function journalCanvasHtml(){return journalCanvas()?.innerHTML.trim()||"";}
-function journalPlainText(){return (journalCanvas()?.innerText||"").trim();}
-function journalInsertNode(node){
- const target=journalCanvas();if(!target)return;
- target.focus();
- const sel=window.getSelection();
- if(sel&&sel.rangeCount&&target.contains(sel.anchorNode)){
-  const range=sel.getRangeAt(0);range.deleteContents();range.insertNode(node);range.setStartAfter(node);range.collapse(true);sel.removeAllRanges();sel.addRange(range);
- }else target.appendChild(node);
-}
-function insertJournalEmoji(value){
- if(!value)return;
- const span=document.createElement("span");span.className="journal-sticker-inline";span.textContent=value;
- journalInsertNode(span);$("journalStickerPicker").hidden=true;
-}
-function setupJournalCanvas(){
- $("journalEmojiToggle").addEventListener("click",()=>{
-  const picker=$("journalStickerPicker");picker.hidden=!picker.hidden;
- });
-}
-function selectJournalDate(date,focusCell=false){
- journalSelectedDate=date;journalEditingId=null;journalSelectedStickers=[];
- const own=journalRows.find(r=>r.entry_date===date&&r.owner_id===journalOwnerId);
- journalExistingPhotos=Array.isArray(own?.photos)?[...own.photos]:[];
- journalActiveCell=$("journalCalendar").querySelector(`[data-date="${date}"]`);
- $("journalVisibility").value=own?.visibility||"private";
- $("journalSelectedLabel").textContent=new Date(date+"T12:00:00").toLocaleDateString(lang==="ko"?"ko-KR":"en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
- if(own)journalEditingId=own.id;
- $("journalStatus").textContent=own?"Your entry is loaded.":"Tap inside this date box and start writing.";
- $("journalCalendar").querySelectorAll(".journal-day").forEach(c=>c.classList.toggle("is-selected",c.dataset.date===date));
- if(focusCell&&journalActiveCell){const editor=journalActiveCell.querySelector(".journal-day-content");editor?.focus();const range=document.createRange();range.selectNodeContents(editor);range.collapse(false);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);}
-}
-async function loadJournal(){
- const {data:{session}}=await supabaseClient.auth.getSession();
- journalOwnerId=session?.user?.id||null;
- const {data,error}=await supabaseClient.from("journal_entries").select("*").order("entry_date",{ascending:false});
- if(error){$("journalStatus").textContent="Could not load journal: "+error.message;return;}
- journalRows=data||[];
- renderJournalStickerPicker();renderJournalCalendar();renderPublicJournalCalendars();
- selectJournalDate(journalSelectedDate);
-}
-function renderJournalPhotoPreview(){
- const holder=$("journalPhotoPreview");
- if(!holder)return;
- const files=journalPendingPhotoFiles.map(f=>URL.createObjectURL(f));
- holder.innerHTML="";
- files.forEach(src=>{const img=document.createElement("img");img.src=src;img.alt="Selected journal photo";holder.appendChild(img);});
-}
-// Keep the editable calendar DOM mounted while photo upload may create an auth session.
-let journalPhotoUploadInProgress=false;
-$("journalPhotoFiles").addEventListener("change",async e=>{
- const files=[...e.target.files].filter(f=>f.type.startsWith("image/"));
- if(!files.length)return;
- if(!journalActiveCell){$("journalStatus").textContent=lang==="ko"?"먼저 날짜를 선택하세요.":"Select a date first.";e.target.value="";return;}
- journalPhotoUploadInProgress=true;
- try{
-  const {data:{session}}=await supabaseClient.auth.getSession();
-  if(!session){
-   const {error}=await supabaseClient.auth.signInAnonymously();
-   if(error){$("journalStatus").textContent="Could not start a writing session: "+error.message;e.target.value="";return;}
-  }
-  const {data:{session:active}}=await supabaseClient.auth.getSession();
-  if(!active){$("journalStatus").textContent="Please start a session before adding photos.";e.target.value="";return;}
-  // A newly-created anonymous session belongs to this editor; don't reload and replace
-  // the contenteditable calendar while the visitor's unsaved text is still in it.
-  journalOwnerId=active.user.id;
-  $("journalStatus").textContent=lang==="ko"?"사진을 추가하고 있습니다…":"Adding photos…";
-  if(!journalEditingId){
-   const {data:created,error}=await supabaseClient.from("journal_entries").insert({owner_id:active.user.id,entry_date:journalSelectedDate,title:"",content:"",visibility:$("journalVisibility").value,stickers:[],photos:[],updated_at:new Date().toISOString()}).select("id").single();
-   if(error){$("journalStatus").textContent="Could not prepare this date: "+error.message;e.target.value="";return;}
-   journalEditingId=created.id;
-  }
-  for(const file of files.slice(0,8-journalExistingPhotos.length)){
-   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const path=`${active.user.id}/${journalEditingId}/${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safeName}`;
-   const {error}=await supabaseClient.storage.from("journal-photos").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
-   if(error){$("journalStatus").textContent="Photo upload failed: "+error.message;continue;}
-   journalExistingPhotos.push(path);
-   const photo=document.createElement("span");photo.className="journal-day-photo";photo.dataset.photoPath=path;photo.dataset.shape="natural";photo.contentEditable="false";
-   const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt="Journal photo";img.dataset.photoPath=path;photo.appendChild(img);
-   journalInsertNode(photo);
-  }
-  $("journalStatus").textContent=lang==="ko"?"사진을 추가했습니다. 사진을 눌러 모양을 바꿔 보세요.":"Photos added. Tap a photo to cycle through shapes.";
-  e.target.value="";
- }finally{
-  journalPhotoUploadInProgress=false;
- }
-});
-async function journalPhotoUrl(path){
- const {data,error}=await supabaseClient.storage.from("journal-photos").createSignedUrl(path,3600);
- return error?null:data?.signedUrl||null;
-}
-async function journalPhotoStrip(paths){
- const urls=await Promise.all((paths||[]).map(journalPhotoUrl));
- return urls.filter(Boolean).map(url=>`<img src="${journalEsc(url)}" alt="Journal photo" loading="lazy">`).join("");
-}
-function publicJournalGroups(){
- const byOwner=new Map();
- journalRows.filter(r=>r.visibility==="public").forEach(r=>{
-  if(!byOwner.has(r.owner_id))byOwner.set(r.owner_id,[]);
-  byOwner.get(r.owner_id).push(r);
- });
- const groups=[...byOwner.entries()].map(([owner,rows])=>{
-  rows.sort((a,b)=>b.entry_date.localeCompare(a.entry_date));
-  const latest=rows[0];
-  return {owner,rows,month:latest.entry_date.slice(0,7),latestDate:latest.entry_date,latestUpdated:latest.updated_at||latest.created_at||latest.entry_date};
- });
- const sort=$("journalPublicSort")?.value||"newest";
- groups.sort((a,b)=>sort==="oldest"
-  ? a.latestDate.localeCompare(b.latestDate)
-  : b.latestDate.localeCompare(a.latestDate));
- return groups;
-}
-function renderPublicJournalCalendars(){
- const groups=publicJournalGroups();
- $("journalPublicCalendars").innerHTML=groups.length?groups.slice(0,4).map((g,i)=>{
-  const [year,month]=g.month.split("-").map(Number),first=new Date(year,month-1,1),offset=first.getDay(),days=new Date(year,month,0).getDate();
-  const monthRows=g.rows.filter(r=>r.entry_date.slice(0,7)===g.month);
-  const entries=new Map(monthRows.map(r=>[Number(r.entry_date.slice(8,10)),r]));
-  let cells="";
-  for(let n=0;n<offset;n++)cells+="<div class='journal-mini-day'></div>";
-  for(let d=1;d<=days;d++){const r=entries.get(d);cells+=`<div class="journal-mini-day ${r?"has-note":""}">${d}${r?`<span>${(r.stickers||[]).slice(0,2).map(journalEsc).join("")}</span><small>${journalEsc(r.title||String(r.content||"").replace(/<[^>]*>/g," ").slice(0,40))}</small>`:""}</div>`;}
-  const memberLabel=lang==="ko"?`커뮤니티 저널 ${String(i+1).padStart(2,"0")}`:`COMMUNITY JOURNAL ${String(i+1).padStart(2,"0")}`;
-  return `<button type="button" class="journal-mini-calendar" data-public-journal="${i}"><span class="mini-owner">${memberLabel}</span><h4>${new Date(year,month-1,1).toLocaleDateString(lang==="ko"?"ko-KR":"en-US",{month:"long",year:"numeric"})}</h4><small>${monthRows.length}${lang==="ko"?"개 기록":" "+(monthRows.length===1?"ENTRY":"ENTRIES")+" THIS MONTH"} · ${g.rows.length}${lang==="ko"?"개 전체":" TOTAL"}</small><div class="journal-mini-week">${(lang==="ko"?["일","월","화","수","목","금","토"]:["SU","MO","TU","WE","TH","FR","SA"]).map(x=>`<span>${x}</span>`).join("")}</div><div class="journal-mini-grid">${cells}</div><small class="journal-mini-open">${lang==="ko"?"저널 열기 ↗":"OPEN JOURNAL ↗"}</small></button>`;
- }).join(""):`<p class='journal-note'>${lang==="ko"?"아직 공개된 저널이 없습니다. 공개 기록을 작성하면 여기에 표시됩니다.":"No public journals yet. Share a public entry to appear here."}</p>`;
- $("journalPublicCalendars").querySelectorAll("[data-public-journal]").forEach(b=>b.addEventListener("click",()=>openPublicJournal(groups[Number(b.dataset.publicJournal)])));
-}
-$("journalPublicSort")?.addEventListener("change",renderPublicJournalCalendars);
-async function openPublicJournal(group){
- journalPublicView=group;
- const [year,month]=group.month.split("-").map(Number),days=new Date(year,month,0).getDate(),offset=new Date(year,month-1,1).getDay();
- let cells="";
- for(let n=0;n<offset;n++)cells+="<div class='journal-mini-day'></div>";
- for(let d=1;d<=days;d++){
-  const date=`${group.month}-${String(d).padStart(2,"0")}`;
-  const r=group.rows.find(x=>x.entry_date===date);
-  cells+=`<button type="button" class="journal-mini-day ${r?"has-note":""}" ${r?`data-public-date="${date}"`:"disabled"}>${d}${r?`<span>${(r.stickers||[]).slice(0,3).map(journalEsc).join("")}</span><small>${journalEsc(r.title||String(r.content||"").replace(/<[^>]*>/g," ").slice(0,40))}</small>`:""}</button>`;
- }
- $("journalPublicCalendars").innerHTML=`<div class="journal-public-view"><button type="button" id="closePublicJournal">← Back to journals</button><h3>${new Date(year,month-1,1).toLocaleDateString(lang==="ko"?"ko-KR":"en-US",{month:"long",year:"numeric"})}</h3><div class="journal-mini-grid">${cells}</div><div id="journalPublicDayDetails"></div></div>`;
- $("closePublicJournal").addEventListener("click",renderPublicJournalCalendars);
- $("journalPublicCalendars").querySelectorAll("[data-public-date]").forEach(b=>b.addEventListener("click",()=>showPublicJournalDay(group,b.dataset.publicDate)));
-}
-async function hydrateJournalPublicPhotos(root){
- if(!root)return;
- for(const image of root.querySelectorAll("img[data-photo-path]")){
-  const path=image.dataset.photoPath;
-  if(!path){image.alt=lang==="ko"?"사진을 불러올 수 없습니다":"Photo unavailable";continue;}
-  try{
-   const url=await journalPhotoUrl(path);
-   if(url){image.src=url;image.classList.add("journal-photo-object");image.draggable=false;}
-   else{image.alt=lang==="ko"?"사진을 불러올 수 없습니다":"Photo unavailable";image.title=lang==="ko"?"사진 주소를 가져오지 못했습니다":"Could not retrieve the photo URL";}
-  }catch(error){
-   console.warn("Public journal photo could not be loaded:",error);
-   image.alt=lang==="ko"?"사진을 불러올 수 없습니다":"Photo unavailable";
-  }
- }
-}
-function journalSafeMarkup(markup){
- const doc=new DOMParser().parseFromString(markup||"","text/html");
- const allowed=new Set(["DIV","P","BR","SPAN","B","STRONG","I","EM","U","IMG"]);
- const clean=node=>{
-  if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.textContent);
-  if(node.nodeType!==Node.ELEMENT_NODE||!allowed.has(node.tagName))return document.createTextNode(node.textContent||"");
-  const el=document.createElement(node.tagName.toLowerCase());
-  if(node.tagName==="IMG"&&node.dataset.photoPath){el.dataset.photoPath=node.dataset.photoPath;el.alt="Scrapbook photo";el.className="journal-photo-object";
-   const clip=node.style.clipPath;if(/^(none|circle\(|ellipse\(|polygon\()/.test(clip))el.style.clipPath=clip;
-   if(/^\d+(%|px)?$/.test(node.style.borderRadius))el.style.borderRadius=node.style.borderRadius;
-  }
-  if(node.tagName==="SPAN"&&node.classList.contains("journal-sticker-inline"))el.className="journal-sticker-inline";
-  if(node.tagName==="SPAN"&&node.classList.contains("journal-photo-wrap")){
-   el.className="journal-photo-wrap";el.dataset.shape=node.dataset.shape||"natural";
-   ["left","top","width","transform","zIndex","padding","background"].forEach(k=>{const v=node.style[k];if(v&&/^[\w.%(),#\s+-]+$/.test(v))el.style[k]=v;});
-  }
-  [...node.childNodes].forEach(c=>el.appendChild(clean(c)));
-  return el;
- };
- const root=document.createElement("div");[...doc.body.childNodes].forEach(n=>root.appendChild(clean(n)));return root.innerHTML;
-}
-async function showPublicJournalDay(group,date){
- const r=group.rows.find(x=>x.entry_date===date);if(!r)return;
- const photos=await journalPhotoStrip(r.photos||[]);
- document.querySelector(".journal-read-modal")?.remove();
- const overlay=document.createElement("div");
- overlay.className="journal-read-modal";
- overlay.innerHTML=`<section class="journal-read-modal-panel" role="dialog" aria-modal="true" aria-label="${journalEsc(r.title||"Public journal entry")}">
-  <button type="button" class="journal-read-modal-close">${lang==="ko"?"닫기 ✕":"CLOSE ✕"}</button>
-  <article class="journal-entry">
-   <div class="journal-entry-meta">${journalEsc(date)} · PUBLIC JOURNAL</div>
-   <h4>${journalEsc(r.title||"Untitled day")}</h4>
-   <div class="journal-entry-stickers">${(r.stickers||[]).map(journalEsc).join(" ")}</div>
-   <div class="journal-rich-public">${journalSafeMarkup(r.content)}</div>
-   <div class="journal-photo-strip">${photos}</div>
-  </article>
- </section>`;
- document.body.appendChild(overlay);
- const close=()=>{overlay.remove();document.removeEventListener("keydown",onKey);};
- const onKey=e=>{if(e.key==="Escape")close();};
- overlay.querySelector(".journal-read-modal-close").addEventListener("click",close);
- overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
- document.addEventListener("keydown",onKey);
- await hydrateJournalPublicPhotos(overlay.querySelector(".journal-read-modal-panel"));
-}
-async function saveJournalEntry(){
- const {data:{session}}=await supabaseClient.auth.getSession();
- if(!session){const {error}=await supabaseClient.auth.signInAnonymously();if(error){$("journalStatus").textContent="Could not start a writing session: "+error.message;return;}}
- const {data:{session:active}}=await supabaseClient.auth.getSession();
- if(!active){$("journalStatus").textContent=lang==="ko"?"저장하려면 먼저 세션을 시작해 주세요.":"Please start a session before saving.";return;}
- const content=journalCanvasHtml(),visibility=$("journalVisibility").value;
- if(!journalPlainText()&&!journalExistingPhotos.length){$("journalStatus").textContent=lang==="ko"?"내용을 입력하거나 사진을 추가한 뒤 저장해 주세요.":"Write something or add a photo first.";return;}
- let entryId=journalEditingId;
- if(!entryId){
-  const {data:created,error}=await supabaseClient.from("journal_entries").insert({owner_id:active.user.id,entry_date:journalSelectedDate,title:"",content,visibility,stickers:[],photos:journalExistingPhotos,updated_at:new Date().toISOString()}).select("id").single();
-  if(error){$("journalStatus").textContent=lang==="ko"?"기록을 저장할 수 없습니다: ":"Could not save entry: "+error.message;return;}
-  entryId=created.id;journalEditingId=entryId;
- }
- const {error}=await supabaseClient.from("journal_entries").update({owner_id:active.user.id,entry_date:journalSelectedDate,title:"",content,visibility,stickers:[],photos:journalExistingPhotos,updated_at:new Date().toISOString()}).eq("id",entryId).eq("owner_id",active.user.id);
- if(error){$("journalStatus").textContent=lang==="ko"?"기록을 저장할 수 없습니다: ":"Could not save entry: "+error.message;return;}
- $("journalStatus").textContent=lang==="ko"?(visibility==="public"?"공개 저널에 게시했습니다.":"비공개로 저장했습니다."):(visibility==="public"?"Your date is now public.":"Your date is saved privately.");
- await loadJournal();
-}
-async function deleteJournalEntry(id){
- if(!confirm("Delete this journal entry?"))return;
- const {data:{session}}=await supabaseClient.auth.getSession();
- if(!session)return;
- const {error}=await supabaseClient.from("journal_entries").delete().eq("id",id).eq("owner_id",session.user.id);
- if(error){$("journalStatus").textContent="Could not delete entry: "+error.message;return;}
- $("journalStatus").textContent="Entry deleted.";await loadJournal();
-}
-$("journalPrev").addEventListener("click",()=>{journalMonth.setMonth(journalMonth.getMonth()-1);renderJournalCalendar();});
-$("journalNext").addEventListener("click",()=>{journalMonth.setMonth(journalMonth.getMonth()+1);renderJournalCalendar();});
-$("journalSave").addEventListener("click",saveJournalEntry);
-
-supabaseClient.auth.onAuthStateChange(()=>{
- // Supabase emits SIGNED_IN when the journal starts an anonymous session.
- // Reloading here would rebuild the calendar and erase the text being edited.
- if(journalPhotoUploadInProgress)return;
- setTimeout(()=>{if(!journalPhotoUploadInProgress)loadJournal();},0);
-});
-loadJournal();
 
 setupOrangeRoomVideoTools();
 applyLanguage();setSeason("2027");refreshAuth();
