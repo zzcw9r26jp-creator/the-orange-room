@@ -252,6 +252,20 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
  #orange-calendar .calendar-local-time-note{width:100%;margin-left:0}
 }
 
+
+/* Dedicated player streams directory */
+.streams-directory{padding-top:34px}
+.streams-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stream-player-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 18px;background:var(--white);border:1px solid var(--line);min-width:0}
+.stream-player-name{display:flex;align-items:center;gap:9px;font-size:15px;color:var(--ink)}
+.stream-player-name>span{font-size:20px}
+.stream-player-links{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.stream-player-links a{display:inline-block;padding:7px 10px;border:1px solid var(--line);color:var(--orange);font:10px 'DM Mono';text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
+.stream-player-links a:hover{background:var(--orange);border-color:var(--orange);color:white}
+.stream-player-card p{margin:0;color:var(--muted);font-size:11px;text-align:right}
+.streams-update-note{margin:14px 0 0;color:var(--muted);font-size:11px}
+@media(max-width:600px){.streams-directory-grid{grid-template-columns:1fr}.stream-player-card{padding:14px}.stream-player-card p{max-width:48%}}
+
 </style>
 <style id="rift-recent-games-styles">
 #rift-records .rift-recent-panel{margin-top:auto;padding:14px;border:1px solid var(--line);background:rgba(230,90,36,.045);display:flex;flex:1;flex-direction:column;min-height:245px;box-sizing:border-box}
@@ -393,6 +407,10 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
       <a href="#players" onclick="setSeason('2026')" data-en="2026 · ZKZGD archive" data-ko="2026 · ZKZGD 아카이브">2026 · ZKZGD archive</a>
     </details>
     <details>
+      <summary data-en="Streams" data-ko="개인 방송">Streams</summary>
+      <a href="#streams" data-en="Player streaming channels" data-ko="선수별 방송 채널">Player streaming channels</a>
+    </details>
+    <details>
       <summary data-en="Rift Records" data-ko="협곡 기록실">Rift Records</summary>
       <a href="#rift-records" data-en="Ranked profiles" data-ko="랭크 프로필">Ranked profiles</a>
       <a href="#rift-records" data-en="Rank history" data-ko="랭크 기록">Rank history</a>
@@ -484,10 +502,9 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
  <div class="section-top"><div><div class="kicker" data-en="The 2027 roster · dates to celebrate" data-ko="2027 선수단 · 함께 기념할 날짜">The 2027 roster · dates to celebrate</div><h2 data-en="ORANGE<br>CALENDAR." data-ko="오렌지<br>캘린더.">ORANGE<br>CALENDAR.</h2></div><p class="section-note" data-en="A calendar of birthdays and streams for the 2027 KCZGC roster." data-ko="2027 KCZGC 선수단의 생일과 방송 일정을 모아둔 캘린더입니다.">A calendar of birthdays and streams for the 2027 KCZGC roster.</p></div>
  <div class="orange-month-view">
   <div class="orange-month-toolbar"><button type="button" id="orangeCalPrev" aria-label="Previous month">←</button><h3 id="orangeCalMonth">November 2026</h3><button type="button" id="orangeCalNext" aria-label="Next month">→</button></div>
-  <div class="orange-cal-legend"><span><i class="birthday-dot"></i> <span data-en="Birthdays" data-ko="생일">Birthdays</span></span><span><i class="stream-dot"></i> <span data-en="Streams" data-ko="방송">Streams</span></span><span class="calendar-local-time-note" data-en="All stream times are shown in your local timezone" data-ko="모든 방송 시간은 현재 지역 시간대로 표시됩니다">All stream times are shown in your local timezone</span></div>
+  <div class="orange-cal-legend"><span><i class="birthday-dot"></i> <span data-en="Birthdays" data-ko="생일">Birthdays</span></span><span><i class="stream-dot"></i> <span data-en="Streams" data-ko="방송">Streams</span></span></div>
   <div class="orange-calendar-grid" id="orangeCalendarGrid"></div>
  </div>
- <div class="orange-calendar-panel" id="orange-upcoming-schedule"><div class="orange-calendar-heading"><div><div class="kicker">2027 · KCZGC</div><h3 data-en="UPCOMING SCHEDULE" data-ko="예정 일정">UPCOMING SCHEDULE</h3></div><span data-en="Streams and upcoming appearances" data-ko="방송 및 예정된 출연 일정">Streams and upcoming appearances</span></div><div id="upcomingScheduleList" class="orange-date-list"><p class="orange-empty" data-en="No upcoming schedule added yet." data-ko="아직 등록된 예정 일정이 없습니다.">No upcoming schedule added yet.</p></div></div>
  <p class="admin-editor-private-note" data-en="Archive editing tools are available to signed-in administrators only." data-ko="아카이브 편집 기능은 관리자 로그인 후 이용할 수 있습니다.">Archive editing tools are available to signed-in administrators only.</p>
  <div id="privateArchiveEditors" class="hidden" aria-hidden="true">
  <div class="orange-calendar-admin game-highlight-admin"><div class="kicker">FAN FAVOURITE · HIGHLIGHT EDITOR</div><p>Add the featured match and official highlight video here. Visitors will only see the match title and video preview, then rate it with orange stars.</p><form id="gameHighlightAdminForm"><input id="adminSeriesTitle" required maxlength="100" placeholder="Match / series title"><input id="adminSeriesVideo" type="url" required placeholder="YouTube / Vimeo highlight link"><button type="submit">＋ Publish game highlights</button></form><p class="orange-local-note">Saved in this browser for now. Connect this editor to Supabase for a shared admin-published highlight.</p></div>
@@ -513,7 +530,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
     <a href="https://n.news.naver.com/article/003/0014354234?lfrom=twitter" target="_blank" rel="noopener" data-en="READ THE ORIGINAL ARTICLE ↗" data-ko="네이버 뉴스 원문 보기 ↗">READ THE ORIGINAL ARTICLE ↗</a>
    </article>
    <article class="alert-card">
-    <div><div class="alert-meta" data-en="SCHEDULE · DECEMBER 1, 2026" data-ko="일정 · 2026년 12월 1일">SCHEDULE · DECEMBER 1, 2026</div><h3 data-en="HLE Players’ Streaming Schedule" data-ko="HLE 선수단 개인 방송 일정 안내">HLE Players’ Streaming Schedule</h3><p data-en="December 8–11 (Tue–Fri): Kiin, Canyon, Zeka, Gumayusi and Career are scheduled each day from 18:00 to 24:00 KST. The Orange Calendar converts the time range to each visitor’s local timezone. Gumayusi’s and Zeka’s CHZZK channels are linked from their entries. When HLE provides the remaining players’ official streaming-channel links, they’ll be added to the website." data-ko="12월 8일(화)부터 11일(금)까지 기인·캐니언·제카·구마유시·커리어 선수의 개인 방송 일정이 등록되었습니다. 매일 18:00~24:00(KST)이며, 오렌지 캘린더에는 방문자의 현지 시간대로 표시됩니다. 구마유시와 제카의 치지직 채널을 일정에 연결했습니다. 한화생명에서 나머지 선수들의 공식 방송 채널 링크를 제공하면 웹사이트에 추가할 예정입니다. 한화생명에서 나머지 선수들의 공식 방송 채널 링크를 제공하면 웹사이트에 추가할 예정입니다.">December 8–11 (Tue–Fri): Kiin, Canyon, Zeka, Gumayusi and Career are scheduled each day from 18:00 to 24:00 KST. The Orange Calendar converts the time range to each visitor’s local timezone. Gumayusi’s and Zeka’s CHZZK channels are linked from their entries. When HLE provides the remaining players’ official streaming-channel links, they’ll be added to the website.</p></div>
+    <div><div class="alert-meta" data-en="SCHEDULE · DECEMBER 1, 2026" data-ko="일정 · 2026년 12월 1일">SCHEDULE · DECEMBER 1, 2026</div><h3 data-en="HLE Players’ Streaming Schedule" data-ko="HLE 선수단 개인 방송 일정 안내">HLE Players’ Streaming Schedule</h3><p data-en="December 8–11 (Tue–Fri): Kiin, Canyon, Zeka, Gumayusi and Career are scheduled each day from 18:00 to 24:00 KST. The Orange Calendar converts the time range to each visitor’s local timezone. Gumayusi’s and Zeka’s CHZZK channels are linked from their entries, and HLE’s official CHZZK channel is now available in the Streams section." data-ko="12월 8일(화)부터 11일(금)까지 기인·캐니언·제카·구마유시·커리어 선수의 개인 방송 일정이 등록되었습니다. 매일 18:00~24:00(KST)이며, 오렌지 캘린더에는 방문자의 현지 시간대로 표시됩니다. 구마유시와 제카의 치지직 채널을 일정에 연결했으며, 한화생명의 공식 치지직 채널도 Streams 섹션에 추가했습니다.">December 8–11 (Tue–Fri): Kiin, Canyon, Zeka, Gumayusi and Career are scheduled each day from 18:00 to 24:00 KST. The Orange Calendar converts the time range to each visitor’s local timezone. Gumayusi’s and Zeka’s CHZZK channels are linked from their entries, and HLE’s official CHZZK channel is now available in the Streams section.</p></div>
     <a href="https://x.com/hleofficial/status/2127719743268532606" target="_blank" rel="noopener" data-en="VIEW OFFICIAL POST ↗" data-ko="공식 게시물 보기 ↗">VIEW OFFICIAL POST ↗</a>
    </article>
   </div>
@@ -549,6 +566,23 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 </style>
 
 <section class="section" id="players"><div class="section-top"><div><div class="kicker" data-en="The people behind the jersey" data-ko="유니폼 뒤의 사람들">The people behind the jersey</div><h2 data-en="THE ROSTER." data-ko="선수단.">THE ROSTER.</h2></div><p class="section-note" data-en="Choose a season under Player Records to explore its roster and player profiles." data-ko="선수별 기록에서 시즌을 선택해 해당 선수단과 선수 프로필을 확인하세요.">The 2027 KCZGC roster is shown by default. Switch to the 2026 ZKZGD archive whenever you want to revisit that lineup.</p></div><div class="season-label"><small data-en="SELECTED ROSTER" data-ko="선택한 선수단">SELECTED ROSTER</small><strong id="seasonHeading">2027 · KCZGC</strong></div><div class="player-strip" id="playerStrip"></div><div class="profile-panel hidden" id="profilePanel" aria-live="polite"><div><div class="profile-role" id="profileRole">PLAYER ROLE</div><h3 id="profileName">Player</h3><div class="profile-realname" id="profileRealName"></div><div class="mono" id="profileSeason">2026 · ZKZGD</div><p class="profile-copy" id="profileCopy">Season profile and archive collection.</p><div class="profile-links" id="profileLinks"></div><div class="profile-actions"><button class="primary" id="profileFilter" type="button" data-en="View archive entries ↗" data-ko="아카이브 기록 보기 ↗">View archive entries ↗</button><button id="profileClose" type="button" data-en="Close" data-ko="닫기">Close</button></div></div><div><div class="mono" id="profileCollectionLabel">SEASON COLLECTION</div><div class="profile-entries" id="profileEntries"></div></div><div class="profile-dossier" id="profileDossier"></div></div></section>
+
+
+<section class="section streams-directory" id="streams">
+ <div class="section-top">
+  <div><div class="kicker" data-en="Official player channels" data-ko="선수 공식 채널">Official player channels</div><h2 data-en="STREAMS." data-ko="스트리밍.">STREAMS.</h2></div>
+  <p class="section-note" data-en="Find the players’ streaming channels in one place." data-ko="선수들의 개인 방송 채널을 한곳에서 확인하세요.">Find the players’ streaming channels in one place.</p>
+ </div>
+ <div class="streams-directory-grid">
+  <article class="stream-player-card"><div class="stream-player-name"><span>🐸</span><b>Kiin</b></div><div class="stream-player-links"><a href="https://youtube.com/@kiin0528" target="_blank" rel="noopener">YouTube ↗</a></div></article>
+  <article class="stream-player-card"><div class="stream-player-name"><span>🐻‍❄️</span><b>Canyon</b></div><p data-en="Official streaming link coming soon." data-ko="공식 방송 채널 링크 공개 예정">Official streaming link coming soon.</p></article>
+  <article class="stream-player-card"><div class="stream-player-name"><span>🐣</span><b>Zeka</b></div><div class="stream-player-links"><a href="https://m.chzzk.naver.com/a121dab6835c0613dd5f8ef5acd1f155" target="_blank" rel="noopener">CHZZK ↗</a><a href="https://youtube.com/@zeka_77" target="_blank" rel="noopener">YouTube ↗</a></div></article>
+  <article class="stream-player-card"><div class="stream-player-name"><span>🐻</span><b>Gumayusi</b></div><div class="stream-player-links"><a href="https://m.chzzk.naver.com/7c802d1b0c9c2872952fe1b8ba4268bd" target="_blank" rel="noopener">CHZZK ↗</a><a href="https://youtube.com/@gumayusi_official" target="_blank" rel="noopener">YouTube ↗</a></div></article>
+  <article class="stream-player-card"><div class="stream-player-name"><span>🦊</span><b>Career</b></div><p data-en="Official streaming link coming soon." data-ko="공식 방송 채널 링크 공개 예정">Official streaming link coming soon.</p></article>
+  <article class="stream-player-card"><div class="stream-player-name"><span>🧡</span><b>HLE</b></div><div class="stream-player-links"><a href="https://m.chzzk.naver.com/f9efe02de54eb648130476ea6903d575" target="_blank" rel="noopener">CHZZK ↗</a></div></article>
+ </div>
+ <p class="streams-update-note" data-en="New official channel links will be added as HLE releases them." data-ko="한화생명에서 새로운 공식 방송 채널 링크를 공개하면 추가할 예정입니다.">New official channel links will be added as HLE releases them.</p>
+</section>
 
 <section class="section" id="rift-records">
   <div class="section-top">
@@ -1837,8 +1871,8 @@ async function loadAlerts(){
   title:ko?"HLE 선수단 개인 방송 일정 안내":"HLE Players’ Streaming Schedule",
   category:ko?"일정":"SCHEDULE",
   body:ko
-   ?"12월 8일(화)부터 11일(금)까지 기인·캐니언·제카·구마유시·커리어 선수의 개인 방송 일정이 등록되었습니다. 매일 18:00~24:00(KST)이며, 오렌지 캘린더에는 방문자의 현지 시간대로 표시됩니다. 구마유시와 제카의 치지직 채널을 일정에 연결했습니다. 한화생명에서 나머지 선수들의 공식 방송 채널 링크를 제공하면 웹사이트에 추가할 예정입니다. 한화생명에서 나머지 선수들의 공식 방송 채널 링크를 제공하면 웹사이트에 추가할 예정입니다."
-   :"The HLE players’ streaming block runs December 8–11 (Tue–Fri), with Kiin, Canyon, Zeka, Gumayusi and Career scheduled each day from 18:00 to 24:00 KST. The Orange Calendar converts the time range to each visitor’s local timezone. Gumayusi’s and Zeka’s CHZZK channels are linked directly from their entries. When HLE provides the remaining players’ official streaming-channel links, they’ll be added to the website.",
+   ?"12월 8일(화)부터 11일(금)까지 기인·캐니언·제카·구마유시·커리어 선수의 개인 방송 일정이 등록되었습니다. 매일 18:00~24:00(KST)이며, 오렌지 캘린더에는 방문자의 현지 시간대로 표시됩니다. 구마유시와 제카의 치지직 채널을 일정에 연결했으며, 한화생명의 공식 치지직 채널도 Streams 섹션에 추가했습니다."
+   :"The HLE players’ streaming block runs December 8–11 (Tue–Fri), with Kiin, Canyon, Zeka, Gumayusi and Career scheduled each day from 18:00 to 24:00 KST. The Orange Calendar displays the time in each visitor’s local time. Gumayusi’s and Zeka’s CHZZK channels are linked from their entries, and HLE’s official CHZZK channel is now available in the Streams section.",
   created_at:"2026-12-01T13:00:00+00:00",
   link:"https://x.com/hleofficial/status/2127719743268532606"
  };
