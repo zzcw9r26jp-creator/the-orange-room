@@ -272,6 +272,35 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 #orange-calendar .player-event b{display:block;color:#d65f2c;font:700 9px 'DM Mono',monospace}
 #orange-calendar .player-event small{display:block;margin-top:3px;color:#765f53;font:9px/1.35 'DM Sans',Arial,sans-serif}
 
+
+/* The Colours of HLE — community palette vote */
+.colour-vote-section{padding-top:38px}
+.colour-vote-intro{max-width:680px;color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 22px}
+.colour-vote-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.colour-player-card{background:var(--white);border:1px solid var(--line);padding:18px;min-width:0}
+.colour-player-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.colour-player-emoji{font-size:24px}
+.colour-player-head h3{font:600 17px 'DM Sans',Arial,sans-serif;margin:0;color:var(--ink)}
+.colour-player-head small{display:block;margin-top:3px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.colour-swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.colour-swatch{border:1px solid var(--line);background:transparent;padding:7px 3px 6px;cursor:pointer;min-width:0;color:var(--ink);transition:border-color .15s,background .15s}
+.colour-swatch:hover{border-color:var(--orange)}
+.colour-swatch[aria-pressed="true"]{border:2px solid var(--ink);background:#fff8f1;padding:6px 2px 5px;box-shadow:inset 0 0 0 1px #fff}
+.colour-swatch-dot{display:block;width:25px;height:25px;border-radius:50%;margin:0 auto 5px;border:1px solid #00000018}
+.colour-swatch-name{display:block;font:9px/1.2 'DM Sans',Arial,sans-serif;overflow-wrap:anywhere}
+.colour-player-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px;flex-wrap:wrap}
+.colour-vote-button{border:0;background:var(--ink);color:white;padding:9px 13px;font:10px 'DM Mono',monospace;letter-spacing:.04em;cursor:pointer}
+.colour-vote-button:disabled{opacity:.45;cursor:wait}
+.colour-vote-status{font:10px/1.4 'DM Sans',Arial,sans-serif;color:var(--muted)}
+.colour-result{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:10px/1.5 'DM Sans',Arial,sans-serif;color:var(--muted)}
+.colour-result strong{color:var(--ink)}
+.colour-result-bar{height:5px;background:#eee9e2;margin-top:7px;overflow:hidden}
+.colour-result-bar span{display:block;height:100%;transition:width .2s}
+.colour-poll-note{margin-top:15px;color:var(--muted);font:10px/1.6 'DM Sans',Arial,sans-serif}
+#orange-calendar .orange-cal-event.player-event{border-left:3px solid var(--player-event-color,#ed6b32);background:color-mix(in srgb,var(--player-event-color,#ed6b32) 9%,white);color:var(--ink)}
+#orange-calendar .orange-cal-event.player-event b{color:var(--player-event-color,#d95b27)}
+@media(max-width:700px){.colour-vote-grid{grid-template-columns:1fr}.colour-player-card{padding:15px}.colour-swatch-name{font-size:8px}}
+
 </style>
 <style id="rift-recent-games-styles">
 #rift-records .rift-recent-panel{margin-top:auto;padding:14px;border:1px solid var(--line);background:rgba(230,90,36,.045);display:flex;flex:1;flex-direction:column;min-height:245px;box-sizing:border-box}
@@ -378,6 +407,22 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 
 </style>
 
+<style id="colours-launch-styles">
+/* The Colours of HLE launch timer and invitation */
+.colour-launch-panel{margin:18px 0 24px;padding:clamp(20px,4vw,34px);background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.colour-launch-panel .mono{color:#d8d3c8}.colour-launch-panel h3{font:700 clamp(24px,4vw,42px)/.98 'Space Grotesk';letter-spacing:-.06em;margin:8px 0}.colour-launch-panel p{font-size:12px;line-height:1.65;color:#c7c4ba;margin:7px 0 0;max-width:560px}
+.colour-countdown{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.colour-countdown-unit{min-width:64px;padding:10px 9px;border:1px solid #55534c;text-align:center}.colour-countdown-unit strong{display:block;font:700 27px 'Space Grotesk';color:#fff}.colour-countdown-unit small{font:9px 'DM Mono';color:#c7c4ba;text-transform:uppercase;letter-spacing:.08em}
+.colour-launch-status{display:inline-block;margin-top:12px;padding:6px 9px;background:var(--orange);color:var(--ink);font:10px 'DM Mono';letter-spacing:.06em;text-transform:uppercase}
+.colour-result{display:none}.poll-results-final .colour-result{display:block}
+.colour-vote-section.poll-not-open .colour-swatch,.colour-vote-section.poll-not-open .colour-vote-button,.colour-vote-section.poll-closed .colour-swatch,.colour-vote-section.poll-closed .colour-vote-button{opacity:.48;pointer-events:none}
+.colour-vote-section.poll-not-open .colour-vote-button,.colour-vote-section.poll-closed .colour-vote-button{display:none}
+.colour-vote-section.poll-not-open .colour-swatch{cursor:default}
+.colour-modal-backdrop{position:fixed;inset:0;z-index:10050;background:rgba(18,17,15,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.colour-modal-backdrop[hidden]{display:none!important}.colour-modal{position:relative;width:min(620px,100%);background:var(--paper);color:var(--ink);padding:clamp(24px,5vw,42px);box-shadow:0 22px 80px #0005}
+.colour-modal-close{position:absolute;right:14px;top:12px;border:1px solid var(--line);background:transparent;padding:7px 10px;cursor:pointer;font:11px 'DM Mono'}
+.colour-modal .kicker{margin-bottom:12px}.colour-modal h2{font:700 clamp(38px,7vw,68px)/.88 'Space Grotesk';letter-spacing:-.08em;margin:12px 0 16px}.colour-modal p{font-size:13px;line-height:1.8;color:var(--muted);max-width:490px}.colour-modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.colour-modal-actions button{border:1px solid var(--ink);background:var(--ink);color:white;padding:12px 16px;font:11px 'DM Mono';cursor:pointer}.colour-modal-actions button.secondary{background:transparent;color:var(--ink)}
+@media(max-width:600px){.colour-launch-panel{grid-template-columns:1fr}.colour-countdown{justify-content:flex-start}.colour-countdown-unit{min-width:56px}.colour-countdown-unit strong{font-size:23px}}
+</style>
 </head>
 <body>
 <header><a class="logo" href="#home">THE ORANGE <i>ROOM.</i></a><nav><a href="#home" data-en="Home" data-ko="홈">Home</a><button type="button" id="headerAlertsButton" class="header-alert-bell" aria-label="Open What’s New" data-en-aria="Open What’s New" data-ko-aria="새 소식 열기" title="What’s New!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="alertUnreadCount" class="alert-unread-count" hidden>0</span></button>
@@ -399,6 +444,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
     </details>
     <details class="sidebar-calendar-link">
       <summary data-en="Orange Calendar" data-ko="오렌지 캘린더">Orange Calendar</summary>
+      <a href="#hle-colours" data-en="The Colours of HLE" data-ko="HLE의 컬러">The Colours of HLE</a>
     </details>
     <details>
       <summary data-en="Matchroom" data-ko="경기 기록">Matchroom</summary>
@@ -516,6 +562,14 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
  <div class="orange-calendar-admin game-highlight-admin"><div class="kicker">FAN FAVOURITE · HIGHLIGHT EDITOR</div><p>Add the featured match and official highlight video here. Visitors will only see the match title and video preview, then rate it with orange stars.</p><form id="gameHighlightAdminForm"><input id="adminSeriesTitle" required maxlength="100" placeholder="Match / series title"><input id="adminSeriesVideo" type="url" required placeholder="YouTube / Vimeo highlight link"><button type="submit">＋ Publish game highlights</button></form><p class="orange-local-note">Saved in this browser for now. Connect this editor to Supabase for a shared admin-published highlight.</p></div>
  <div class="orange-calendar-admin"><div class="kicker" data-en="ARCHIVE EDITOR" data-ko="아카이브 편집">ARCHIVE EDITOR</div><p data-en="Add a verified player birthday or stream schedule. Entries are saved in this browser on this device." data-ko="확인된 선수 생일 또는 방송 일정을 추가하세요. 항목은 현재 기기의 브라우저에 저장됩니다.">Add a verified player birthday or stream schedule. Entries are saved in this browser on this device.</p><form id="orangeCalendarForm"><select id="orangeCalendarType"><option value="birthday">Birthday</option><option value="stream">Stream</option></select><select id="orangeCalendarPlayer"><option>Kiin</option><option>Canyon</option><option>Zeka</option><option>Gumayusi</option><option>Career</option></select><input id="orangeCalendarDate" type="date" required><label class="sr-only" for="orangeCalendarTime">Stream time in Korea Standard Time</label><input id="orangeCalendarTime" type="time" aria-label="Stream time in Korea Standard Time"><input id="orangeCalendarTitle" maxlength="100" placeholder="Stream title / birthday note (optional)"><input id="orangeCalendarUrl" type="url" placeholder="Stream link (optional)"><button type="submit">＋ Add to calendar</button></form><p class="orange-local-note" data-en="Note: these entries are local to this browser until connected to your shared database." data-ko="안내: 공유 데이터베이스에 연결하기 전까지 이 항목은 현재 브라우저에만 저장됩니다.">Note: these entries are local to this browser until connected to your shared database.</p></div>
  </div>
+</section>
+
+<section class="section colour-vote-section" id="hle-colours" style="scroll-margin-top:110px">
+ <div class="section-top"><div><div class="kicker" data-en="A community colour project · 2027 roster" data-ko="팬들과 함께 만드는 컬러 프로젝트 · 2027 선수단">A community colour project · 2027 roster</div><h2 data-en="THE COLOURS<br>OF HLE." data-ko="HLE의<br>컬러.">THE COLOURS<br>OF HLE.</h2></div><p class="section-note" data-en="One colour for every player, chosen by the fans." data-ko="팬들이 직접 선택하는 선수별 대표 컬러.">One colour for every player, chosen by the fans.</p></div>
+ <p class="colour-vote-intro" data-en="What colour do you associate with each player? Choose one shade for every player. You can change your vote while the poll is open. The current leading colour will be used as a temporary marker for that player's solo schedule in the Orange Calendar; team-wide HLE events stay orange." data-ko="각 선수에게 가장 잘 어울린다고 생각하는 색은 무엇인가요? 선수마다 한 가지 색을 선택해 주세요. 투표가 진행되는 동안에는 선택을 변경할 수 있습니다. 현재 1위 컬러는 오렌지 캘린더에서 해당 선수의 개인 일정에 임시로 적용되며, 팀 전체 일정은 기존 오렌지색으로 표시됩니다.">What colour do you associate with each player? Choose one shade for every player. You can change your vote while the poll is open. The current leading colour will be used as a temporary marker for that player's solo schedule in the Orange Calendar; team-wide HLE events stay orange.</p>
+ <div class="colour-launch-panel" id="colourLaunchPanel"><div><div class="mono" data-en="VOTING WINDOW · KOREA STANDARD TIME" data-ko="투표 기간 · 한국 표준시">VOTING WINDOW · KOREA STANDARD TIME</div><h3 id="colourLaunchHeading" data-en="The palette is almost ready." data-ko="컬러 투표가 곧 시작됩니다.">The palette is almost ready.</h3><p id="colourLaunchDescription" data-en="Voting opens December 1 at 11:30 PM KST and closes December 4 at 11:30 PM KST. Pick one colour for each player during the 72-hour window." data-ko="투표는 12월 1일 오후 11시 30분에 시작해 12월 4일 오후 11시 30분에 종료됩니다. 72시간 동안 선수마다 한 가지 컬러를 선택해 주세요.">Voting opens December 1 at 11:30 PM KST and closes December 4 at 11:30 PM KST. Pick one colour for each player during the 72-hour window.</p><span class="colour-launch-status" id="colourLaunchStatus">COUNTDOWN TO OPENING</span></div><div class="colour-countdown" id="colourCountdown" aria-live="off"><div class="colour-countdown-unit"><strong>--</strong><small>Days</small></div><div class="colour-countdown-unit"><strong>--</strong><small>Hours</small></div><div class="colour-countdown-unit"><strong>--</strong><small>Minutes</small></div><div class="colour-countdown-unit"><strong>--</strong><small>Seconds</small></div></div></div>
+ <div class="colour-vote-grid" id="hleColourVoteGrid" aria-live="polite"><p class="colour-poll-note" data-en="Loading the community palette…" data-ko="팬 컬러 투표를 불러오는 중…">Loading the community palette…</p></div>
+ <p class="colour-poll-note" data-en="Votes are stored without names or email addresses. One vote per player is remembered in this browser; clearing browser data may reset your voting identity." data-ko="투표에는 이름이나 이메일 주소를 저장하지 않습니다. 이 브라우저에서 선수별 한 표를 기억하며, 브라우저 데이터를 삭제하면 투표 기록이 초기화될 수 있습니다.">Votes are stored without names or email addresses. One vote per player is remembered in this browser; clearing browser data may reset your voting identity.</p>
 </section>
 
 <section class="section" id="matches"><div class="section-top"><div><div class="kicker" data-en="The competitive record" data-ko="대회 기록">The competitive record</div><h2 data-en="MATCHROOM." data-ko="경기 기록.">MATCHROOM.</h2></div><p class="section-note" data-en="A fan-maintained match log. Add verified scores and source links." data-ko="팬이 관리하는 경기 기록입니다. 확인된 스코어와 출처 링크를 추가하세요.">A fan-maintained match log. Add verified scores and source links.</p></div><div class="match-layout"><div class="match-intro"><div class="mono" data-en="HLE · MATCH LOG" data-ko="HLE · 경기 기록">HLE · MATCH LOG</div><b data-en="THE GAME<br>IS THE STORY." data-ko="경기가 곧<br>이야기입니다.">THE GAME<br>IS THE STORY.</b><span class="mono" data-en="Results and series notes" data-ko="경기 결과 및 시리즈 메모">Results and series notes</span></div><div class="match-list" id="matchList"></div></div></section>
@@ -2024,7 +2078,7 @@ loadAlerts();
    const streams=valid?rows.filter(x=>x.type==='stream'&&x.date===date):[];
    const isToday=valid&&today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===n;
    const streamSummary=streams.length?`<span class="orange-cal-event stream team-stream-event"><b>▶ ${ko?'팀 방송':'TEAM STREAM'}</b><span class="team-stream-players">${streams.map(x=>`${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}`).join(' · ')}</span><small>${safe(formatVisitorStreamTime(streams[0].date,streams[0].timeKst,streams[0].endTimeKst))}</small></span>`:'';
-   const eventCards=events.map(x=>`<span class="orange-cal-event player-event"><b>🗓 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}</b><small>${safe(ko?(x.titleKo||x.title):x.title)}</small></span>`).join('');
+   const eventCards=events.map(x=>{const playerColour=(window.ORANGE_ROOM_PLAYER_COLOURS||{})[x.player];const colourHex=({rose:"#D96C8B",red:"#C94F4F",orange:"#E88942",gold:"#D5AD3F",sage:"#829B78",teal:"#4E9B98",blue:"#648CC7",lavender:"#9A83C8",violet:"#7957A8",brown:"#96745D"})[playerColour]||"#ed6b32";return `<span class="orange-cal-event player-event" style="--player-event-color:${colourHex}"><b>🗓 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}</b><small>${safe(ko?(x.titleKo||x.title):x.title)}</small></span>`;}).join('');
    out+=`<div class="orange-cal-day ${valid?'':'muted'} ${isToday?'today':''}">${valid?`<span class="cal-day-number">${n}</span>`:''}${streamSummary}${eventCards}${ev.map(x=>`<span class="orange-cal-event birthday">🎂 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}${x.title?' · '+safe(ko?(x.title==='Birthday'?'생일':x.title):x.title):''}</span>`).join('')}</div>`;
   }
   grid.innerHTML=out;
@@ -2033,6 +2087,7 @@ loadAlerts();
  $('orangeCalPrev')?.addEventListener('click',()=>{calMonth.setMonth(calMonth.getMonth()-1);renderCalendar();});
  $('orangeCalNext')?.addEventListener('click',()=>{calMonth.setMonth(calMonth.getMonth()+1);renderCalendar();});
  $('site-language')?.addEventListener('change',renderCalendar);
+ window.renderOrangeRoomCalendar=renderCalendar;
  renderCalendar();
  function videoEmbed(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return 'https://www.youtube-nocookie.com/embed/'+u.pathname.slice(1);if(u.hostname.includes('youtube.com')){const id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop();return id?'https://www.youtube-nocookie.com/embed/'+id:'';}if(u.hostname.includes('vimeo.com'))return 'https://player.vimeo.com/video/'+u.pathname.split('/').filter(Boolean).pop();}catch{}return '';}
  function previewLink(inputId,previewId){const input=$(inputId),box=$(previewId);if(!input||!box)return;const paint=()=>{const url=input.value.trim();if(!url){box.innerHTML='<span>PREVIEW WILL APPEAR HERE</span>';return;}const embed=videoEmbed(url);box.innerHTML=embed?`<iframe src="${safe(embed)}" title="Video preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<a href="${safe(url)}" target="_blank" rel="noopener">↗ OPEN LINK<span class="preview-caption">${safe(url)}</span></a>`;};input.addEventListener('input',paint);input.addEventListener('change',paint);}
@@ -2068,4 +2123,63 @@ $('site-language')?.addEventListener('change',()=>{if(window.__orangeSkyAdmin)lo
 async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try{const {data:past,error}=await supabaseClient.from('support_stars').select('sky_date').lt('sky_date',skyDate()).order('sky_date',{ascending:true}).limit(5000);if(error)throw error;const dates=[...new Set((past||[]).map(x=>x.sky_date))];for(const date of dates)await saveSkySnapshot(date);}catch(e){console.warn('Daily sky snapshot:',e.message);}await loadOrangeSky();}
 
 </script>
+
+<script>
+(()=>{
+ const COLOUR_PLAYERS=[{"name":"Kiin","ko":"기인","emoji":"🐸"},{"name":"Canyon","ko":"캐니언","emoji":"🐻‍❄️"},{"name":"Zeka","ko":"제카","emoji":"🐣"},{"name":"Gumayusi","ko":"구마유시","emoji":"🐻"},{"name":"Career","ko":"커리어","emoji":"🦊"}];
+ const COLOUR_OPTIONS=[{"key":"blush","name":"Blush Pink","nameKo":"블러시 핑크","hex":"#F4B6C2"},{"key":"rose","name":"Rose","nameKo":"로즈","hex":"#D96C8B"},{"key":"raspberry","name":"Raspberry","nameKo":"라즈베리","hex":"#B83262"},{"key":"crimson","name":"Crimson","nameKo":"크림슨","hex":"#C62845"},{"key":"burgundy","name":"Burgundy","nameKo":"버건디","hex":"#722F45"},{"key":"butter","name":"Butter Yellow","nameKo":"버터 옐로","hex":"#F5E6A8"},{"key":"lemon","name":"Lemon","nameKo":"레몬","hex":"#E8D94A"},{"key":"mint","name":"Mint","nameKo":"민트","hex":"#A8DCC5"},{"key":"sage","name":"Sage","nameKo":"세이지","hex":"#829B78"},{"key":"emerald","name":"Emerald","nameKo":"에메랄드","hex":"#16845B"},{"key":"teal","name":"Teal","nameKo":"틸","hex":"#4E9B98"},{"key":"sky","name":"Sky Blue","nameKo":"스카이 블루","hex":"#87CEEB"},{"key":"periwinkle","name":"Periwinkle","nameKo":"페리윙클","hex":"#929FE0"},{"key":"cobalt","name":"Cobalt","nameKo":"코발트","hex":"#2855B5"},{"key":"navy","name":"Navy","nameKo":"네이비","hex":"#243653"},{"key":"lilac","name":"Lilac","nameKo":"라일락","hex":"#C8A2D8"},{"key":"lavender","name":"Lavender","nameKo":"라벤더","hex":"#9A83C8"},{"key":"plum","name":"Plum","nameKo":"플럼","hex":"#7957A8"},{"key":"mocha","name":"Mocha","nameKo":"모카","hex":"#96745D"},{"key":"charcoal","name":"Charcoal","nameKo":"차콜","hex":"#454545"}];
+ const COLOUR_VOTER_KEY='orangeRoomColourVoterV1';
+ const POLL_OPENS_AT=Date.parse('2026-12-01T23:30:00+09:00');
+ const POLL_CLOSES_AT=Date.parse('2026-12-04T23:30:00+09:00');
+ const pollNow=()=>Date.now(),pollIsOpen=()=>pollNow()>=POLL_OPENS_AT&&pollNow()<POLL_CLOSES_AT,pollIsClosed=()=>pollNow()>=POLL_CLOSES_AT;
+ const colourLang=()=>document.documentElement.lang==='ko';
+ const countdownEl=document.getElementById('colourCountdown'),launchPanel=document.getElementById('colourLaunchPanel'),launchHeading=document.getElementById('colourLaunchHeading'),launchDesc=document.getElementById('colourLaunchDescription'),launchStatus=document.getElementById('colourLaunchStatus'),colourSection=document.getElementById('hle-colours');
+ function updateColourClock(){const now=pollNow(),target=now<POLL_OPENS_AT?POLL_OPENS_AT:POLL_CLOSES_AT,remaining=Math.max(0,target-now),days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000),mins=Math.floor(remaining%3600000/60000),secs=Math.floor(remaining%60000/1000);const units=colourLang()?[['일',days],['시간',hours],['분',mins],['초',secs]]:[['Days',days],['Hours',hours],['Minutes',mins],['Seconds',secs]];if(countdownEl)countdownEl.innerHTML=units.map(([label,val])=>`<div class="colour-countdown-unit"><strong>${String(val).padStart(2,'0')}</strong><small>${label}</small></div>`).join('');if(now<POLL_OPENS_AT){colourSection?.classList.add('poll-not-open');colourSection?.classList.remove('poll-closed','poll-results-final');launchHeading.textContent=colourText('The palette is almost ready.','컬러 투표가 곧 시작됩니다.');launchDesc.textContent=colourText('Voting opens December 1 at 11:30 PM KST and closes December 4 at 11:30 PM KST. Pick one colour for each player during the 72-hour window.','투표는 12월 1일 오후 11시 30분에 시작해 12월 4일 오후 11시 30분에 종료됩니다. 72시간 동안 선수마다 한 가지 컬러를 선택해 주세요.');launchStatus.textContent=colourText('COUNTDOWN TO OPENING','투표 시작까지');}else if(now<POLL_CLOSES_AT){colourSection?.classList.remove('poll-not-open','poll-closed','poll-results-final');launchHeading.textContent=colourText('The vote is now open!','컬러 투표가 시작됐어요!');launchDesc.textContent=colourText('You have 72 hours to choose one colour for each player. You can change your selection until voting closes.','선수마다 한 가지 컬러를 선택해 주세요. 투표가 종료되기 전까지 선택을 변경할 수 있습니다.');launchStatus.textContent=colourText('VOTING IS OPEN','투표 진행 중');}else{colourSection?.classList.remove('poll-not-open');colourSection?.classList.add('poll-closed','poll-results-final');launchHeading.textContent=colourText('Voting has closed.','투표가 종료되었습니다.');launchDesc.textContent=colourText('Thank you for helping choose the colours of HLE. The final winning colours will mark each player’s solo schedule.','HLE의 대표 컬러를 함께 골라 주셔서 감사합니다. 최종 1위 컬러는 선수별 개인 일정에 표시됩니다.');launchStatus.textContent=colourText('VOTING CLOSED · FINAL RESULTS','투표 종료 · 최종 결과');} }
+ updateColourClock();let lastPollPhase=pollNow()<POLL_OPENS_AT?'before':pollNow()<POLL_CLOSES_AT?'open':'closed';setInterval(()=>{updateColourClock();const phase=pollNow()<POLL_OPENS_AT?'before':pollNow()<POLL_CLOSES_AT?'open':'closed';if(phase!==lastPollPhase){lastPollPhase=phase;if(window.supabase&&window.supabase.createClient&&typeof supabaseClient!=='undefined')refreshColourPoll();}},1000);
+ const inviteModal=document.getElementById('colourInviteModal');function closeColourInvite(){if(inviteModal)inviteModal.hidden=true;sessionStorage.setItem('orangeRoomColourInviteSeen','1');}function openColourInvite(){if(inviteModal)inviteModal.hidden=false;}
+ document.getElementById('colourInviteClose')?.addEventListener('click',closeColourInvite);document.getElementById('colourInviteLater')?.addEventListener('click',closeColourInvite);document.getElementById('colourInviteGo')?.addEventListener('click',()=>{closeColourInvite();document.getElementById('hle-colours')?.scrollIntoView({behavior:'smooth'});});inviteModal?.addEventListener('click',e=>{if(e.target===inviteModal)closeColourInvite();});
+ if(!sessionStorage.getItem('orangeRoomColourInviteSeen'))setTimeout(openColourInvite,650);
+
+ const COLOUR_NAMES={Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'};
+ const colourSafe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function getColourVoter(){let id=localStorage.getItem(COLOUR_VOTER_KEY);if(!id){id=crypto.randomUUID?crypto.randomUUID():('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));localStorage.setItem(COLOUR_VOTER_KEY,id)}return id;}
+ let colourVoter=getColourVoter(),colourSelections={},colourLeaders={};
+ const colourGrid=document.getElementById('hleColourVoteGrid');
+ if(!colourGrid||!window.supabase||!window.supabase.createClient)return;
+ function colourText(en,ko){return colourLang()?ko:en;}
+ function renderColourCards(results=[],mine={}){
+  colourSelections={...mine};colourLeaders={};
+  if(pollIsClosed())for(const p of COLOUR_PLAYERS){const tally=COLOUR_OPTIONS.map(c=>({ ...c,count:Number(results.find(r=>r.player_name===p.name&&r.color_name===c.key)?.votes||0)}));const max=Math.max(0,...tally.map(x=>x.count));if(max>0)colourLeaders[p.name]=tally.find(x=>x.count===max)?.key||'';}
+  colourGrid.innerHTML=COLOUR_PLAYERS.map(p=>{
+   const selected=colourSelections[p.name]||'';const tally=COLOUR_OPTIONS.map(c=>({...c,count:Number(results.find(r=>r.player_name===p.name&&r.color_name===c.key)?.votes||0)}));const total=tally.reduce((n,c)=>n+c.count,0);const leader=colourLeaders[p.name];const leaderData=COLOUR_OPTIONS.find(c=>c.key===leader);
+   return `<article class="colour-player-card" data-colour-player="${p.name}"><div class="colour-player-head"><span class="colour-player-emoji">${p.emoji}</span><div><h3>${colourText(p.name,p.ko)}</h3><small>${colourText('CHOOSE THEIR COLOUR','대표 컬러 선택')}</small></div></div><div class="colour-swatches">${COLOUR_OPTIONS.map(c=>`<button type="button" class="colour-swatch" data-colour="${c.key}" aria-label="${colourText(c.name,c.nameKo)}" aria-pressed="${selected===c.key?'true':'false'}"><span class="colour-swatch-dot" style="background:${c.hex}"></span><span class="colour-swatch-name">${colourText(c.name,c.nameKo)}</span></button>`).join('')}</div><div class="colour-player-footer"><button type="button" class="colour-vote-button" data-colour-submit="${p.name}" ${selected?'':'disabled'}>${colourText(selected?'VOTE / CHANGE':'SELECT A COLOUR','선택 완료 / 변경')}</button><span class="colour-vote-status" data-colour-status="${p.name}">${selected?colourText('Your choice is selected','선택한 색이 표시되어 있어요'):colourText('Choose one shade','색상을 선택해 주세요')}</span></div><div class="colour-result"><strong>${total?colourText(`${total} vote${total===1?'':'s'}`,`총 ${total}표`):colourText('No votes yet','아직 투표가 없습니다')}</strong>${leaderData?` · ${colourText(leaderData.name,leaderData.nameKo)} ${colourText('is currently leading','현재 1위')}`:''}<div class="colour-result-bar"><span style="width:${total&&leaderData?Math.round(leaderData?100*tally.find(x=>x.key===leader)?.count/total:0):0}%;background:${leaderData?.hex||'#ddd'}"></span></div></div></article>`;
+  }).join('');
+  colourGrid.querySelectorAll('[data-colour-player]').forEach(card=>{
+   const player=card.dataset.colourPlayer;
+   card.querySelectorAll('[data-colour]').forEach(btn=>{btn.disabled=!pollIsOpen();btn.addEventListener('click',()=>{colourSelections[player]=btn.dataset.colour;card.querySelectorAll('[data-colour]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));const submit=card.querySelector('[data-colour-submit]');submit.disabled=false;card.querySelector(`[data-colour-status="${player}"]`).textContent=colourText('Ready to submit','투표할 준비가 되었어요');});});
+   const submitBtn=card.querySelector('[data-colour-submit]');submitBtn.disabled=!pollIsOpen()||!colourSelections[player];submitBtn.addEventListener('click',()=>submitColourVote(player,card));
+  });
+  window.ORANGE_ROOM_PLAYER_COLOURS=colourLeaders;
+  if(typeof window.renderOrangeRoomCalendar==='function')window.renderOrangeRoomCalendar();
+ }
+ async function loadColourResults(){const {data,error}=await supabaseClient.rpc('get_player_colour_results');if(error)throw error;return data||[];}
+ async function loadMyColourVotes(){const {data,error}=await supabaseClient.rpc('get_my_player_colour_votes',{p_voter_id:colourVoter});if(error)return {};return Object.fromEntries((data||[]).map(x=>[x.player_name,x.color_name]));}
+ async function refreshColourPoll(){try{if(!pollIsOpen()&&!pollIsClosed()){renderColourCards([],{});return;}const [results,mine]=await Promise.all([loadColourResults(),loadMyColourVotes()]);renderColourCards(results,mine);}catch(e){console.warn('HLE colour poll:',e);colourGrid.innerHTML=`<p class="colour-poll-note">${colourText('The colour poll is not connected yet. The site owner needs to run the setup SQL in Supabase before voting can begin.','컬러 투표가 아직 연결되지 않았습니다. 사이트 관리자가 Supabase에서 설정 SQL을 실행하면 투표를 시작할 수 있습니다.')}</p>`;}}
+ async function submitColourVote(player,card){if(!pollIsOpen())return;const color=colourSelections[player];if(!color)return;const button=card.querySelector('[data-colour-submit]'),status=card.querySelector(`[data-colour-status="${player}"]`);button.disabled=true;status.textContent=colourText('Submitting…','투표 중…');try{const {error}=await supabaseClient.rpc('submit_player_colour_vote',{p_voter_id:colourVoter,p_player_name:player,p_color_name:color});if(error)throw error;status.textContent=colourText('Vote saved!','투표가 저장됐어요!');await refreshColourPoll();}catch(e){console.error(e);button.disabled=false;status.textContent=colourText('Could not save. Please try again.','저장하지 못했어요. 다시 시도해 주세요.');}}
+ document.getElementById('site-language')?.addEventListener('change',()=>{updateColourClock();refreshColourPoll();});
+ refreshColourPoll();
+})();
+</script>
+
+
+<div class="colour-modal-backdrop" id="colourInviteModal" hidden role="dialog" aria-modal="true" aria-labelledby="colourInviteTitle">
+ <div class="colour-modal">
+  <button type="button" class="colour-modal-close" id="colourInviteClose" aria-label="Close">✕</button>
+  <div class="kicker" data-en="A FAN-CHOSEN COLOUR PROJECT" data-ko="팬들이 직접 만드는 컬러 프로젝트">A FAN-CHOSEN COLOUR PROJECT</div>
+  <h2 id="colourInviteTitle" data-en="THE COLOURS<br>OF HLE." data-ko="HLE의<br>컬러.">THE COLOURS<br>OF HLE.</h2>
+  <p data-en="What colour feels most like each HLE player? The Colours of HLE is a community vote where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career. The winning colour for each player will be used to mark their solo schedules in the Orange Calendar. Team events will stay HLE orange. Voting opens at 11:30 PM KST on December 1 and stays open for 72 hours." data-ko="각 HLE 선수에게 가장 잘 어울리는 색은 무엇일까요? ‘HLE의 컬러’는 기인, 캐니언, 제카, 구마유시, 커리어 선수의 대표 컬러를 팬들이 직접 선택하는 투표 프로젝트입니다. 선수별 1위 컬러는 오렌지 캘린더에서 해당 선수의 개인 일정을 표시하는 데 사용되며, 팀 전체 일정은 HLE 오렌지색으로 유지됩니다. 투표는 12월 1일 오후 11시 30분(KST)에 시작되며 72시간 동안 진행됩니다.">What colour feels most like each HLE player? The Colours of HLE is a community vote where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career. The winning colour for each player will be used to mark their solo schedules in the Orange Calendar. Team events will stay HLE orange. Voting opens at 11:30 PM KST on December 1 and stays open for 72 hours.</p>
+  <div class="colour-modal-actions"><button type="button" id="colourInviteGo" data-en="EXPLORE THE PROJECT ↗" data-ko="프로젝트 보기 ↗">EXPLORE THE PROJECT ↗</button><button type="button" class="secondary" id="colourInviteLater" data-en="MAYBE LATER" data-ko="나중에 보기">MAYBE LATER</button></div>
+ </div>
+</div>
+
 </body></html>
