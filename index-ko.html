@@ -420,12 +420,12 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 .colour-modal-backdrop{position:fixed;inset:0;z-index:10050;background:rgba(18,17,15,.72);display:flex;align-items:center;justify-content:center;padding:18px}
 .colour-modal-backdrop[hidden]{display:none!important}.colour-modal{position:relative;width:min(620px,100%);background:var(--paper);color:var(--ink);padding:clamp(24px,5vw,42px);box-shadow:0 22px 80px #0005}
 .colour-modal-close{position:absolute;right:14px;top:12px;border:1px solid var(--line);background:transparent;padding:7px 10px;cursor:pointer;font:11px 'DM Mono'}
-.colour-modal .kicker{margin-bottom:12px}.colour-modal h2{font:700 clamp(38px,7vw,68px)/.88 'Space Grotesk';letter-spacing:-.08em;margin:12px 0 16px}.colour-modal p{font-size:13px;line-height:1.8;color:var(--muted);max-width:490px}.colour-modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.colour-modal-actions button{border:1px solid var(--ink);background:var(--ink);color:white;padding:12px 16px;font:11px 'DM Mono';cursor:pointer}.colour-modal-actions button.secondary{background:transparent;color:var(--ink)}
+.colour-modal .kicker{margin-bottom:12px}.colour-modal p strong{color:var(--ink);font-weight:800;background:linear-gradient(transparent 58%,rgba(255,91,35,.22) 58%)}.colour-modal-highlight{display:flex;flex-direction:column;gap:5px;margin-top:16px;padding:13px 15px;border-left:4px solid var(--orange);background:#171715;color:#fff}.colour-modal-highlight span{font:10px 'DM Mono';letter-spacing:.12em;color:#ff8a5b}.colour-modal-highlight strong{font-size:14px;color:#fff}.colour-modal-highlight b{font-size:12px;color:#ff8a5b}.colour-modal h2{font:700 clamp(38px,7vw,68px)/.88 'Space Grotesk';letter-spacing:-.08em;margin:12px 0 16px}.colour-modal p{font-size:13px;line-height:1.8;color:var(--muted);max-width:490px}.colour-modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.colour-modal-actions button{border:1px solid var(--ink);background:var(--ink);color:white;padding:12px 16px;font:11px 'DM Mono';cursor:pointer}.colour-modal-actions button.secondary{background:transparent;color:var(--ink)}
 @media(max-width:600px){.colour-launch-panel{grid-template-columns:1fr}.colour-countdown{justify-content:flex-start}.colour-countdown-unit{min-width:56px}.colour-countdown-unit strong{font-size:23px}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#home">THE ORANGE <i>ROOM.</i></a><nav><a href="#home" data-en="Home" data-ko="홈">Home</a><a href="#hle-colours" class="header-colours-link" data-en="The Colours of HLE" data-ko="HLE의 컬러">The Colours of HLE</a><button type="button" id="headerAlertsButton" class="header-alert-bell" aria-label="Open What’s New" data-en-aria="Open What’s New" data-ko-aria="새 소식 열기" title="What’s New!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="alertUnreadCount" class="alert-unread-count" hidden>0</span></button>
+<header><a class="logo" href="#home">THE ORANGE <i>ROOM.</i></a><nav><a href="#home" data-en="Home" data-ko="홈">Home</a><a href="#hle-colours" class="header-colours-link" data-en="The Colours of HLE" data-ko="나만의 선수 컬러">The Colours of HLE</a><button type="button" id="headerAlertsButton" class="header-alert-bell" aria-label="Open What’s New" data-en-aria="Open What’s New" data-ko-aria="새 소식 열기" title="What’s New!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="alertUnreadCount" class="alert-unread-count" hidden>0</span></button>
 <select id="site-language" class="lang" aria-label="언어 선택">
   <option value="en" lang="en">English</option>
   <option value="ko" lang="ko" selected>한국어</option>
@@ -444,7 +444,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
     </details>
     <details class="sidebar-calendar-link">
       <summary data-en="Orange Calendar" data-ko="오렌지 캘린더">Orange Calendar</summary>
-      <a href="#hle-colours" data-en="The Colours of HLE" data-ko="HLE의 컬러">The Colours of HLE</a>
+      <a href="#hle-colours" data-en="The Colours of HLE" data-ko="나만의 선수 컬러">The Colours of HLE</a>
     </details>
     <details>
       <summary data-en="Matchroom" data-ko="경기 기록">Matchroom</summary>
@@ -565,7 +565,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 </section>
 
 <section class="section colour-vote-section" id="hle-colours" style="scroll-margin-top:110px">
- <div class="section-top"><div><div class="kicker" data-en="A community colour project · 2027 roster" data-ko="팬들과 함께 만드는 컬러 프로젝트 · 2027 선수단">A community colour project · 2027 roster</div><h2 data-en="THE COLOURS<br>OF HLE." data-ko="HLE의<br>컬러.">THE COLOURS<br>OF HLE.</h2></div><p class="section-note" data-en="One colour for every player, chosen by the fans." data-ko="팬들이 직접 선택하는 선수별 대표 컬러.">One colour for every player, chosen by the fans.</p></div>
+ <div class="section-top"><div><div class="kicker" data-en="A community colour project · 2027 roster" data-ko="팬들과 함께 만드는 컬러 프로젝트 · 2027 선수단">A community colour project · 2027 roster</div><h2 data-en="THE COLOURS<br>OF HLE." data-ko="우리 선수들에게<br>어울리는 컬러는?">THE COLOURS<br>OF HLE.</h2></div><p class="section-note" data-en="One colour for every player, chosen by the fans." data-ko="팬들이 직접 선택하는 선수별 대표 컬러.">One colour for every player, chosen by the fans.</p></div>
  <p class="colour-vote-intro" data-en="What colour do you associate with each player? Choose one shade for every player. You can change your vote while the poll is open. The current leading colour will be used as a temporary marker for that player's solo schedule in the Orange Calendar; team-wide HLE events stay orange." data-ko="각 선수에게 가장 잘 어울린다고 생각하는 색은 무엇인가요? 선수마다 한 가지 색을 선택해 주세요. 투표가 진행되는 동안에는 선택을 변경할 수 있습니다. 현재 1위 컬러는 오렌지 캘린더에서 해당 선수의 개인 일정에 임시로 적용되며, 팀 전체 일정은 기존 오렌지색으로 표시됩니다.">What colour do you associate with each player? Choose one shade for every player. You can change your vote while the poll is open. The current leading colour will be used as a temporary marker for that player's solo schedule in the Orange Calendar; team-wide HLE events stay orange.</p>
  <div class="colour-launch-panel" id="colourLaunchPanel"><div><div class="mono" data-en="VOTING WINDOW · KOREA STANDARD TIME" data-ko="투표 기간 · 한국 표준시">VOTING WINDOW · KOREA STANDARD TIME</div><h3 id="colourLaunchHeading" data-en="The palette is almost ready." data-ko="컬러 투표가 곧 시작됩니다.">The palette is almost ready.</h3><p id="colourLaunchDescription" data-en="Voting opens December 2 at 11:30 PM KST and closes December 5 at 11:30 PM KST. Pick one colour for each player during the 72-hour window." data-ko="투표는 12월 2일 오후 11시 30분에 시작해 12월 5일 오후 11시 30분에 종료됩니다. 72시간 동안 선수마다 한 가지 컬러를 선택해 주세요.">Voting opens December 2 at 11:30 PM KST and closes December 5 at 11:30 PM KST. Pick one colour for each player during the 72-hour window.</p><span class="colour-launch-status" id="colourLaunchStatus">COUNTDOWN TO OPENING</span></div><div class="colour-countdown" id="colourCountdown" aria-live="off"><div class="colour-countdown-unit"><strong>--</strong><small>Days</small></div><div class="colour-countdown-unit"><strong>--</strong><small>Hours</small></div><div class="colour-countdown-unit"><strong>--</strong><small>Minutes</small></div><div class="colour-countdown-unit"><strong>--</strong><small>Seconds</small></div></div></div>
  <div class="colour-vote-grid" id="hleColourVoteGrid" aria-live="polite"><p class="colour-poll-note" data-en="Loading the community palette…" data-ko="팬 컬러 투표를 불러오는 중…">Loading the community palette…</p></div>
@@ -2142,6 +2142,17 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
    if(!inviteModal)return;
    const closeColourInvite=()=>{inviteModal.hidden=true;};
    const openColourInvite=()=>{inviteModal.hidden=false;};
+   const syncColourInviteLanguage=()=>{
+     const ko=document.getElementById('site-language')?.value==='ko';
+     inviteModal.querySelectorAll('[data-en][data-ko], [data-en-html][data-ko-html]').forEach(el=>{
+       const value=ko?el.dataset.ko:el.dataset.en;
+       if(el.id==='colourInviteTitle'||el.dataset.enHtml||el.dataset.koHtml)el.innerHTML=ko?(el.dataset.koHtml||value):(el.dataset.enHtml||value);
+       else el.textContent=value;
+     });
+     document.getElementById('colourInviteClose')?.setAttribute('aria-label',ko?'닫기':'Close');
+   };
+   syncColourInviteLanguage();
+   document.getElementById('site-language')?.addEventListener('change',syncColourInviteLanguage);
    document.getElementById('colourInviteClose')?.addEventListener('click',closeColourInvite);
    document.getElementById('colourInviteLater')?.addEventListener('click',closeColourInvite);
    document.getElementById('colourInviteGo')?.addEventListener('click',()=>{
@@ -2187,11 +2198,12 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
 
 <div class="colour-modal-backdrop" id="colourInviteModal" hidden role="dialog" aria-modal="true" aria-labelledby="colourInviteTitle">
  <div class="colour-modal">
-  <button type="button" class="colour-modal-close" id="colourInviteClose" aria-label="Close">✕</button>
-  <div class="kicker" data-en="A FAN-CHOSEN COLOUR PROJECT" data-ko="팬들이 직접 만드는 컬러 프로젝트">A FAN-CHOSEN COLOUR PROJECT</div>
-  <h2 id="colourInviteTitle" data-en="THE COLOURS<br>OF HLE." data-ko="HLE의<br>컬러.">THE COLOURS<br>OF HLE.</h2>
-  <p data-en="What colour feels most like each HLE player? The Colours of HLE is a community vote where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career. The winning colour for each player will be used to mark their solo schedules in the Orange Calendar. Team events will stay HLE orange. Voting opens at 11:30 PM KST on December 2 and stays open for 72 hours." data-ko="각 HLE 선수에게 가장 잘 어울리는 색은 무엇일까요? ‘HLE의 컬러’는 기인, 캐니언, 제카, 구마유시, 커리어 선수의 대표 컬러를 팬들이 직접 선택하는 투표 프로젝트입니다. 선수별 1위 컬러는 오렌지 캘린더에서 해당 선수의 개인 일정을 표시하는 데 사용되며, 팀 전체 일정은 HLE 오렌지색으로 유지됩니다. 투표는 12월 2일 오후 11시 30분(KST)에 시작되며 72시간 동안 진행됩니다.">What colour feels most like each HLE player? The Colours of HLE is a community vote where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career. The winning colour for each player will be used to mark their solo schedules in the Orange Calendar. Team events will stay HLE orange. Voting opens at 11:30 PM KST on December 2 and stays open for 72 hours.</p>
-  <div class="colour-modal-actions"><button type="button" id="colourInviteGo" data-en="EXPLORE THE PROJECT ↗" data-ko="프로젝트 보기 ↗">EXPLORE THE PROJECT ↗</button><button type="button" class="secondary" id="colourInviteLater" data-en="MAYBE LATER" data-ko="나중에 보기">MAYBE LATER</button></div>
+  <button type="button" class="colour-modal-close" id="colourInviteClose" aria-label="닫기">✕</button>
+  <div class="kicker" data-en="A FAN-CHOSEN COLOUR PROJECT" data-ko="팬들이 함께 골라주는 우리 선수들의 컬러">A FAN-CHOSEN COLOUR PROJECT</div>
+  <h2 id="colourInviteTitle" data-en="THE COLOURS<br>OF HLE." data-ko="우리 선수들에게<br>어울리는 컬러는?">THE COLOURS<br>OF HLE.</h2>
+  <p data-en-html="What colour feels most like each HLE player? <strong>The Colours of HLE</strong> is a community vote where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career. <strong>The winning colour for each player will mark their solo schedules</strong> in the Orange Calendar, while team events stay HLE orange." data-ko-html="우리 선수들에게 가장 잘 어울리는 색은 어떤 색일까요? <strong>팬 여러분이 기인, 캐니언, 제카, 구마유시, 커리어 선수의 컬러를 직접 골라주는 프로젝트</strong>예요. 선수마다 한 가지 색을 선택해 주세요. <strong>가장 많은 선택을 받은 컬러는 오렌지 캘린더에서 해당 선수의 개인 일정을 표시하는 색</strong>으로 사용되고, 팀 일정은 기존 HLE 오렌지색으로 유지됩니다.">What colour feels most like each HLE player? <strong>The Colours of HLE</strong> is a community vote where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career. <strong>The winning colour for each player will mark their solo schedules</strong> in the Orange Calendar, while team events stay HLE orange.</p>
+  <div class="colour-modal-highlight"><span>투표 일정</span><strong>12월 2일 밤 11시 30분 (KST) 시작</strong><b>단 72시간 동안 진행돼요!</b></div>
+  <div class="colour-modal-actions"><button type="button" id="colourInviteGo" data-en="EXPLORE THE PROJECT ↗" data-ko="투표 프로젝트 보기 ↗">EXPLORE THE PROJECT ↗</button><button type="button" class="secondary" id="colourInviteLater" data-en="MAYBE LATER" data-ko="다음에 보기">MAYBE LATER</button></div>
  </div>
 </div>
 
