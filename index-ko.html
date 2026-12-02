@@ -2176,6 +2176,16 @@ async function loadAlerts(){
   created_at:"2026-11-30T09:00:00+05:30",
   link:"https://n.news.naver.com/article/003/0014354234?lfrom=twitter"
  };
+ const videoCalendarUpdate={
+  id:"orange-room-video-calendar-update-2026-12-02",
+  title:ko?"비디오룸 & 오렌지 캘린더 업데이트 🧡":"Video Room & Orange Calendar Update 🧡",
+  category:ko?"업데이트":"WEBSITE UPDATE",
+  body:ko
+   ?"비디오룸을 기존 로스터(ZKZGD)와 현재 로스터(KCZGC)로 나누고, 각 로스터 아래에 컬렉션을 정리해 원하는 영상을 더 쉽고 편하게 찾을 수 있도록 했습니다. 비디오 아카이브도 최신 영상까지 업데이트했습니다. 또한 12월 16일 LCK 어워즈 중계 일정이 오렌지 캘린더에 추가되었으며, 시간은 방문자의 현지 시간대로 자동 변환됩니다."
+   :"The Video Room has been organised into Past Roster (ZKZGD) and Present Roster (KCZGC), with collections grouped under each roster to make browsing and finding videos easier. The video archive has also been brought up to date with the latest available videos. The LCK Awards broadcast schedule on December 16 has been added to the Orange Calendar, with the time automatically converted to each visitor’s local timezone.",
+  created_at:"2026-12-02T16:00:00+05:30",
+  link:null
+ };
  const streamingScheduleUpdate={
   id:"orange-room-stream-schedule-2026-12-01",
   title:ko?"HLE 선수단 개인 방송 일정 안내":"HLE Players’ Streaming Schedule",
@@ -2195,7 +2205,7 @@ async function loadAlerts(){
  };
  const published=(error?[]:(data||[])).filter(a=>!isOldWelcome(a));
  // Keep the welcome notice pinned first; sort only the remaining published updates newest-first.
- const alerts=[welcome,streamingScheduleUpdate,recentUpdate,...published.sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).filter(a=>a.id!=="orange-room-update-2026-11-30")];
+ const alerts=[welcome,videoCalendarUpdate,streamingScheduleUpdate,recentUpdate,...published.sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).filter(a=>a.id!=="orange-room-update-2026-11-30")];
  window.__orangeRoomAlerts=alerts;
  window.__orangeRoomLatestAlertTime=alerts.reduce((latest,a)=>Math.max(latest,new Date(a.created_at).getTime()||0),0)||Date.now();
  updateAlertUnreadCount(alerts);
