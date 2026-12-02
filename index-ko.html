@@ -22,7 +22,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{--ink:#171714;--paper:#f1efe8;--muted:#77766f;--orange:#ff5b24;--line:#d5d1c7;--white:#fffefa;--soft:#e7e3d9}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}.mono{font:11px 'DM Mono',monospace;letter-spacing:.09em;text-transform:uppercase}
-header{padding:0 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;min-height:76px;background:var(--paper);position:sticky;top:0;z-index:9}.logo{font:700 18px 'Space Grotesk';letter-spacing:-.06em}.logo i{font-style:normal;color:var(--orange)}header>nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}header>nav>a,header>nav>button{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#57564f;background:none;border:0;cursor:pointer;padding:8px 0}.header-colours-link{color:var(--orange)!important;background:#111!important;padding:10px 13px!important;border-radius:3px;white-space:nowrap;font-weight:900!important;box-shadow:0 2px 0 rgba(0,0,0,.16)}.header-colours-link:hover{background:var(--orange)!important;color:#111!important;text-decoration:none;transform:translateY(-1px)}header>nav>a:hover,header>nav>button:hover{color:var(--orange)}.lang{background:var(--ink);color:var(--paper);padding:10px 13px;border:0;cursor:pointer;font:11px 'DM Mono'}.header-alert-bell{position:relative!important;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0!important;border:1px solid var(--line)!important;border-radius:50%;color:var(--ink)!important;background:transparent!important}.header-alert-bell svg{width:19px;height:19px;display:block}.header-alert-bell:hover{border-color:var(--orange)!important;color:var(--orange)!important}.alert-unread-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:var(--orange);color:white;font:700 10px/18px 'DM Sans';text-align:center;letter-spacing:0}.alert-unread-count[hidden]{display:none!important}#alerts{scroll-margin-top:100px}
+header{padding:0 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;min-height:76px;background:var(--paper);position:sticky;top:0;z-index:9}.logo{font:700 18px 'Space Grotesk';letter-spacing:-.06em}.logo i{font-style:normal;color:var(--orange)}header>nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}header>nav>a,header>nav>button{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#57564f;background:none;border:0;cursor:pointer;padding:8px 0}header>nav>a:hover,header>nav>button:hover{color:var(--orange)}.lang{background:var(--ink);color:var(--paper);padding:10px 13px;border:0;cursor:pointer;font:11px 'DM Mono'}.header-alert-bell{position:relative!important;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0!important;border:1px solid var(--line)!important;border-radius:50%;color:var(--ink)!important;background:transparent!important}.header-alert-bell svg{width:19px;height:19px;display:block}.header-alert-bell:hover{border-color:var(--orange)!important;color:var(--orange)!important}.alert-unread-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:var(--orange);color:white;font:700 10px/18px 'DM Sans';text-align:center;letter-spacing:0}.alert-unread-count[hidden]{display:none!important}#alerts{scroll-margin-top:100px}
 main{max-width:1440px;margin:auto;padding:0 5vw 90px}.kicker{color:var(--orange);font:11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase}
 .hero{padding:68px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;border-bottom:1px solid var(--ink)}.hero h1{font:700 clamp(58px,10vw,140px)/.84 'Space Grotesk';letter-spacing:-.095em;margin:20px 0 24px}.hero h1 span{color:var(--orange)}.hero-copy{max-width:550px;color:#66645c;font-size:15px;line-height:1.8}.hero-side{border-left:1px solid var(--line);padding:10px 0 10px 26px}.hero-side strong{font:600 44px 'Space Grotesk';display:block;letter-spacing:-.06em}.hero-side p{font-size:12px;color:var(--muted);max-width:260px}
 .ticker{margin:24px 0;background:var(--orange);color:var(--ink);padding:10px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -66,13 +66,11 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 }
 
 /* Official HLE latest uploads playlist */
-.youtube-library{background:#111;border:1px solid var(--line);padding:0;max-width:1000px;aspect-ratio:16/9;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.youtube-library>a{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
-.youtube-library img{display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center center!important}
-.youtube-library iframe{display:block;width:100%;height:100%;border:0;background:#111}
-.youtube-library-note{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 2px 2px}
+.youtube-library{background:#111;border:1px solid var(--line);padding:0;max-width:1000px;overflow:hidden}
+.youtube-library-player{width:100%;aspect-ratio:16/9;background:#111}
+.youtube-library-player iframe{display:block;width:100%;height:100%;border:0}
+.youtube-library-note{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 12px 12px}
 .youtube-library-note a{color:var(--orange);font:11px 'DM Mono';text-transform:uppercase}
-@media(max-width:600px){.youtube-library{width:100%;aspect-ratio:16/9}}
 /* HLE video collection cards */
 .video-folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 .video-folder-card{position:relative;display:block;min-height:210px;aspect-ratio:16/10;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
@@ -85,7 +83,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 @media(max-width:850px){.video-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.video-folder-grid{grid-template-columns:1fr}.video-folder-card{min-height:190px}}
 
-.video-era-heading{border-top:3px solid var(--orange);padding:26px 0 4px;margin-top:34px}.video-era-heading h3{font:700 clamp(42px,8vw,88px)/.9 "Space Grotesk";letter-spacing:-.09em;margin:8px 0}.video-era-heading p{font-size:12px;color:var(--muted);margin:0 0 4px}.video-collections{display:grid;gap:22px;margin-top:30px}.video-collection{background:var(--white);border:1px solid var(--line);padding:22px;scroll-margin-top:100px}.video-collection-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:17px}.video-collection-heading h3{font:700 clamp(24px,4vw,38px)/1 'Space Grotesk';letter-spacing:-.07em;margin:7px 0 0}.video-collection-heading>span{font:10px 'DM Mono';color:var(--muted);text-transform:uppercase}.video-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.video-card{display:block;background:var(--paper);border:1px solid var(--line);padding:8px;transition:transform .2s}.video-card:hover{transform:translateY(-3px)}.video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--soft)}.video-card b{display:block;padding:10px 3px 4px;font:11px 'DM Mono';text-transform:uppercase;color:var(--ink)}.playlist-embed{position:relative;width:100%;aspect-ratio:16/9;max-height:560px;background:var(--ink)}.playlist-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-collection .youtube-library-note{font-size:11px;color:var(--muted);margin:12px 0 0}.video-collection .youtube-library-note a{color:var(--orange);font-weight:700}@media(max-width:700px){.video-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.video-collection{padding:15px}}@media(max-width:420px){.video-card-grid{grid-template-columns:1fr}}
+.video-collections{display:grid;gap:22px;margin-top:30px}.video-collection{background:var(--white);border:1px solid var(--line);padding:22px;scroll-margin-top:100px}.video-collection-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:17px}.video-collection-heading h3{font:700 clamp(24px,4vw,38px)/1 'Space Grotesk';letter-spacing:-.07em;margin:7px 0 0}.video-collection-heading>span{font:10px 'DM Mono';color:var(--muted);text-transform:uppercase}.video-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.video-card{display:block;background:var(--paper);border:1px solid var(--line);padding:8px;transition:transform .2s}.video-card:hover{transform:translateY(-3px)}.video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--soft)}.video-card b{display:block;padding:10px 3px 4px;font:11px 'DM Mono';text-transform:uppercase;color:var(--ink)}.playlist-embed{position:relative;width:100%;aspect-ratio:16/9;max-height:560px;background:var(--ink)}.playlist-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-collection .youtube-library-note{font-size:11px;color:var(--muted);margin:12px 0 0}.video-collection .youtube-library-note a{color:var(--orange);font-weight:700}@media(max-width:700px){.video-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.video-collection{padding:15px}}@media(max-width:420px){.video-card-grid{grid-template-columns:1fr}}
 #archive,#saved,#admin{display:block!important;scroll-margin-top:92px}
 
 /* Orange Room archive navigation inspired by the supplied archive layout */
@@ -274,35 +272,6 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 #orange-calendar .player-event b{display:block;color:#d65f2c;font:700 9px 'DM Mono',monospace}
 #orange-calendar .player-event small{display:block;margin-top:3px;color:#765f53;font:9px/1.35 'DM Sans',Arial,sans-serif}
 
-
-/* The Colours of HLE — community palette vote */
-.colour-vote-section{padding-top:38px}
-.colour-vote-intro{max-width:680px;color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 22px}
-.colour-vote-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.colour-player-card{background:var(--white);border:1px solid var(--line);padding:18px;min-width:0}
-.colour-player-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}
-.colour-player-emoji{font-size:24px}
-.colour-player-head h3{font:600 17px 'DM Sans',Arial,sans-serif;margin:0;color:var(--ink)}
-.colour-player-head small{display:block;margin-top:3px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
-.colour-swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.colour-swatch{border:1px solid var(--line);background:transparent;padding:7px 3px 6px;cursor:pointer;min-width:0;color:var(--ink);transition:border-color .15s,background .15s}
-.colour-swatch:hover{border-color:var(--orange)}
-.colour-swatch[aria-pressed="true"]{border:2px solid var(--ink);background:#fff8f1;padding:6px 2px 5px;box-shadow:inset 0 0 0 1px #fff}
-.colour-swatch-dot{display:block;width:25px;height:25px;border-radius:50%;margin:0 auto 5px;border:1px solid #00000018}
-.colour-swatch-name{display:block;font:9px/1.2 'DM Sans',Arial,sans-serif;overflow-wrap:anywhere}
-.colour-player-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px;flex-wrap:wrap}
-.colour-vote-button{border:0;background:var(--ink);color:white;padding:9px 13px;font:10px 'DM Mono',monospace;letter-spacing:.04em;cursor:pointer}
-.colour-vote-button:disabled{opacity:.45;cursor:wait}
-.colour-vote-status{font:10px/1.4 'DM Sans',Arial,sans-serif;color:var(--muted)}
-.colour-result{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:10px/1.5 'DM Sans',Arial,sans-serif;color:var(--muted)}
-.colour-result strong{color:var(--ink)}
-.colour-result-bar{height:5px;background:#eee9e2;margin-top:7px;overflow:hidden}
-.colour-result-bar span{display:block;height:100%;transition:width .2s}
-.colour-poll-note{margin-top:15px;color:var(--muted);font:10px/1.6 'DM Sans',Arial,sans-serif}
-#orange-calendar .orange-cal-event.player-event{border-left:3px solid var(--player-event-color,#ed6b32);background:color-mix(in srgb,var(--player-event-color,#ed6b32) 9%,white);color:var(--ink)}
-#orange-calendar .orange-cal-event.player-event b{color:var(--player-event-color,#d95b27)}
-@media(max-width:700px){.colour-vote-grid{grid-template-columns:1fr}.colour-player-card{padding:15px}.colour-swatch-name{font-size:8px}}
-
 </style>
 <style id="rift-recent-games-styles">
 #rift-records .rift-recent-panel{margin-top:auto;padding:14px;border:1px solid var(--line);background:rgba(230,90,36,.045);display:flex;flex:1;flex-direction:column;min-height:245px;box-sizing:border-box}
@@ -409,25 +378,9 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 
 </style>
 
-<style id="colours-launch-styles">
-/* The Colours of HLE launch timer and invitation */
-.colour-launch-panel{margin:18px 0 24px;padding:clamp(20px,4vw,34px);background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
-.colour-launch-panel .mono{color:#d8d3c8}.colour-launch-panel h3{font:700 clamp(24px,4vw,42px)/.98 'Space Grotesk';letter-spacing:-.06em;margin:8px 0}.colour-launch-panel p{font-size:12px;line-height:1.65;color:#c7c4ba;margin:7px 0 0;max-width:560px}
-.colour-countdown{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.colour-countdown-unit{min-width:64px;padding:10px 9px;border:1px solid #55534c;text-align:center}.colour-countdown-unit strong{display:block;font:700 27px 'Space Grotesk';color:#fff}.colour-countdown-unit small{font:9px 'DM Mono';color:#c7c4ba;text-transform:uppercase;letter-spacing:.08em}
-.colour-launch-status{display:inline-block;margin-top:12px;padding:6px 9px;background:var(--orange);color:var(--ink);font:10px 'DM Mono';letter-spacing:.06em;text-transform:uppercase}
-.colour-result{display:none}.poll-results-final .colour-result{display:block}
-.colour-vote-section.poll-not-open .colour-swatch,.colour-vote-section.poll-not-open .colour-vote-button,.colour-vote-section.poll-closed .colour-swatch,.colour-vote-section.poll-closed .colour-vote-button{opacity:.48;pointer-events:none}
-.colour-vote-section.poll-not-open .colour-vote-button,.colour-vote-section.poll-closed .colour-vote-button{display:none}
-.colour-vote-section.poll-not-open .colour-swatch{cursor:default}
-.colour-modal-backdrop{position:fixed;inset:0;z-index:10050;background:rgba(18,17,15,.72);display:flex;align-items:center;justify-content:center;padding:18px}
-.colour-modal-backdrop[hidden]{display:none!important}.colour-modal{position:relative;width:min(620px,100%);background:var(--paper);color:var(--ink);padding:clamp(24px,5vw,42px);box-shadow:0 22px 80px #0005}
-.colour-modal-close{position:absolute;right:14px;top:12px;border:1px solid var(--line);background:transparent;padding:7px 10px;cursor:pointer;font:11px 'DM Mono'}
-.colour-modal .kicker{margin-bottom:12px}.colour-modal p strong{color:var(--ink);font-weight:800;background:linear-gradient(transparent 58%,rgba(255,91,35,.22) 58%)}.colour-modal-highlight{display:flex;flex-direction:column;gap:5px;margin-top:16px;padding:13px 15px;border-left:4px solid var(--orange);background:#171715;color:#fff}.colour-modal-highlight span{font:10px 'DM Mono';letter-spacing:.12em;color:#ff8a5b}.colour-modal-highlight strong{font-size:14px;color:#fff}.colour-modal-highlight b{font-size:12px;color:#ff8a5b}.colour-modal h2{font:700 clamp(38px,7vw,68px)/.88 'Space Grotesk';letter-spacing:-.08em;margin:12px 0 16px}.colour-modal p{font-size:13px;line-height:1.8;color:var(--muted);max-width:490px}.colour-modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.colour-modal-actions button{border:1px solid var(--ink);background:var(--ink);color:white;padding:12px 16px;font:11px 'DM Mono';cursor:pointer}.colour-modal-actions button.secondary{background:transparent;color:var(--ink)}
-@media(max-width:600px){.colour-launch-panel{grid-template-columns:1fr}.colour-countdown{justify-content:flex-start}.colour-countdown-unit{min-width:56px}.colour-countdown-unit strong{font-size:23px}}
-</style>
 </head>
 <body>
-<header><a class="logo" href="#home">THE ORANGE <i>ROOM.</i></a><nav><a href="#home" data-en="Home" data-ko="홈">Home</a><a href="#hle-colours" class="header-colours-link" data-en="The Colours of HLE" data-ko="나만의 선수 컬러">The Colours of HLE</a><button type="button" id="headerAlertsButton" class="header-alert-bell" aria-label="Open What’s New" data-en-aria="Open What’s New" data-ko-aria="새 소식 열기" title="What’s New!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="alertUnreadCount" class="alert-unread-count" hidden>0</span></button>
+<header><a class="logo" href="#home">THE ORANGE <i>ROOM.</i></a><nav><a href="#home" data-en="Home" data-ko="홈">Home</a><button type="button" id="headerAlertsButton" class="header-alert-bell" aria-label="Open What’s New" data-en-aria="Open What’s New" data-ko-aria="새 소식 열기" title="What’s New!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="alertUnreadCount" class="alert-unread-count" hidden>0</span></button>
 <select id="site-language" class="lang" aria-label="언어 선택">
   <option value="en" lang="en">English</option>
   <option value="ko" lang="ko" selected>한국어</option>
@@ -442,14 +395,10 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
     <details>
       <summary data-en="Official" data-ko="공식">Official</summary>
       <a href="#official-updates" data-en="Official updates" data-ko="공식 소식">Official updates</a>
-      <a href="#kczgc-videos" data-en="KCZGC videos" data-ko="KCZGC 영상">KCZGC videos</a>
-      <a href="#zkzgd-videos" data-en="ZKZGD videos" data-ko="ZKZGD 영상">ZKZGD videos</a>
-      <a href="#collection-zkzgd-off-the-rift" data-en="Off the Rift" data-ko="오프 더 리프트">Off the Rift</a>
       <a href="#collection-hle-official" data-en="HLE official videos" data-ko="HLE 공식 영상">HLE official videos</a>
     </details>
     <details class="sidebar-calendar-link">
       <summary data-en="Orange Calendar" data-ko="오렌지 캘린더">Orange Calendar</summary>
-      <a href="#hle-colours" data-en="The Colours of HLE" data-ko="나만의 선수 컬러">The Colours of HLE</a>
     </details>
     <details>
       <summary data-en="Matchroom" data-ko="경기 기록">Matchroom</summary>
@@ -544,7 +493,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
       <div class="kicker">03 / LATEST VIDEOS</div>
       <h3>YOUTUBE</h3>
       <div class="social-preview youtube-preview">
-        <a href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener" aria-label="Watch the latest HLE video" data-en-aria="Watch the latest HLE video" data-ko-aria="최신 HLE 영상 보기"><img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="Latest HLE video" data-en-alt="Latest HLE video" data-ko-alt="최신 HLE 영상" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"></a>
+        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUrfB1-zWijAYkgfZW7Ehc8Q" title="Latest uploads from Hanwha Life Esports" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <a href="https://www.youtube.com/@HanwhaLifeEsports/videos" target="_blank" rel="noopener">OPEN HLE YOUTUBE ↗</a>
     </article>
@@ -567,14 +516,6 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
  <div class="orange-calendar-admin game-highlight-admin"><div class="kicker">FAN FAVOURITE · HIGHLIGHT EDITOR</div><p>Add the featured match and official highlight video here. Visitors will only see the match title and video preview, then rate it with orange stars.</p><form id="gameHighlightAdminForm"><input id="adminSeriesTitle" required maxlength="100" placeholder="Match / series title"><input id="adminSeriesVideo" type="url" required placeholder="YouTube / Vimeo highlight link"><button type="submit">＋ Publish game highlights</button></form><p class="orange-local-note">Saved in this browser for now. Connect this editor to Supabase for a shared admin-published highlight.</p></div>
  <div class="orange-calendar-admin"><div class="kicker" data-en="ARCHIVE EDITOR" data-ko="아카이브 편집">ARCHIVE EDITOR</div><p data-en="Add a verified player birthday or stream schedule. Entries are saved in this browser on this device." data-ko="확인된 선수 생일 또는 방송 일정을 추가하세요. 항목은 현재 기기의 브라우저에 저장됩니다.">Add a verified player birthday or stream schedule. Entries are saved in this browser on this device.</p><form id="orangeCalendarForm"><select id="orangeCalendarType"><option value="birthday">Birthday</option><option value="stream">Stream</option></select><select id="orangeCalendarPlayer"><option>Kiin</option><option>Canyon</option><option>Zeka</option><option>Gumayusi</option><option>Career</option></select><input id="orangeCalendarDate" type="date" required><label class="sr-only" for="orangeCalendarTime">Stream time in Korea Standard Time</label><input id="orangeCalendarTime" type="time" aria-label="Stream time in Korea Standard Time"><input id="orangeCalendarTitle" maxlength="100" placeholder="Stream title / birthday note (optional)"><input id="orangeCalendarUrl" type="url" placeholder="Stream link (optional)"><button type="submit">＋ Add to calendar</button></form><p class="orange-local-note" data-en="Note: these entries are local to this browser until connected to your shared database." data-ko="안내: 공유 데이터베이스에 연결하기 전까지 이 항목은 현재 브라우저에만 저장됩니다.">Note: these entries are local to this browser until connected to your shared database.</p></div>
  </div>
-</section>
-
-<section class="section colour-vote-section" id="hle-colours" style="scroll-margin-top:110px">
- <div class="section-top"><div><div class="kicker" data-en="A community colour project · 2027 roster" data-ko="팬들과 함께 만드는 컬러 프로젝트 · 2027 선수단">A community colour project · 2027 roster</div><h2 data-en="THE COLOURS<br>OF HLE." data-ko="우리 선수들에게<br>어울리는 컬러는?">THE COLOURS<br>OF HLE.</h2></div><p class="section-note" data-en="One colour for every player, chosen by the fans." data-ko="팬들이 직접 선택하는 선수별 대표 컬러.">One colour for every player, chosen by the fans.</p></div>
- <p class="colour-vote-intro" data-en="What colour do you associate with each player? Choose one shade for every player. You can change your vote while the poll is open. The current leading colour will be used as a temporary marker for that player's solo schedule in the Orange Calendar; team-wide HLE events stay orange." data-ko="각 선수에게 가장 잘 어울린다고 생각하는 색은 무엇인가요? 선수마다 한 가지 색을 선택해 주세요. 투표가 진행되는 동안에는 선택을 변경할 수 있습니다. 현재 1위 컬러는 오렌지 캘린더에서 해당 선수의 개인 일정에 임시로 적용되며, 팀 전체 일정은 기존 오렌지색으로 표시됩니다.">What colour do you associate with each player? Choose one shade for every player. You can change your vote while the poll is open. The current leading colour will be used as a temporary marker for that player's solo schedule in the Orange Calendar; team-wide HLE events stay orange.</p>
- <div class="colour-launch-panel" id="colourLaunchPanel"><div><div class="mono" data-en="VOTING WINDOW · KOREA STANDARD TIME" data-ko="투표 기간 · 한국 표준시">VOTING WINDOW · KOREA STANDARD TIME</div><h3 id="colourLaunchHeading" data-en="The palette is almost ready." data-ko="컬러 투표가 곧 시작됩니다.">The palette is almost ready.</h3><p id="colourLaunchDescription" data-en="Voting opens December 2 at 11:30 PM KST and closes December 5 at 11:30 PM KST. Pick one colour for each player during the 72-hour window." data-ko="투표는 12월 2일 오후 11시 30분에 시작해 12월 5일 오후 11시 30분에 종료됩니다. 72시간 동안 선수마다 한 가지 컬러를 선택해 주세요.">Voting opens December 2 at 11:30 PM KST and closes December 5 at 11:30 PM KST. Pick one colour for each player during the 72-hour window.</p><span class="colour-launch-status" id="colourLaunchStatus">COUNTDOWN TO OPENING</span></div><div class="colour-countdown" id="colourCountdown" aria-live="off"><div class="colour-countdown-unit"><strong>--</strong><small>Days</small></div><div class="colour-countdown-unit"><strong>--</strong><small>Hours</small></div><div class="colour-countdown-unit"><strong>--</strong><small>Minutes</small></div><div class="colour-countdown-unit"><strong>--</strong><small>Seconds</small></div></div></div>
- <div class="colour-vote-grid" id="hleColourVoteGrid" aria-live="polite"><p class="colour-poll-note" data-en="Loading the community palette…" data-ko="팬 컬러 투표를 불러오는 중…">Loading the community palette…</p></div>
- <p class="colour-poll-note" data-en="Votes are stored without names or email addresses. One vote per player is remembered in this browser; clearing browser data may reset your voting identity." data-ko="투표에는 이름이나 이메일 주소를 저장하지 않습니다. 이 브라우저에서 선수별 한 표를 기억하며, 브라우저 데이터를 삭제하면 투표 기록이 초기화될 수 있습니다.">Votes are stored without names or email addresses. One vote per player is remembered in this browser; clearing browser data may reset your voting identity.</p>
 </section>
 
 <section class="section" id="matches"><div class="section-top"><div><div class="kicker" data-en="The competitive record" data-ko="대회 기록">The competitive record</div><h2 data-en="MATCHROOM." data-ko="경기 기록.">MATCHROOM.</h2></div><p class="section-note" data-en="A fan-maintained match log. Add verified scores and source links." data-ko="팬이 관리하는 경기 기록입니다. 확인된 스코어와 출처 링크를 추가하세요.">A fan-maintained match log. Add verified scores and source links.</p></div><div class="match-layout"><div class="match-intro"><div class="mono" data-en="HLE · MATCH LOG" data-ko="HLE · 경기 기록">HLE · MATCH LOG</div><b data-en="THE GAME<br>IS THE STORY." data-ko="경기가 곧<br>이야기입니다.">THE GAME<br>IS THE STORY.</b><span class="mono" data-en="Results and series notes" data-ko="경기 결과 및 시리즈 메모">Results and series notes</span></div><div class="match-list" id="matchList"></div></div></section>
@@ -624,10 +565,10 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 #official-updates .x-preview{align-items:flex-start;padding:10px;box-sizing:border-box}
 #official-updates .x-preview .twitter-tweet{margin:0 auto!important;max-width:100%!important;min-width:0!important}
 #official-updates .x-preview iframe{max-width:100%!important}
-#official-updates .youtube-preview{background:#111;overflow:hidden}
-#official-updates .youtube-preview iframe{width:100%;height:100%;border:0}
+#official-updates .youtube-preview{background:#111;overflow:hidden;align-items:center;justify-content:center}
+#official-updates .youtube-preview iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;flex:0 0 auto;border:0}
 @media(max-width:980px){#official-updates .official-social-grid{grid-template-columns:1fr 1fr}#official-updates .official-social-card:last-child{grid-column:1/-1}}
-@media(max-width:650px){#official-updates .official-social-grid{grid-template-columns:1fr}#official-updates .official-social-card{grid-template-rows:auto auto auto auto}#official-updates .social-preview:not(.youtube-preview){height:500px}#official-updates .social-preview.youtube-preview{height:auto!important;min-height:0!important;aspect-ratio:16/9;overflow:hidden;display:block;background:transparent}#official-updates .youtube-preview>a{display:block;width:100%;height:100%;line-height:0}#official-updates .youtube-preview img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}}
+@media(max-width:650px){#official-updates .official-social-grid{grid-template-columns:1fr}#official-updates .official-social-card{grid-template-rows:auto auto 500px auto}#official-updates .social-preview{height:500px}}
 </style>
 
 <section class="section" id="players"><div class="section-top"><div><div class="kicker" data-en="The people behind the jersey" data-ko="유니폼 뒤의 사람들">The people behind the jersey</div><h2 data-en="THE ROSTER." data-ko="선수단.">THE ROSTER.</h2></div><p class="section-note" data-en="Choose a season under Player Records to explore its roster and player profiles." data-ko="선수별 기록에서 시즌을 선택해 해당 선수단과 선수 프로필을 확인하세요.">The 2027 KCZGC roster is shown by default. Switch to the 2026 ZKZGD archive whenever you want to revisit that lineup.</p></div><div class="season-label"><small data-en="SELECTED ROSTER" data-ko="선택한 선수단">SELECTED ROSTER</small><strong id="seasonHeading">2027 · KCZGC</strong></div><div class="player-strip" id="playerStrip"></div><div class="profile-panel hidden" id="profilePanel" aria-live="polite"><div><div class="profile-role" id="profileRole">PLAYER ROLE</div><h3 id="profileName">Player</h3><div class="profile-realname" id="profileRealName"></div><div class="mono" id="profileSeason">2026 · ZKZGD</div><p class="profile-copy" id="profileCopy">Season profile and archive collection.</p><div class="profile-links" id="profileLinks"></div><div class="profile-actions"><button class="primary" id="profileFilter" type="button" data-en="View archive entries ↗" data-ko="아카이브 기록 보기 ↗">View archive entries ↗</button><button id="profileClose" type="button" data-en="Close" data-ko="닫기">Close</button></div></div><div><div class="mono" id="profileCollectionLabel">SEASON COLLECTION</div><div class="profile-entries" id="profileEntries"></div></div><div class="profile-dossier" id="profileDossier"></div></div></section>
@@ -850,8 +791,6 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 .suggestion-admin-item{padding:14px 0;border-bottom:1px solid #555}
 .suggestion-admin-item small{display:block;color:#c9c2b7;margin:5px 0}
 @media(max-width:650px){.alerts-admin-form,.suggestion-form{grid-template-columns:1fr}.alerts-admin-form textarea,.suggestion-form label:nth-child(2){grid-column:auto}.alert-card{grid-template-columns:1fr}}
-.show-more-videos{margin-top:14px;padding:12px 16px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:11px 'DM Mono';text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.show-more-videos:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.collection-extra-video{display:none!important}
 </style>
 
 <section class="section" id="videos">
@@ -867,16 +806,34 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
     <p class="section-note" data-en="The most recently published video across the collections." data-ko="전체 컬렉션 중 가장 최근에 공개된 영상입니다.">The most recently published video across the collections.</p>
   </div>
   <div class="youtube-library">
-    <a href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener" aria-label="Watch the latest video" data-en-aria="Watch the latest video" data-ko-aria="최신 영상 보기">
-      <img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="ZKZGD stream highlight · latest video" data-en-alt="ZKZGD stream highlight · latest video" data-ko-alt="ZKZGD 스트림 하이라이트 · 최신 영상" loading="lazy" style="display:block;width:100%;max-height:480px;object-fit:cover">
+    <div class="youtube-library-player">
+      <iframe src="https://www.youtube-nocookie.com/embed/M33sXEAWC1Y?rel=0" title="HLE OFFICIAL #3 · Latest upload" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <p class="youtube-library-note"><a href="https://youtu.be/M33sXEAWC1Y" target="_blank" rel="noopener" data-en="HLE OFFICIAL #3 · Latest upload ↗" data-ko="HLE OFFICIAL #3 · 최신 영상 ↗">HLE OFFICIAL #3 · Latest upload ↗</a></p>
+  </div>
+
+  <div class="video-folder-grid">
+    <a class="video-folder-card" href="#collection-hle-official">
+      <img src="https://img.youtube.com/vi/N1TUH8nlQYA/hqdefault.jpg" alt="HLE Official collection thumbnail" loading="lazy">
+      <span class="video-folder-overlay"><small data-en="01 / COLLECTION · 8 VIDEOS" data-ko="01 / 컬렉션 · 영상 6개">01 / COLLECTION · 8 VIDEOS</small><b>HLE OFFICIAL</b><em data-en="Official HLE uploads ↗" data-ko="HLE 공식 업로드 영상 ↗">Official HLE uploads ↗</em></span>
     </a>
-    <p class="youtube-library-note"><a href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener" data-en="ZKZGD stream highlight · Latest video ↗" data-ko="ZKZGD 스트림 하이라이트 · 최신 영상 ↗">ZKZGD stream highlight · Latest video ↗</a></p>
+    <a class="video-folder-card" href="#collection-beyond-challenge">
+      <img src="https://img.youtube.com/vi/8kEJ0FyBksU/hqdefault.jpg" alt="Beyond the Challenge playlist thumbnail" loading="lazy">
+      <span class="video-folder-overlay"><small data-en="02 / COLLECTION · PLAYLIST" data-ko="02 / 컬렉션 · 재생목록">02 / COLLECTION · PLAYLIST</small><b>Beyond the Challenge</b><em data-en="Open the full playlist ↗" data-ko="전체 재생목록 보기 ↗">Open the full playlist ↗</em></span>
+    </a>
+    <a class="video-folder-card" href="#collection-chzzk">
+      <img src="https://img.youtube.com/vi/oUBvh-IKRSU/hqdefault.jpg" alt="HLE × CHZZK collection thumbnail" loading="lazy">
+      <span class="video-folder-overlay"><small data-en="03 / COLLECTION · 3 VIDEOS" data-ko="03 / 컬렉션 · 영상 3개">03 / COLLECTION · 3 VIDEOS</small><b>HLE × CHZZK</b><em data-en="CHZZK collaboration videos ↗" data-ko="CHZZK 협업 영상 ↗">CHZZK collaboration videos ↗</em></span>
+    </a>
+    <a class="video-folder-card" href="#collection-monster">
+      <img src="https://img.youtube.com/vi/Fmq4d1E-jAU/hqdefault.jpg" alt="HLE × Monster Energy collection thumbnail" loading="lazy">
+      <span class="video-folder-overlay"><small data-en="04 / COLLECTION · 2 VIDEOS" data-ko="04 / 컬렉션 · 영상 2개">04 / COLLECTION · 2 VIDEOS</small><b>HLE × MONSTER ENERGY</b><em data-en="Monster Energy collaboration ↗" data-ko="몬스터 에너지 협업 영상 ↗">Monster Energy collaboration ↗</em></span>
+    </a>
   </div>
 
   <div class="video-collections">
-
-<div class="video-collection" id="collection-hle-official">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="01 / COLLECTION" data-ko="01 / 컬렉션">01 / COLLECTION</div><h3>HLE OFFICIAL</h3></div><span data-en="7 VIDEOS · OLDEST → NEWEST" data-ko="영상 7개 · 오래된 순 → 최신순">7 VIDEOS · OLDEST → NEWEST</span></div>
+    <div class="video-collection" id="collection-hle-official">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="01 / COLLECTION" data-ko="01 / 컬렉션">01 / COLLECTION</div><h3>HLE OFFICIAL</h3></div><span data-en="8 VIDEOS · OLDEST → NEWEST" data-ko="영상 8개 · 오래된 순 → 최신순">8 VIDEOS · OLDEST → NEWEST</span></div>
       <div class="video-card-grid">
         <a class="video-card" href="https://youtu.be/W5Hic0SyQng" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/W5Hic0SyQng/hqdefault.jpg" alt="HLE Official video 1" loading="lazy"><b data-en="Watch video 01 ↗" data-ko="영상 01 보기 ↗">Watch video 01 ↗</b></a>
         <a class="video-card" href="https://youtu.be/BTy8WYHRJOc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/BTy8WYHRJOc/hqdefault.jpg" alt="HLE Official video 2" loading="lazy"><b data-en="Watch video 02 ↗" data-ko="영상 02 보기 ↗">Watch video 02 ↗</b></a>
@@ -884,118 +841,34 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
         <a class="video-card" href="https://youtu.be/CRFFFJPrgoM" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CRFFFJPrgoM/hqdefault.jpg" alt="HLE Official video 4" loading="lazy"><b data-en="Watch video 04 ↗" data-ko="영상 04 보기 ↗">Watch video 04 ↗</b></a>
         <a class="video-card" href="https://youtu.be/BnokuoGxgSc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/BnokuoGxgSc/hqdefault.jpg" alt="HLE Official video 5" loading="lazy"><b data-en="Watch video 05 ↗" data-ko="영상 05 보기 ↗">Watch video 05 ↗</b></a>
         <a class="video-card" href="https://youtu.be/N1TUH8nlQYA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/N1TUH8nlQYA/hqdefault.jpg" alt="HLE Official video 6" loading="lazy"><b data-en="Watch video 06 ↗" data-ko="영상 06 보기 ↗">Watch video 06 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/HC1UHGlhjt0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/HC1UHGlhjt0/hqdefault.jpg" alt="HLE OFFICIAL #2" loading="lazy"><b data-en="Watch video 07 ↗" data-ko="영상 07 보기 ↗">Watch video 07 ↗</b></a>
-        
+        <a class="video-card" href="https://youtu.be/HC1UHGlhjt0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/HC1UHGlhjt0/hqdefault.jpg" alt="HLE OFFICIAL #2" loading="lazy"><b data-en="HLE OFFICIAL #2 · Watch video 07 ↗" data-ko="HLE OFFICIAL #2 · 영상 07 보기 ↗">HLE OFFICIAL #2 · Watch video 07 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/M33sXEAWC1Y" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/M33sXEAWC1Y/hqdefault.jpg" alt="HLE OFFICIAL #3" loading="lazy"><b data-en="HLE OFFICIAL #3 · Newest ↗" data-ko="HLE OFFICIAL #3 · 최신 영상 ↗">HLE OFFICIAL #3 · Newest ↗</b></a>
       </div>
     </div>
-    <div class="video-era-heading" id="kczgc-videos">
-      <div class="kicker" data-en="2027 ROSTER ARCHIVE" data-ko="2027 선수단 아카이브">2027 ROSTER ARCHIVE</div>
-      <h3>KCZGC</h3>
-      <p data-en="Videos from the KCZGC roster era." data-ko="KCZGC 선수단 시기의 영상을 모았습니다.">Videos from the KCZGC roster era.</p>
-    </div>
-    <div class="video-collection" id="collection-kczgc-stream-highlights">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="01 / COLLECTION" data-ko="01 / 컬렉션">01 / COLLECTION</div><h3>STREAM HIGHLIGHTS</h3></div><span data-en="1 VIDEO · LATEST" data-ko="영상 1개 · 최신">1 VIDEO · LATEST</span></div>
-      <div class="video-card-grid">
-        <a class="video-card" href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="KCZGC stream highlight" loading="lazy"><b data-en="Stream highlight · Watch ↗" data-ko="스트림 하이라이트 · 영상 보기 ↗">Stream highlight · Watch ↗</b></a>
-      </div>
-    </div>
-    <div class="video-era-heading" id="zkzgd-videos">
-      <div class="kicker" data-en="2026 ROSTER ARCHIVE" data-ko="2026 선수단 아카이브">2026 ROSTER ARCHIVE</div>
-      <h3>ZKZGD</h3>
-      <p data-en="Videos from the ZKZGD roster era." data-ko="ZKZGD 선수단 시기의 영상을 모았습니다.">Videos from the ZKZGD roster era.</p>
-    </div>
-<div class="video-collection" id="collection-beyond-challenge">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="01 / COLLECTION" data-ko="02 / 컬렉션">01 / COLLECTION</div><h3>BEYOND THE CHALLENGE</h3></div><span data-en="FULL PLAYLIST" data-ko="전체 재생목록">FULL PLAYLIST</span></div>
+
+    <div class="video-collection" id="collection-beyond-challenge">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="02 / COLLECTION" data-ko="02 / 컬렉션">02 / COLLECTION</div><h3>BEYOND THE CHALLENGE</h3></div><span data-en="FULL PLAYLIST" data-ko="전체 재생목록">FULL PLAYLIST</span></div>
       <div class="playlist-embed"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLeQuf4PjJtC7O_PYQIe4Ch-nwP3c-3_Ux" title="Beyond the Challenge — HLE playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       <p class="youtube-library-note"><a href="https://youtube.com/playlist?list=PLeQuf4PjJtC7O_PYQIe4Ch-nwP3c-3_Ux" target="_blank" rel="noopener" data-en="Open the full Beyond the Challenge playlist on YouTube ↗" data-ko="유튜브에서 Beyond the Challenge 전체 재생목록 보기 ↗">Open the full Beyond the Challenge playlist on YouTube ↗</a></p>
     </div>
-<div class="video-collection" id="collection-chzzk">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="02 / COLLECTION" data-ko="03 / 컬렉션">02 / COLLECTION</div><h3>HLE × CHZZK</h3></div><span data-en="3 VIDEOS · OLDEST → NEWEST" data-ko="영상 3개 · 오래된 순 → 최신순">3 VIDEOS · OLDEST → NEWEST</span></div>
+
+    <div class="video-collection" id="collection-chzzk">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="03 / COLLECTION" data-ko="03 / 컬렉션">03 / COLLECTION</div><h3>HLE × CHZZK</h3></div><span data-en="3 VIDEOS · OLDEST → NEWEST" data-ko="영상 3개 · 오래된 순 → 최신순">3 VIDEOS · OLDEST → NEWEST</span></div>
       <div class="video-card-grid">
         <a class="video-card" href="https://youtu.be/gon1P6QQ_o4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/gon1P6QQ_o4/hqdefault.jpg" alt="HLE × CHZZK video 1" loading="lazy"><b data-en="Watch video 01 ↗" data-ko="영상 01 보기 ↗">Watch video 01 ↗</b></a>
         <a class="video-card" href="https://youtu.be/ZoTJzQNXKfU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/ZoTJzQNXKfU/hqdefault.jpg" alt="HLE × CHZZK video 2" loading="lazy"><b data-en="Watch video 02 ↗" data-ko="영상 02 보기 ↗">Watch video 02 ↗</b></a>
         <a class="video-card" href="https://youtu.be/oUBvh-IKRSU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/oUBvh-IKRSU/hqdefault.jpg" alt="HLE × CHZZK video 3" loading="lazy"><b data-en="Watch video 03 · Newest ↗" data-ko="영상 03 보기 · 최신 ↗">Watch video 03 · Newest ↗</b></a>
       </div>
     </div>
-<div class="video-collection" id="collection-monster">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="03 / COLLECTION" data-ko="04 / 컬렉션">03 / COLLECTION</div><h3>HLE × MONSTER ENERGY</h3></div><span data-en="2 VIDEOS · OLDEST → NEWEST" data-ko="영상 2개 · 오래된 순 → 최신순">2 VIDEOS · OLDEST → NEWEST</span></div>
+
+    <div class="video-collection" id="collection-monster">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="04 / COLLECTION" data-ko="04 / 컬렉션">04 / COLLECTION</div><h3>HLE × MONSTER ENERGY</h3></div><span data-en="2 VIDEOS · OLDEST → NEWEST" data-ko="영상 2개 · 오래된 순 → 최신순">2 VIDEOS · OLDEST → NEWEST</span></div>
       <div class="video-card-grid">
         <a class="video-card" href="https://youtu.be/-kVlS9SMKHc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/-kVlS9SMKHc/hqdefault.jpg" alt="HLE × Monster Energy video 1" loading="lazy"><b data-en="Watch video 01 ↗" data-ko="영상 01 보기 ↗">Watch video 01 ↗</b></a>
         <a class="video-card" href="https://youtu.be/Fmq4d1E-jAU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/Fmq4d1E-jAU/hqdefault.jpg" alt="HLE × Monster Energy video 2" loading="lazy"><b data-en="Watch video 02 · Newest ↗" data-ko="영상 02 보기 · 최신 ↗">Watch video 02 · Newest ↗</b></a>
       </div>
     </div>
-    <div class="video-collection" id="collection-zkzgd-stream-highlights">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="04 / COLLECTION" data-ko="05 / 컬렉션">04 / COLLECTION</div><h3>STREAM HIGHLIGHTS</h3></div><span data-en="26 VIDEOS · PLAYLIST ORDER" data-ko="영상 26개 · 제공 순서">26 VIDEOS · PLAYLIST ORDER</span></div>
-      <div class="video-card-grid">
-        <a class="video-card" href="https://youtu.be/OxcqYf3B0Z0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/OxcqYf3B0Z0/hqdefault.jpg" alt="ZKZGD stream highlight 01" loading="lazy"><b data-en="ZKZGD stream highlight 01 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 01 · 영상 보기 ↗">ZKZGD stream highlight 01 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/8-A25wu1cCU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/8-A25wu1cCU/hqdefault.jpg" alt="ZKZGD stream highlight 02" loading="lazy"><b data-en="ZKZGD stream highlight 02 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 02 · 영상 보기 ↗">ZKZGD stream highlight 02 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/PfNJVJ5fRrY" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/PfNJVJ5fRrY/hqdefault.jpg" alt="ZKZGD stream highlight 03" loading="lazy"><b data-en="ZKZGD stream highlight 03 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 03 · 영상 보기 ↗">ZKZGD stream highlight 03 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/ZjfjkAUswak" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/ZjfjkAUswak/hqdefault.jpg" alt="ZKZGD stream highlight 04" loading="lazy"><b data-en="ZKZGD stream highlight 04 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 04 · 영상 보기 ↗">ZKZGD stream highlight 04 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/hg4U-4mZ3NY" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/hg4U-4mZ3NY/hqdefault.jpg" alt="ZKZGD stream highlight 05" loading="lazy"><b data-en="ZKZGD stream highlight 05 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 05 · 영상 보기 ↗">ZKZGD stream highlight 05 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/VAPLEle_oSM" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/VAPLEle_oSM/hqdefault.jpg" alt="ZKZGD stream highlight 06" loading="lazy"><b data-en="ZKZGD stream highlight 06 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 06 · 영상 보기 ↗">ZKZGD stream highlight 06 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/sfQlDmbITBA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/sfQlDmbITBA/hqdefault.jpg" alt="ZKZGD stream highlight 07" loading="lazy"><b data-en="ZKZGD stream highlight 07 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 07 · 영상 보기 ↗">ZKZGD stream highlight 07 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/Ct4Rn6-TjIY" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/Ct4Rn6-TjIY/hqdefault.jpg" alt="ZKZGD stream highlight 08" loading="lazy"><b data-en="ZKZGD stream highlight 08 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 08 · 영상 보기 ↗">ZKZGD stream highlight 08 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/O7_quEfGnzI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/O7_quEfGnzI/hqdefault.jpg" alt="ZKZGD stream highlight 09" loading="lazy"><b data-en="ZKZGD stream highlight 09 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 09 · 영상 보기 ↗">ZKZGD stream highlight 09 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/FrWNVg0euRw" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/FrWNVg0euRw/hqdefault.jpg" alt="ZKZGD stream highlight 10" loading="lazy"><b data-en="ZKZGD stream highlight 10 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 10 · 영상 보기 ↗">ZKZGD stream highlight 10 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/d4fohaHU2aM" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/d4fohaHU2aM/hqdefault.jpg" alt="ZKZGD stream highlight 11" loading="lazy"><b data-en="ZKZGD stream highlight 11 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 11 · 영상 보기 ↗">ZKZGD stream highlight 11 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/WkJE0-r30Ek" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/WkJE0-r30Ek/hqdefault.jpg" alt="ZKZGD stream highlight 12" loading="lazy"><b data-en="ZKZGD stream highlight 12 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 12 · 영상 보기 ↗">ZKZGD stream highlight 12 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/iWW9C11UgUo" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/iWW9C11UgUo/hqdefault.jpg" alt="ZKZGD stream highlight 13" loading="lazy"><b data-en="ZKZGD stream highlight 13 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 13 · 영상 보기 ↗">ZKZGD stream highlight 13 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/vCATNf5FlE4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/vCATNf5FlE4/hqdefault.jpg" alt="ZKZGD stream highlight 14" loading="lazy"><b data-en="ZKZGD stream highlight 14 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 14 · 영상 보기 ↗">ZKZGD stream highlight 14 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/LO3odgg5L38" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/LO3odgg5L38/hqdefault.jpg" alt="ZKZGD stream highlight 15" loading="lazy"><b data-en="ZKZGD stream highlight 15 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 15 · 영상 보기 ↗">ZKZGD stream highlight 15 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/vU5DZB8_OVs" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/vU5DZB8_OVs/hqdefault.jpg" alt="ZKZGD stream highlight 16" loading="lazy"><b data-en="ZKZGD stream highlight 16 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 16 · 영상 보기 ↗">ZKZGD stream highlight 16 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/VnNRusXe9gg" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/VnNRusXe9gg/hqdefault.jpg" alt="ZKZGD stream highlight 17" loading="lazy"><b data-en="ZKZGD stream highlight 17 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 17 · 영상 보기 ↗">ZKZGD stream highlight 17 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/uwrYAz9boYw" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/uwrYAz9boYw/hqdefault.jpg" alt="ZKZGD stream highlight 18" loading="lazy"><b data-en="ZKZGD stream highlight 18 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 18 · 영상 보기 ↗">ZKZGD stream highlight 18 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/XH4sZS_mbPc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/XH4sZS_mbPc/hqdefault.jpg" alt="ZKZGD stream highlight 19" loading="lazy"><b data-en="ZKZGD stream highlight 19 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 19 · 영상 보기 ↗">ZKZGD stream highlight 19 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/O5V9WZtexXU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/O5V9WZtexXU/hqdefault.jpg" alt="ZKZGD stream highlight 20" loading="lazy"><b data-en="ZKZGD stream highlight 20 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 20 · 영상 보기 ↗">ZKZGD stream highlight 20 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/7CejoL5GGIo" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/7CejoL5GGIo/hqdefault.jpg" alt="ZKZGD stream highlight 21" loading="lazy"><b data-en="ZKZGD stream highlight 21 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 21 · 영상 보기 ↗">ZKZGD stream highlight 21 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/Wbn2xJRMjds" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/Wbn2xJRMjds/hqdefault.jpg" alt="ZKZGD stream highlight 22" loading="lazy"><b data-en="ZKZGD stream highlight 22 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 22 · 영상 보기 ↗">ZKZGD stream highlight 22 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/sEFhpCz8Qxg" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/sEFhpCz8Qxg/hqdefault.jpg" alt="ZKZGD stream highlight 23" loading="lazy"><b data-en="ZKZGD stream highlight 23 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 23 · 영상 보기 ↗">ZKZGD stream highlight 23 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/J1hbpmcA8wY" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/J1hbpmcA8wY/hqdefault.jpg" alt="ZKZGD stream highlight 24" loading="lazy"><b data-en="ZKZGD stream highlight 24 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 24 · 영상 보기 ↗">ZKZGD stream highlight 24 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/CopC7aPJPRA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CopC7aPJPRA/hqdefault.jpg" alt="ZKZGD stream highlight 25" loading="lazy"><b data-en="ZKZGD stream highlight 25 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 25 · 영상 보기 ↗">ZKZGD stream highlight 25 · Watch ↗</b></a>
-        <a class="video-card" href="https://youtu.be/MWrFalFFbEY" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/MWrFalFFbEY/hqdefault.jpg" alt="ZKZGD stream highlight 26" loading="lazy"><b data-en="ZKZGD stream highlight 26 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 26 · 영상 보기 ↗">ZKZGD stream highlight 26 · Watch ↗</b></a>
-      </div>
-    </div>
-  
   </div>
-
-    <div class="video-collection" id="collection-zkzgd-off-the-rift">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="05 / COLLECTION" data-ko="06 / 컬렉션">05 / COLLECTION</div><h3>OFF THE RIFT</h3></div><span data-en="33 VIDEOS · PLAYLIST ORDER" data-ko="영상 33개 · 제공 순서">33 VIDEOS · PLAYLIST ORDER</span></div>
-      <div class="video-card-grid">
-        <a class="video-card" href="https://youtu.be/_spmLxe83Eo" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/_spmLxe83Eo/hqdefault.jpg" alt="ZKZGD Off the Rift video 01" loading="lazy"><b data-en="Off the Rift · Video 01 ↗" data-ko="오프 더 리프트 · 영상 01 ↗">Off the Rift · Video 01 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/AOR24U3_5So" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/AOR24U3_5So/hqdefault.jpg" alt="ZKZGD Off the Rift video 02" loading="lazy"><b data-en="Off the Rift · Video 02 ↗" data-ko="오프 더 리프트 · 영상 02 ↗">Off the Rift · Video 02 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/pRSp2OFwLH4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/pRSp2OFwLH4/hqdefault.jpg" alt="ZKZGD Off the Rift video 03" loading="lazy"><b data-en="Off the Rift · Video 03 ↗" data-ko="오프 더 리프트 · 영상 03 ↗">Off the Rift · Video 03 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/c2d-sHbKFLc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/c2d-sHbKFLc/hqdefault.jpg" alt="ZKZGD Off the Rift video 04" loading="lazy"><b data-en="Off the Rift · Video 04 ↗" data-ko="오프 더 리프트 · 영상 04 ↗">Off the Rift · Video 04 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/eyaU3WkxaP0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/eyaU3WkxaP0/hqdefault.jpg" alt="ZKZGD Off the Rift video 05" loading="lazy"><b data-en="Off the Rift · Video 05 ↗" data-ko="오프 더 리프트 · 영상 05 ↗">Off the Rift · Video 05 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/MriUeZx9Oks" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/MriUeZx9Oks/hqdefault.jpg" alt="ZKZGD Off the Rift video 06" loading="lazy"><b data-en="Off the Rift · Video 06 ↗" data-ko="오프 더 리프트 · 영상 06 ↗">Off the Rift · Video 06 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/HJDF3DX2DjU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/HJDF3DX2DjU/hqdefault.jpg" alt="ZKZGD Off the Rift video 07" loading="lazy"><b data-en="Off the Rift · Video 07 ↗" data-ko="오프 더 리프트 · 영상 07 ↗">Off the Rift · Video 07 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/li5aXLxExuM" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/li5aXLxExuM/hqdefault.jpg" alt="ZKZGD Off the Rift video 08" loading="lazy"><b data-en="Off the Rift · Video 08 ↗" data-ko="오프 더 리프트 · 영상 08 ↗">Off the Rift · Video 08 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/PiWQmeaa9c4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/PiWQmeaa9c4/hqdefault.jpg" alt="ZKZGD Off the Rift video 09" loading="lazy"><b data-en="Off the Rift · Video 09 ↗" data-ko="오프 더 리프트 · 영상 09 ↗">Off the Rift · Video 09 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/nrOlAMgeANA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/nrOlAMgeANA/hqdefault.jpg" alt="ZKZGD Off the Rift video 10" loading="lazy"><b data-en="Off the Rift · Video 10 ↗" data-ko="오프 더 리프트 · 영상 10 ↗">Off the Rift · Video 10 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/-7Od1Q3VFLI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/-7Od1Q3VFLI/hqdefault.jpg" alt="ZKZGD Off the Rift video 11" loading="lazy"><b data-en="Off the Rift · Video 11 ↗" data-ko="오프 더 리프트 · 영상 11 ↗">Off the Rift · Video 11 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/eHuIrxJ2UFk" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/eHuIrxJ2UFk/hqdefault.jpg" alt="ZKZGD Off the Rift video 12" loading="lazy"><b data-en="Off the Rift · Video 12 ↗" data-ko="오프 더 리프트 · 영상 12 ↗">Off the Rift · Video 12 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/wSv9u9D4-ME" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/wSv9u9D4-ME/hqdefault.jpg" alt="ZKZGD Off the Rift video 13" loading="lazy"><b data-en="Off the Rift · Video 13 ↗" data-ko="오프 더 리프트 · 영상 13 ↗">Off the Rift · Video 13 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/iXQRzi_oyu0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/iXQRzi_oyu0/hqdefault.jpg" alt="ZKZGD Off the Rift video 14" loading="lazy"><b data-en="Off the Rift · Video 14 ↗" data-ko="오프 더 리프트 · 영상 14 ↗">Off the Rift · Video 14 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/sn69iz5duuA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/sn69iz5duuA/hqdefault.jpg" alt="ZKZGD Off the Rift video 15" loading="lazy"><b data-en="Off the Rift · Video 15 ↗" data-ko="오프 더 리프트 · 영상 15 ↗">Off the Rift · Video 15 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/_q4sZpWwZlc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/_q4sZpWwZlc/hqdefault.jpg" alt="ZKZGD Off the Rift video 16" loading="lazy"><b data-en="Off the Rift · Video 16 ↗" data-ko="오프 더 리프트 · 영상 16 ↗">Off the Rift · Video 16 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/8y4-c2MgqTI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/8y4-c2MgqTI/hqdefault.jpg" alt="ZKZGD Off the Rift video 17" loading="lazy"><b data-en="Off the Rift · Video 17 ↗" data-ko="오프 더 리프트 · 영상 17 ↗">Off the Rift · Video 17 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/NZzCx4cwIIA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/NZzCx4cwIIA/hqdefault.jpg" alt="ZKZGD Off the Rift video 18" loading="lazy"><b data-en="Off the Rift · Video 18 ↗" data-ko="오프 더 리프트 · 영상 18 ↗">Off the Rift · Video 18 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/5L1JMCGbLbI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/5L1JMCGbLbI/hqdefault.jpg" alt="ZKZGD Off the Rift video 19" loading="lazy"><b data-en="Off the Rift · Video 19 ↗" data-ko="오프 더 리프트 · 영상 19 ↗">Off the Rift · Video 19 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/0d3QG3-zOmQ" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/0d3QG3-zOmQ/hqdefault.jpg" alt="ZKZGD Off the Rift video 20" loading="lazy"><b data-en="Off the Rift · Video 20 ↗" data-ko="오프 더 리프트 · 영상 20 ↗">Off the Rift · Video 20 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/MHZ_o-LLxkE" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/MHZ_o-LLxkE/hqdefault.jpg" alt="ZKZGD Off the Rift video 21" loading="lazy"><b data-en="Off the Rift · Video 21 ↗" data-ko="오프 더 리프트 · 영상 21 ↗">Off the Rift · Video 21 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/kQwNkspoGAw" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/kQwNkspoGAw/hqdefault.jpg" alt="ZKZGD Off the Rift video 22" loading="lazy"><b data-en="Off the Rift · Video 22 ↗" data-ko="오프 더 리프트 · 영상 22 ↗">Off the Rift · Video 22 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/K-LLzAzXA8g" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/K-LLzAzXA8g/hqdefault.jpg" alt="ZKZGD Off the Rift video 23" loading="lazy"><b data-en="Off the Rift · Video 23 ↗" data-ko="오프 더 리프트 · 영상 23 ↗">Off the Rift · Video 23 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/KEzZ1oSBsrI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/KEzZ1oSBsrI/hqdefault.jpg" alt="ZKZGD Off the Rift video 24" loading="lazy"><b data-en="Off the Rift · Video 24 ↗" data-ko="오프 더 리프트 · 영상 24 ↗">Off the Rift · Video 24 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/kaZG5Jk-Mjo" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/kaZG5Jk-Mjo/hqdefault.jpg" alt="ZKZGD Off the Rift video 25" loading="lazy"><b data-en="Off the Rift · Video 25 ↗" data-ko="오프 더 리프트 · 영상 25 ↗">Off the Rift · Video 25 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/vnZM2FwTges" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/vnZM2FwTges/hqdefault.jpg" alt="ZKZGD Off the Rift video 26" loading="lazy"><b data-en="Off the Rift · Video 26 ↗" data-ko="오프 더 리프트 · 영상 26 ↗">Off the Rift · Video 26 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/cdNR0YRbwl4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/cdNR0YRbwl4/hqdefault.jpg" alt="ZKZGD Off the Rift video 27" loading="lazy"><b data-en="Off the Rift · Video 27 ↗" data-ko="오프 더 리프트 · 영상 27 ↗">Off the Rift · Video 27 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/ixFA5gYSBcA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/ixFA5gYSBcA/hqdefault.jpg" alt="ZKZGD Off the Rift video 28" loading="lazy"><b data-en="Off the Rift · Video 28 ↗" data-ko="오프 더 리프트 · 영상 28 ↗">Off the Rift · Video 28 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/tTRTng5T5lw" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/tTRTng5T5lw/hqdefault.jpg" alt="ZKZGD Off the Rift video 29" loading="lazy"><b data-en="Off the Rift · Video 29 ↗" data-ko="오프 더 리프트 · 영상 29 ↗">Off the Rift · Video 29 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/ZCWqXhFwcgc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/ZCWqXhFwcgc/hqdefault.jpg" alt="ZKZGD Off the Rift video 30" loading="lazy"><b data-en="Off the Rift · Video 30 ↗" data-ko="오프 더 리프트 · 영상 30 ↗">Off the Rift · Video 30 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/GAaqJ9qkCTo" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/GAaqJ9qkCTo/hqdefault.jpg" alt="ZKZGD Off the Rift video 31" loading="lazy"><b data-en="Off the Rift · Video 31 ↗" data-ko="오프 더 리프트 · 영상 31 ↗">Off the Rift · Video 31 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/oKXw1EWZ8R4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/oKXw1EWZ8R4/hqdefault.jpg" alt="ZKZGD Off the Rift video 32" loading="lazy"><b data-en="Off the Rift · Video 32 ↗" data-ko="오프 더 리프트 · 영상 32 ↗">Off the Rift · Video 32 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/rcAx6mTec40" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/rcAx6mTec40/hqdefault.jpg" alt="ZKZGD Off the Rift video 33" loading="lazy"><b data-en="Off the Rift · Video 33 ↗" data-ko="오프 더 리프트 · 영상 33 ↗">Off the Rift · Video 33 ↗</b></a>
-      </div>
-    </div>
   <div class="hidden-video-panel" id="hiddenVideoPanel" hidden>
     <h3 data-en="Hidden videos" data-ko="숨긴 영상">Hidden videos</h3>
     <div class="hidden-video-list" id="hiddenVideoList"></div>
@@ -1767,15 +1640,6 @@ function setupOrangeRoomVideoTools(){
 }
 
 setupOrangeRoomVideoTools();
-// Keep the three newest videos visible in larger collections; expand to see the archive.
-document.querySelectorAll('.video-collection .video-card-grid').forEach(grid=>{
- const cards=[...grid.querySelectorAll('.video-card-wrap')];if(cards.length<=3)return;
- const older=cards.slice(0,-3);older.forEach(card=>{card.classList.add('collection-extra-video');});
- const button=document.createElement('button');button.type='button';button.className='show-more-videos';button.setAttribute('data-en',`Show ${older.length} more videos`);button.setAttribute('data-ko',`이전 영상 ${older.length}개 더 보기`);button.setAttribute('aria-expanded','false');
- const updateLabel=()=>{button.textContent=button.getAttribute('aria-expanded')==='true'?'접기':`이전 영상 ${older.length}개 더 보기`;};
- button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';older.forEach(card=>{card.classList.toggle('collection-extra-video',!open);});button.setAttribute('aria-expanded',String(open));updateLabel();});
- updateLabel();grid.insertAdjacentElement('afterend',button);
-});
 setSeason("2027");
 lang="ko";
 $("site-language").value="ko";
@@ -2160,7 +2024,7 @@ loadAlerts();
    const streams=valid?rows.filter(x=>x.type==='stream'&&x.date===date):[];
    const isToday=valid&&today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===n;
    const streamSummary=streams.length?`<span class="orange-cal-event stream team-stream-event"><b>▶ ${ko?'팀 방송':'TEAM STREAM'}</b><span class="team-stream-players">${streams.map(x=>`${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}`).join(' · ')}</span><small>${safe(formatVisitorStreamTime(streams[0].date,streams[0].timeKst,streams[0].endTimeKst))}</small></span>`:'';
-   const eventCards=events.map(x=>{const playerColour=(window.ORANGE_ROOM_PLAYER_COLOURS||{})[x.player];const colourHex=({blush:"#F4B6C2",rose:"#D96C8B",raspberry:"#B83262",crimson:"#C62845",burgundy:"#722F45",butter:"#F5E6A8",lemon:"#E8D94A",mint:"#A8DCC5",sage:"#829B78",emerald:"#16845B",teal:"#4E9B98",sky:"#87CEEB",periwinkle:"#929FE0",cobalt:"#2855B5",navy:"#243653",lilac:"#C8A2D8",lavender:"#9A83C8",plum:"#7957A8",mocha:"#96745D",charcoal:"#454545"})[playerColour]||"#ed6b32";return `<span class="orange-cal-event player-event" style="--player-event-color:${colourHex}"><b>🗓 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}</b><small>${safe(ko?(x.titleKo||x.title):x.title)}</small></span>`;}).join('');
+   const eventCards=events.map(x=>`<span class="orange-cal-event player-event"><b>🗓 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}</b><small>${safe(ko?(x.titleKo||x.title):x.title)}</small></span>`).join('');
    out+=`<div class="orange-cal-day ${valid?'':'muted'} ${isToday?'today':''}">${valid?`<span class="cal-day-number">${n}</span>`:''}${streamSummary}${eventCards}${ev.map(x=>`<span class="orange-cal-event birthday">🎂 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}${x.title?' · '+safe(ko?(x.title==='Birthday'?'생일':x.title):x.title):''}</span>`).join('')}</div>`;
   }
   grid.innerHTML=out;
@@ -2169,7 +2033,6 @@ loadAlerts();
  $('orangeCalPrev')?.addEventListener('click',()=>{calMonth.setMonth(calMonth.getMonth()-1);renderCalendar();});
  $('orangeCalNext')?.addEventListener('click',()=>{calMonth.setMonth(calMonth.getMonth()+1);renderCalendar();});
  $('site-language')?.addEventListener('change',renderCalendar);
- window.renderOrangeRoomCalendar=renderCalendar;
  renderCalendar();
  function videoEmbed(url){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return 'https://www.youtube-nocookie.com/embed/'+u.pathname.slice(1);if(u.hostname.includes('youtube.com')){const id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop();return id?'https://www.youtube-nocookie.com/embed/'+id:'';}if(u.hostname.includes('vimeo.com'))return 'https://player.vimeo.com/video/'+u.pathname.split('/').filter(Boolean).pop();}catch{}return '';}
  function previewLink(inputId,previewId){const input=$(inputId),box=$(previewId);if(!input||!box)return;const paint=()=>{const url=input.value.trim();if(!url){box.innerHTML='<span>PREVIEW WILL APPEAR HERE</span>';return;}const embed=videoEmbed(url);box.innerHTML=embed?`<iframe src="${safe(embed)}" title="Video preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<a href="${safe(url)}" target="_blank" rel="noopener">↗ OPEN LINK<span class="preview-caption">${safe(url)}</span></a>`;};input.addEventListener('input',paint);input.addEventListener('change',paint);}
@@ -2205,118 +2068,4 @@ $('site-language')?.addEventListener('change',()=>{if(window.__orangeSkyAdmin)lo
 async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try{const {data:past,error}=await supabaseClient.from('support_stars').select('sky_date').lt('sky_date',skyDate()).order('sky_date',{ascending:true}).limit(5000);if(error)throw error;const dates=[...new Set((past||[]).map(x=>x.sky_date))];for(const date of dates)await saveSkySnapshot(date);}catch(e){console.warn('Daily sky snapshot:',e.message);}await loadOrangeSky();}
 
 </script>
-
-<script>
-(()=>{
- const COLOUR_PLAYERS=[{"name":"Kiin","ko":"기인","emoji":"🐸"},{"name":"Canyon","ko":"캐니언","emoji":"🐻‍❄️"},{"name":"Zeka","ko":"제카","emoji":"🐣"},{"name":"Gumayusi","ko":"구마유시","emoji":"🐻"},{"name":"Career","ko":"커리어","emoji":"🦊"}];
- const COLOUR_OPTIONS=[{"key":"blush","name":"Blush Pink","nameKo":"블러시 핑크","hex":"#F4B6C2"},{"key":"rose","name":"Rose","nameKo":"로즈","hex":"#D96C8B"},{"key":"raspberry","name":"Raspberry","nameKo":"라즈베리","hex":"#B83262"},{"key":"crimson","name":"Crimson","nameKo":"크림슨","hex":"#C62845"},{"key":"burgundy","name":"Burgundy","nameKo":"버건디","hex":"#722F45"},{"key":"butter","name":"Butter Yellow","nameKo":"버터 옐로","hex":"#F5E6A8"},{"key":"lemon","name":"Lemon","nameKo":"레몬","hex":"#E8D94A"},{"key":"mint","name":"Mint","nameKo":"민트","hex":"#A8DCC5"},{"key":"sage","name":"Sage","nameKo":"세이지","hex":"#829B78"},{"key":"emerald","name":"Emerald","nameKo":"에메랄드","hex":"#16845B"},{"key":"teal","name":"Teal","nameKo":"틸","hex":"#4E9B98"},{"key":"sky","name":"Sky Blue","nameKo":"스카이 블루","hex":"#87CEEB"},{"key":"periwinkle","name":"Periwinkle","nameKo":"페리윙클","hex":"#929FE0"},{"key":"cobalt","name":"Cobalt","nameKo":"코발트","hex":"#2855B5"},{"key":"navy","name":"Navy","nameKo":"네이비","hex":"#243653"},{"key":"lilac","name":"Lilac","nameKo":"라일락","hex":"#C8A2D8"},{"key":"lavender","name":"Lavender","nameKo":"라벤더","hex":"#9A83C8"},{"key":"plum","name":"Plum","nameKo":"플럼","hex":"#7957A8"},{"key":"mocha","name":"Mocha","nameKo":"모카","hex":"#96745D"},{"key":"charcoal","name":"Charcoal","nameKo":"차콜","hex":"#454545"}];
- const COLOUR_VOTER_KEY='orangeRoomColourVoterV1';
- const COLOUR_TEST_MODE=new URLSearchParams(location.search).get('colour-test')==='1';
- const POLL_OPENS_AT=Date.parse('2026-12-02T23:30:00+09:00');
- const POLL_CLOSES_AT=Date.parse('2026-12-05T23:30:00+09:00');
- const pollNow=()=>Date.now(),pollIsOpen=()=>pollNow()>=POLL_OPENS_AT&&pollNow()<POLL_CLOSES_AT,pollIsClosed=()=>pollNow()>=POLL_CLOSES_AT;
- const colourCanVote=()=>COLOUR_TEST_MODE||pollIsOpen();
- const colourLang=()=>document.documentElement.lang==='ko';
- const countdownEl=document.getElementById('colourCountdown'),launchPanel=document.getElementById('colourLaunchPanel'),launchHeading=document.getElementById('colourLaunchHeading'),launchDesc=document.getElementById('colourLaunchDescription'),launchStatus=document.getElementById('colourLaunchStatus'),colourSection=document.getElementById('hle-colours');
- function updateColourClock(){
-  const now=pollNow(),target=now<POLL_OPENS_AT?POLL_OPENS_AT:POLL_CLOSES_AT,remaining=Math.max(0,target-now);
-  const days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000),mins=Math.floor(remaining%3600000/60000),secs=Math.floor(remaining%60000/1000);
-  const units=colourLang()?[['일',days],['시간',hours],['분',mins],['초',secs]]:[['Days',days],['Hours',hours],['Minutes',mins],['Seconds',secs]];
-  if(countdownEl)countdownEl.innerHTML=units.map(([label,val])=>`<div class="colour-countdown-unit"><strong>${String(val).padStart(2,'0')}</strong><small>${label}</small></div>`).join('');
-  if(COLOUR_TEST_MODE){
-   colourSection?.classList.remove('poll-not-open','poll-closed','poll-results-final');
-   launchHeading.textContent=colourText('Test voting is enabled.','테스트 투표가 활성화되었습니다.');
-   launchDesc.textContent=colourText('This is a private test. Votes are stored separately and will not affect the public poll.','비공개 테스트입니다. 실제 투표와 별도로 저장되며 공개 투표 결과에는 영향을 주지 않습니다.');
-   launchStatus.textContent='TEST MODE';
-   return;
-  }
-  if(now<POLL_OPENS_AT){
-   colourSection?.classList.add('poll-not-open');colourSection?.classList.remove('poll-closed','poll-results-final');
-   launchHeading.textContent=colourText('The palette is almost ready.','컬러 투표가 곧 시작됩니다.');
-   launchDesc.textContent=colourText('Voting opens December 2 at 11:30 PM KST and closes December 5 at 11:30 PM KST. Pick one colour for each player during the 72-hour window.','투표는 12월 2일 오후 11시 30분에 시작해 12월 5일 오후 11시 30분에 종료됩니다. 72시간 동안 선수마다 한 가지 컬러를 선택해 주세요.');
-   launchStatus.textContent=colourText('COUNTDOWN TO OPENING','투표 시작까지');
-  }else if(now<POLL_CLOSES_AT){
-   colourSection?.classList.remove('poll-not-open','poll-closed','poll-results-final');
-   launchHeading.textContent=colourText('The vote is now open!','컬러 투표가 시작됐어요!');
-   launchDesc.textContent=colourText('You have 72 hours to choose one colour for each player. You can change your selection until voting closes.','선수마다 한 가지 컬러를 선택해 주세요. 투표가 종료되기 전까지 선택을 변경할 수 있습니다.');
-   launchStatus.textContent=colourText('VOTING IS OPEN','투표 진행 중');
-  }else{
-   colourSection?.classList.remove('poll-not-open');colourSection?.classList.add('poll-closed','poll-results-final');
-   launchHeading.textContent=colourText('Voting has closed.','투표가 종료되었습니다.');
-   launchDesc.textContent=colourText('Thank you for helping choose the colours of HLE. The final winning colours will mark each player’s solo schedule.','HLE의 대표 컬러를 함께 골라 주셔서 감사합니다. 최종 1위 컬러는 선수별 개인 일정에 표시됩니다.');
-   launchStatus.textContent=colourText('VOTING CLOSED · FINAL RESULTS','투표 종료 · 최종 결과');
-  }
- }
- updateColourClock();let lastPollPhase=pollNow()<POLL_OPENS_AT?'before':pollNow()<POLL_CLOSES_AT?'open':'closed';setInterval(()=>{updateColourClock();const phase=pollNow()<POLL_OPENS_AT?'before':pollNow()<POLL_CLOSES_AT?'open':'closed';if(phase!==lastPollPhase){lastPollPhase=phase;if(window.supabase&&window.supabase.createClient&&typeof supabaseClient!=='undefined')refreshColourPoll();}},1000);
- // The modal markup is placed after this script, so bind after the document is parsed.
- document.addEventListener('DOMContentLoaded',()=>{
-   const inviteModal=document.getElementById('colourInviteModal');
-   if(!inviteModal)return;
-   const closeColourInvite=()=>{inviteModal.hidden=true;};
-   const openColourInvite=()=>{inviteModal.hidden=false;};
-   const syncColourInviteLanguage=()=>{
-     const ko=document.getElementById('site-language')?.value==='ko';
-     inviteModal.querySelectorAll('[data-en][data-ko], [data-en-html][data-ko-html]').forEach(el=>{
-       const value=ko?el.dataset.ko:el.dataset.en;
-       if(el.id==='colourInviteTitle'||el.dataset.enHtml||el.dataset.koHtml)el.innerHTML=ko?(el.dataset.koHtml||value):(el.dataset.enHtml||value);
-       else el.textContent=value;
-     });
-     document.getElementById('colourInviteClose')?.setAttribute('aria-label',ko?'닫기':'Close');
-   };
-   syncColourInviteLanguage();
-   document.getElementById('site-language')?.addEventListener('change',syncColourInviteLanguage);
-   document.getElementById('colourInviteClose')?.addEventListener('click',closeColourInvite);
-   document.getElementById('colourInviteLater')?.addEventListener('click',closeColourInvite);
-   document.getElementById('colourInviteGo')?.addEventListener('click',()=>{
-     closeColourInvite();
-     document.getElementById('hle-colours')?.scrollIntoView({behavior:'smooth'});
-   });
-   inviteModal.addEventListener('click',e=>{if(e.target===inviteModal)closeColourInvite();});
-   // Show on every fresh website load; closing only dismisses it for this visit.
-   setTimeout(openColourInvite,650);
- });
-
- const COLOUR_NAMES={Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'};
- const colourSafe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function getColourVoter(){let id=localStorage.getItem(COLOUR_VOTER_KEY);if(!id){id=crypto.randomUUID?crypto.randomUUID():('xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));localStorage.setItem(COLOUR_VOTER_KEY,id)}return id;}
- let colourVoter=getColourVoter(),colourSelections={},colourSubmittedVotes={},colourLeaders={};
- const colourGrid=document.getElementById('hleColourVoteGrid');
- if(!colourGrid||!window.supabase||!window.supabase.createClient)return;
- function colourText(en,ko){return colourLang()?ko:en;}
- function renderColourCards(results=[],mine={}){
-  colourSubmittedVotes={...mine};colourSelections={...mine};colourLeaders={};
-  if(pollIsClosed())for(const p of COLOUR_PLAYERS){const tally=COLOUR_OPTIONS.map(c=>({ ...c,count:Number(results.find(r=>r.player_name===p.name&&r.color_name===c.key)?.votes||0)}));const max=Math.max(0,...tally.map(x=>x.count));if(max>0)colourLeaders[p.name]=tally.find(x=>x.count===max)?.key||'';}
-  colourGrid.innerHTML=COLOUR_PLAYERS.map(p=>{
-   const selected=colourSelections[p.name]||'';const tally=COLOUR_OPTIONS.map(c=>({...c,count:Number(results.find(r=>r.player_name===p.name&&r.color_name===c.key)?.votes||0)}));const total=tally.reduce((n,c)=>n+c.count,0);const leader=colourLeaders[p.name];const leaderData=COLOUR_OPTIONS.find(c=>c.key===leader);
-   return `<article class="colour-player-card" data-colour-player="${p.name}"><div class="colour-player-head"><span class="colour-player-emoji">${p.emoji}</span><div><h3>${colourText(p.name,p.ko)}</h3><small>${colourText('CHOOSE THEIR COLOUR','대표 컬러 선택')}</small></div></div><div class="colour-swatches">${COLOUR_OPTIONS.map(c=>`<button type="button" class="colour-swatch" data-colour="${c.key}" aria-label="${colourText(c.name,c.nameKo)}" aria-pressed="${selected===c.key?'true':'false'}"><span class="colour-swatch-dot" style="background:${c.hex}"></span><span class="colour-swatch-name">${colourText(c.name,c.nameKo)}</span></button>`).join('')}</div><div class="colour-player-footer"><button type="button" class="colour-vote-button" data-colour-submit="${p.name}" ${selected?'':'disabled'}>${colourText(selected?'CHANGE VOTE':'SELECT A COLOUR',selected?'투표 변경':'컬러를 선택해 주세요')}</button><span class="colour-vote-status" data-colour-status="${p.name}">${selected?`${colourText('Your vote is saved','투표 완료')}: ${colourText(COLOUR_OPTIONS.find(c=>c.key===selected)?.name||selected,COLOUR_OPTIONS.find(c=>c.key===selected)?.nameKo||selected)} ✓`:colourText('Choose one shade','컬러를 하나 선택해 주세요')}</span></div><div class="colour-result"><strong>${total?colourText(`${total} vote${total===1?'':'s'}`,`총 ${total}표`):colourText('No votes yet','아직 투표가 없습니다')}</strong>${leaderData?` · ${colourText(leaderData.name,leaderData.nameKo)} ${colourText('is currently leading','현재 1위')}`:''}<div class="colour-result-bar"><span style="width:${total&&leaderData?Math.round(leaderData?100*tally.find(x=>x.key===leader)?.count/total:0):0}%;background:${leaderData?.hex||'#ddd'}"></span></div></div></article>`;
-  }).join('');
-  colourGrid.querySelectorAll('[data-colour-player]').forEach(card=>{
-   const player=card.dataset.colourPlayer;
-   card.querySelectorAll('[data-colour]').forEach(btn=>{btn.disabled=!colourCanVote();btn.addEventListener('click',()=>{colourSelections[player]=btn.dataset.colour;card.querySelectorAll('[data-colour]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));const submit=card.querySelector('[data-colour-submit]');submit.disabled=false;submit.textContent=colourText(colourSubmittedVotes[player]?'CHANGE VOTE':'VOTE',colourSubmittedVotes[player]?'투표 변경':'투표하기');const chosen=COLOUR_OPTIONS.find(c=>c.key===btn.dataset.colour);card.querySelector(`[data-colour-status="${player}"]`).textContent=colourText(`${chosen.name} selected`,`${chosen.nameKo} 선택됨`);});});
-   const submitBtn=card.querySelector('[data-colour-submit]');submitBtn.disabled=!colourCanVote()||!colourSelections[player];submitBtn.addEventListener('click',()=>submitColourVote(player,card));
-  });
-  window.ORANGE_ROOM_PLAYER_COLOURS=colourLeaders;
-  if(typeof window.renderOrangeRoomCalendar==='function')window.renderOrangeRoomCalendar();
- }
- async function loadColourResults(){const {data,error}=await supabaseClient.rpc(COLOUR_TEST_MODE?'get_player_colour_test_results':'get_player_colour_results');if(error)throw error;return data||[];}
- async function loadMyColourVotes(){const {data,error}=await supabaseClient.rpc(COLOUR_TEST_MODE?'get_my_player_colour_test_votes':'get_my_player_colour_votes',{p_voter_id:colourVoter});if(error)return {};return Object.fromEntries((data||[]).map(x=>[x.player_name,x.color_name]));}
- async function refreshColourPoll(){try{if(!COLOUR_TEST_MODE&&!pollIsOpen()&&!pollIsClosed()){renderColourCards([],{});return;}const [results,mine]=await Promise.all([loadColourResults(),loadMyColourVotes()]);renderColourCards(results,mine);if(COLOUR_TEST_MODE){const note=document.createElement('div');note.className='colour-poll-note';note.style.cssText='grid-column:1/-1;padding:12px;background:#fff3e8;border:1px solid #e86b36;color:#7b351b;font-weight:700';note.textContent=colourText('TEST MODE · Votes go to a separate test table and will not affect the public poll.','테스트 모드 · 투표는 별도 테스트 테이블에 저장되며 실제 투표 결과에는 반영되지 않습니다.');colourGrid.prepend(note);}}catch(e){console.warn('HLE colour poll:',e);colourGrid.innerHTML=`<p class="colour-poll-note">${colourText('The colour poll is not connected yet. The site owner needs to run the setup SQL in Supabase before voting can begin.','컬러 투표가 아직 연결되지 않았습니다. 사이트 관리자가 Supabase에서 설정 SQL을 실행하면 투표를 시작할 수 있습니다.')}</p>`;}}
- async function submitColourVote(player,card){if(!colourCanVote())return;const color=colourSelections[player];if(!color)return;const button=card.querySelector('[data-colour-submit]'),status=card.querySelector(`[data-colour-status="${player}"]`);button.disabled=true;button.textContent=colourText('SAVING…','저장 중…');status.textContent=colourText('Submitting your vote…','투표를 저장하고 있어요…');try{const {error}=await supabaseClient.rpc(COLOUR_TEST_MODE?'submit_player_colour_test_vote':'submit_player_colour_vote',{p_voter_id:colourVoter,p_player_name:player,p_color_name:color});if(error)throw error;status.textContent=colourText('Your vote has been saved ✓','투표가 저장됐어요 ✓');await refreshColourPoll();}catch(e){console.error(e);button.disabled=false;button.textContent=colourText(colourSubmittedVotes[player]?'CHANGE VOTE':'VOTE',colourSubmittedVotes[player]?'투표 변경':'투표하기');status.textContent=colourText('Could not save. Please try again.','저장하지 못했어요. 다시 시도해 주세요.');}}
- document.getElementById('site-language')?.addEventListener('change',()=>{updateColourClock();refreshColourPoll();});
- refreshColourPoll();
-})();
-</script>
-
-
-<div class="colour-modal-backdrop" id="colourInviteModal" hidden role="dialog" aria-modal="true" aria-labelledby="colourInviteTitle">
- <div class="colour-modal">
-  <button type="button" class="colour-modal-close" id="colourInviteClose" aria-label="닫기">✕</button>
-  <div class="kicker" data-en="A FAN-CHOSEN COLOUR PROJECT" data-ko="팬들이 함께 골라주는 우리 선수들의 컬러">A FAN-CHOSEN COLOUR PROJECT</div>
-  <h2 id="colourInviteTitle" data-en="THE COLOURS<br>OF HLE." data-ko="우리 선수들에게<br>어울리는 컬러는?">THE COLOURS<br>OF HLE.</h2>
-  <p data-en-html="What colour feels most like each HLE player? <strong>The Colours of HLE</strong> is a community vote where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career. <strong>The winning colour for each player will mark their solo schedules</strong> in the Orange Calendar, while team events stay HLE orange." data-ko-html="우리 선수들에게 가장 잘 어울리는 색은 어떤 색일까요? <strong>팬 여러분이 기인, 캐니언, 제카, 구마유시, 커리어 선수의 컬러를 직접 골라주는 프로젝트</strong>예요. 선수마다 한 가지 색을 선택해 주세요. <strong>가장 많은 선택을 받은 컬러는 오렌지 캘린더에서 해당 선수의 개인 일정을 표시하는 색</strong>으로 사용되고, 팀 일정은 기존 HLE 오렌지색으로 유지됩니다.">What colour feels most like each HLE player? <strong>The Colours of HLE</strong> is a community vote where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career. <strong>The winning colour for each player will mark their solo schedules</strong> in the Orange Calendar, while team events stay HLE orange.</p>
-  <div class="colour-modal-highlight"><span>투표 일정</span><strong>12월 2일 밤 11시 30분 (KST) 시작</strong><b>단 72시간 동안 진행돼요!</b></div>
-  <div class="colour-modal-actions"><button type="button" id="colourInviteGo" data-en="EXPLORE THE PROJECT ↗" data-ko="투표 프로젝트 보기 ↗">EXPLORE THE PROJECT ↗</button><button type="button" class="secondary" id="colourInviteLater" data-en="MAYBE LATER" data-ko="다음에 보기">MAYBE LATER</button></div>
- </div>
-</div>
-
 </body></html>
