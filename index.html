@@ -430,6 +430,15 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 .colour-modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.colour-modal-actions button{border:1px solid var(--ink);background:var(--ink);color:white;padding:12px 16px;font:11px 'DM Mono';cursor:pointer}.colour-modal-actions button.secondary{background:transparent;color:var(--ink)}
 @media(max-width:600px){.colour-launch-panel{grid-template-columns:1fr}.colour-countdown{justify-content:flex-start}.colour-countdown-unit{min-width:56px}.colour-countdown-unit strong{font-size:23px}}
 </style>
+
+<style id="colour-three-stage-styles">
+.colour-swatch.is-leading{border:2px solid var(--orange);background:#fff8f1;padding:6px 2px 5px;box-shadow:inset 0 0 0 1px #fff;position:relative}
+.colour-swatch.is-leading:after{content:"LEADING";display:block;margin-top:5px;color:var(--orange);font:8px 'DM Mono',monospace;letter-spacing:.04em}
+.colour-result.live-colour-result{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11px}
+.live-colour-result small{display:block;margin-top:6px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:.04em}
+.top-five-results{display:grid;gap:9px;margin-top:12px}.top-five-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.top-five-rank{font:11px 'DM Mono';color:var(--muted)}.top-five-colour{display:flex;align-items:center;gap:8px;min-width:0}.top-five-dot{width:17px;height:17px;flex:0 0 17px;border-radius:50%;border:1px solid #0002}.top-five-name{font:11px 'DM Sans';font-weight:700}.top-five-hex{font:9px 'DM Mono';color:var(--muted);margin-top:2px}.top-five-votes{font:10px 'DM Mono';white-space:nowrap;color:var(--muted)}.top-five-bar{grid-column:2/4;height:4px;background:#eee9e2;margin-top:-4px;overflow:hidden}.top-five-bar span{display:block;height:100%}.top-five-heading{margin-top:12px;font:10px 'DM Mono';letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+@media(max-width:700px){.top-five-row{gap:6px}.top-five-name{font-size:10px}}
+</style>
 </head>
 <body>
 <header><a class="logo" href="#home">THE ORANGE <i>ROOM.</i></a><nav><a href="#home" data-en="Home" data-ko="홈">Home</a><a href="#hle-colours" class="header-colours-link" data-en="The Colours of HLE" data-ko="HLE의 컬러">The Colours of HLE</a><button type="button" id="headerAlertsButton" class="header-alert-bell" aria-label="Open What’s New" data-en-aria="Open What’s New" data-ko-aria="새 소식 열기" title="What’s New!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span id="alertUnreadCount" class="alert-unread-count" hidden>0</span></button>
@@ -2400,12 +2409,13 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
  const COLOUR_VOTING_PAUSED=false; // Public voting reopened after the palette validation update.
  const POLL_OPENS_AT=Date.parse('2026-12-02T23:30:00+09:00');
  const POLL_CLOSES_AT=Date.parse('2026-12-05T23:30:00+09:00');
+ const POLL_LEADER_REVEAL_AT=POLL_OPENS_AT+36*60*60*1000;
  const pollNow=()=>Date.now(),pollIsOpen=()=>pollNow()>=POLL_OPENS_AT&&pollNow()<POLL_CLOSES_AT,pollIsClosed=()=>pollNow()>=POLL_CLOSES_AT;
  const colourCanVote=()=>COLOUR_TEST_MODE||(!COLOUR_VOTING_PAUSED&&pollIsOpen());
  const colourLang=()=>document.documentElement.lang==='ko';
  const countdownEl=document.getElementById('colourCountdown'),launchPanel=document.getElementById('colourLaunchPanel'),launchHeading=document.getElementById('colourLaunchHeading'),launchDesc=document.getElementById('colourLaunchDescription'),launchStatus=document.getElementById('colourLaunchStatus'),colourSection=document.getElementById('hle-colours');
  function updateColourClock(){
-  const now=pollNow(),target=now<POLL_OPENS_AT?POLL_OPENS_AT:POLL_CLOSES_AT,remaining=Math.max(0,target-now);
+  const now=pollNow(),target=now<POLL_OPENS_AT?POLL_OPENS_AT:now<POLL_LEADER_REVEAL_AT?POLL_LEADER_REVEAL_AT:POLL_CLOSES_AT,remaining=Math.max(0,target-now);
   const days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000),mins=Math.floor(remaining%3600000/60000),secs=Math.floor(remaining%60000/1000);
   const units=colourLang()?[['일',days],['시간',hours],['분',mins],['초',secs]]:[['Days',days],['Hours',hours],['Minutes',mins],['Seconds',secs]];
   if(countdownEl)countdownEl.innerHTML=units.map(([label,val])=>`<div class="colour-countdown-unit"><strong>${String(val).padStart(2,'0')}</strong><small>${label}</small></div>`).join('');
@@ -2434,8 +2444,8 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
   }else if(now<POLL_CLOSES_AT){
    colourSection?.classList.remove('poll-not-open','poll-closed','poll-results-final');
    launchHeading.textContent=colourText('The vote is now open!','컬러 투표가 시작됐어요!');
-   launchDesc.textContent=colourText('You have 72 hours to choose one colour for each player. You can change your selection until voting closes.','선수마다 한 가지 컬러를 선택해 주세요. 투표가 종료되기 전까지 선택을 변경할 수 있습니다.');
-   launchStatus.textContent=colourText('VOTING IS OPEN','투표 진행 중');
+   launchDesc.textContent=now<POLL_LEADER_REVEAL_AT?colourText('Choose one colour for each player. Live leaders will be revealed after the first 36 hours; voting remains open for the full 72 hours.','선수마다 한 가지 컬러를 선택해 주세요. 투표 시작 후 36시간이 지나면 현재 1위 컬러가 공개되며, 투표는 총 72시간 동안 진행됩니다.'):colourText('Live leading colours are now visible. You can still vote or change your selections until the 72-hour voting period ends.','현재 1위 컬러가 공개되었습니다. 72시간의 투표 기간이 끝날 때까지 계속 투표하거나 선택을 변경할 수 있습니다.');
+   launchStatus.textContent=now<POLL_LEADER_REVEAL_AT?colourText('VOTING OPEN · RESULTS HIDDEN','투표 진행 중 · 결과 비공개'):colourText('LIVE LEADERS · VOTING OPEN','실시간 1위 공개 · 투표 진행 중');
   }else{
    colourSection?.classList.remove('poll-not-open');colourSection?.classList.add('poll-closed','poll-results-final');
    launchHeading.textContent=colourText('Voting has closed.','투표가 종료되었습니다.');
@@ -2443,7 +2453,7 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
    launchStatus.textContent=colourText('VOTING CLOSED · FINAL RESULTS','투표 종료 · 최종 결과');
   }
  }
- updateColourClock();let lastPollPhase=pollNow()<POLL_OPENS_AT?'before':pollNow()<POLL_CLOSES_AT?'open':'closed';setInterval(()=>{updateColourClock();const phase=pollNow()<POLL_OPENS_AT?'before':pollNow()<POLL_CLOSES_AT?'open':'closed';if(phase!==lastPollPhase){lastPollPhase=phase;if(window.supabase&&window.supabase.createClient&&typeof supabaseClient!=='undefined')refreshColourPoll();}},1000);
+ updateColourClock();const getColourPhase=()=>pollNow()<POLL_OPENS_AT?'before':pollNow()<POLL_LEADER_REVEAL_AT?'hidden':pollNow()<POLL_CLOSES_AT?'live':'closed';let lastPollPhase=getColourPhase(),lastLeaderRefresh=0;setInterval(()=>{updateColourClock();const phase=getColourPhase(),now=Date.now();if(phase!==lastPollPhase){lastPollPhase=phase;if(window.supabase&&window.supabase.createClient&&typeof supabaseClient!=='undefined')refreshColourPoll();}else if(phase==='live'&&now-lastLeaderRefresh>=30000){lastLeaderRefresh=now;if(window.supabase&&window.supabase.createClient&&typeof supabaseClient!=='undefined')refreshColourPoll();}},1000);
  // The modal markup is placed after this script, so bind after the document is parsed.
  document.addEventListener('DOMContentLoaded',()=>{
    const inviteModal=document.getElementById('colourInviteModal');
@@ -2470,22 +2480,42 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
  function colourText(en,ko){return colourLang()?ko:en;}
  function renderColourCards(results=[],mine={}){
   colourSubmittedVotes={...mine};colourSelections={...mine};colourLeaders={};
-  if(pollIsClosed())for(const p of COLOUR_PLAYERS){const tally=COLOUR_OPTIONS.map(c=>({ ...c,count:Number(results.find(r=>r.player_name===p.name&&r.color_name===c.key)?.votes||0)}));const max=Math.max(0,...tally.map(x=>x.count));if(max>0)colourLeaders[p.name]=tally.find(x=>x.count===max)?.key||'';}
+  const now=pollNow(),revealAt=POLL_OPENS_AT+36*60*60*1000;
+  const stage=COLOUR_TEST_MODE?'live':now>=POLL_CLOSES_AT?'closed':now>=revealAt?'live':'hidden';
+  const finalMode=stage==='closed',showLeaders=stage==='live'||finalMode;
+  const tallies={};
+  for(const p of COLOUR_PLAYERS){
+   const tally=COLOUR_OPTIONS.map((c,index)=>({...c,index,count:Number(results.find(r=>r.player_name===p.name&&r.color_name===c.key)?.votes||0)}));
+   const total=tally.reduce((n,c)=>n+c.count,0),max=Math.max(0,...tally.map(x=>x.count));
+   const leaders=max>0?tally.filter(x=>x.count===max):[];
+   if(showLeaders&&leaders.length)colourLeaders[p.name]=leaders[0].key;
+   tallies[p.name]={tally,total,max,leaders};
+  }
   colourGrid.innerHTML=COLOUR_PLAYERS.map(p=>{
-   const selected=colourSelections[p.name]||'';const tally=COLOUR_OPTIONS.map(c=>({...c,count:Number(results.find(r=>r.player_name===p.name&&r.color_name===c.key)?.votes||0)}));const total=tally.reduce((n,c)=>n+c.count,0);const leader=colourLeaders[p.name];const leaderData=COLOUR_OPTIONS.find(c=>c.key===leader);
-   return `<article class="colour-player-card" data-colour-player="${p.name}"><div class="colour-player-head"><span class="colour-player-emoji">${p.emoji}</span><div><h3>${colourText(p.name,p.ko)}</h3><small>${colourText('CHOOSE THEIR COLOUR','대표 컬러 선택')}</small></div></div><div class="colour-swatches">${COLOUR_OPTIONS.map(c=>`<button type="button" class="colour-swatch" data-colour="${c.key}" aria-label="${colourText(c.name,c.nameKo)}" aria-pressed="${selected===c.key?'true':'false'}"><span class="colour-swatch-dot" style="background:${c.hex}"></span><span class="colour-swatch-name">${colourText(c.name,c.nameKo)}</span></button>`).join('')}</div><div class="colour-player-footer"><button type="button" class="colour-vote-button" data-colour-submit="${p.name}" ${selected?'':'disabled'}>${colourText(selected?'CHANGE VOTE':'SELECT A COLOUR',selected?'투표 변경':'컬러를 선택해 주세요')}</button><span class="colour-vote-status" data-colour-status="${p.name}">${selected?`${colourText('Your vote is saved','투표 완료')}: ${colourText(COLOUR_OPTIONS.find(c=>c.key===selected)?.name||selected,COLOUR_OPTIONS.find(c=>c.key===selected)?.nameKo||selected)} ✓`:colourText('Choose one shade','컬러를 하나 선택해 주세요')}</span></div><div class="colour-result"><strong>${total?colourText(`${total} vote${total===1?'':'s'}`,`총 ${total}표`):colourText('No votes yet','아직 투표가 없습니다')}</strong>${leaderData?` · ${colourText(leaderData.name,leaderData.nameKo)} ${colourText('is currently leading','현재 1위')}`:''}<div class="colour-result-bar"><span style="width:${total&&leaderData?Math.round(leaderData?100*tally.find(x=>x.key===leader)?.count/total:0):0}%;background:${leaderData?.hex||'#ddd'}"></span></div></div></article>`;
+   const selected=colourSelections[p.name]||'',data=tallies[p.name],{tally,total,max,leaders}=data;
+   const leader=leaders[0]||null;
+   const cardHead=`<div class="colour-player-head"><span class="colour-player-emoji">${p.emoji}</span><div><h3>${colourText(p.name,p.ko)}</h3><small>${finalMode?colourText('FINAL PLAYER COLOUR','최종 선수 컬러'):colourText('CHOOSE THEIR COLOUR','대표 컬러 선택')}</small></div></div>`;
+   if(finalMode){
+    const ranked=tally.filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.index-b.index).slice(0,5);
+    const maxTop=ranked[0]?.count||0;
+    const rows=ranked.length?ranked.map((c,i)=>`<div class="top-five-row"><span class="top-five-rank">${String(i+1).padStart(2,'0')}</span><div class="top-five-colour"><span class="top-five-dot" style="background:${c.hex}"></span><div><div class="top-five-name">${colourText(c.name,c.nameKo)}</div><div class="top-five-hex">${c.hex}</div></div></div><span class="top-five-votes">${c.count} ${colourText('votes','표')}</span><div class="top-five-bar"><span style="width:${maxTop?Math.round(c.count/maxTop*100):0}%;background:${c.hex}"></span></div></div>`).join(''):`<p class="colour-poll-note">${colourText('No votes were recorded for this player.','이 선수에게 집계된 투표가 없습니다.')}</p>`;
+    return `<article class="colour-player-card" data-colour-player="${p.name}">${cardHead}<div class="top-five-heading">${colourText('TOP 5 VOTED COLOURS','최다 득표 컬러 TOP 5')}</div><div class="top-five-results">${rows}</div></article>`;
+   }
+   const resultMarkup=stage==='live'?`<div class="colour-result live-colour-result">${leader?`<strong>${leader.count} ${colourText('votes','표')}</strong> · <strong>${colourText(leader.name,leader.nameKo)}</strong> ${colourText('is currently leading','현재 1위')}${leaders.length>1?` · ${colourText('Tied','공동 1위')}`:''}<div class="colour-result-bar"><span style="width:${total?Math.round(leader.count/total*100):0}%;background:${leader.hex}"></span></div><small>${colourText('Live results · voting is still open','실시간 결과 · 투표 진행 중')}</small>`:`<strong>${colourText('No votes yet','아직 투표가 없습니다')}</strong><small>${colourText('Live results · voting is still open','실시간 결과 · 투표 진행 중')}</small>`}</div>`:'';
+   return `<article class="colour-player-card" data-colour-player="${p.name}">${cardHead}<div class="colour-swatches">${tally.map(c=>`<button type="button" class="colour-swatch ${stage==='live'&&leaders.some(x=>x.key===c.key)?'is-leading':''}" data-colour="${c.key}" aria-label="${colourText(c.name,c.nameKo)}" aria-pressed="${selected===c.key?'true':'false'}"><span class="colour-swatch-dot" style="background:${c.hex}"></span><span class="colour-swatch-name">${colourText(c.name,c.nameKo)}</span></button>`).join('')}</div><div class="colour-player-footer"><button type="button" class="colour-vote-button" data-colour-submit="${p.name}" ${selected?'':'disabled'}>${colourText(selected?'CHANGE VOTE':'SELECT A COLOUR',selected?'투표 변경':'컬러를 선택해 주세요')}</button><span class="colour-vote-status" data-colour-status="${p.name}">${selected?`${colourText('Your vote is saved','투표 완료')}: ${colourText(COLOUR_OPTIONS.find(c=>c.key===selected)?.name||selected,COLOUR_OPTIONS.find(c=>c.key===selected)?.nameKo||selected)} ✓`:colourText('Choose one shade','컬러를 하나 선택해 주세요')}</span></div>${resultMarkup}</article>`;
   }).join('');
   colourGrid.querySelectorAll('[data-colour-player]').forEach(card=>{
    const player=card.dataset.colourPlayer;
    card.querySelectorAll('[data-colour]').forEach(btn=>{btn.disabled=!colourCanVote();btn.addEventListener('click',()=>{colourSelections[player]=btn.dataset.colour;card.querySelectorAll('[data-colour]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));const submit=card.querySelector('[data-colour-submit]');submit.disabled=false;submit.textContent=colourText(colourSubmittedVotes[player]?'CHANGE VOTE':'VOTE',colourSubmittedVotes[player]?'투표 변경':'투표하기');const chosen=COLOUR_OPTIONS.find(c=>c.key===btn.dataset.colour);card.querySelector(`[data-colour-status="${player}"]`).textContent=colourText(`${chosen.name} selected`,`${chosen.nameKo} 선택됨`);});});
-   const submitBtn=card.querySelector('[data-colour-submit]');submitBtn.disabled=!colourCanVote()||!colourSelections[player];submitBtn.addEventListener('click',()=>submitColourVote(player,card));
+   const submitBtn=card.querySelector('[data-colour-submit]');if(submitBtn){submitBtn.disabled=!colourCanVote()||!colourSelections[player];submitBtn.addEventListener('click',()=>submitColourVote(player,card));}
   });
   window.ORANGE_ROOM_PLAYER_COLOURS=colourLeaders;
   if(typeof window.renderOrangeRoomCalendar==='function')window.renderOrangeRoomCalendar();
  }
+
  async function loadColourResults(){const {data,error}=await supabaseClient.rpc(COLOUR_TEST_MODE?'get_player_colour_test_results':'get_player_colour_results');if(error)throw error;return data||[];}
  async function loadMyColourVotes(){const {data,error}=await supabaseClient.rpc(COLOUR_TEST_MODE?'get_my_player_colour_test_votes':'get_my_player_colour_votes',{p_voter_id:colourVoter});if(error)return {};return Object.fromEntries((data||[]).map(x=>[x.player_name,x.color_name]));}
- async function refreshColourPoll(){try{if(!COLOUR_TEST_MODE&&!pollIsOpen()&&!pollIsClosed()){renderColourCards([],{});return;}const [results,mine]=await Promise.all([loadColourResults(),loadMyColourVotes()]);renderColourCards(results,mine);if(COLOUR_TEST_MODE){const note=document.createElement('div');note.className='colour-poll-note';note.style.cssText='grid-column:1/-1;padding:12px;background:#fff3e8;border:1px solid #e86b36;color:#7b351b;font-weight:700';note.textContent=colourText('TEST MODE · Votes go to a separate test table and will not affect the public poll.','테스트 모드 · 투표는 별도 테스트 테이블에 저장되며 실제 투표 결과에는 반영되지 않습니다.');colourGrid.prepend(note);}}catch(e){console.warn('HLE colour poll:',e);colourGrid.innerHTML=`<p class="colour-poll-note">${colourText('The colour poll is not connected yet. The site owner needs to run the setup SQL in Supabase before voting can begin.','컬러 투표가 아직 연결되지 않았습니다. 사이트 관리자가 Supabase에서 설정 SQL을 실행하면 투표를 시작할 수 있습니다.')}</p>`;}}
+ async function refreshColourPoll(){try{const revealAt=POLL_OPENS_AT+36*60*60*1000;if(!COLOUR_TEST_MODE&&pollNow()>=POLL_OPENS_AT&&pollNow()<revealAt){const mine=await loadMyColourVotes();renderColourCards([],mine);return;}if(!COLOUR_TEST_MODE&&!pollIsOpen()&&!pollIsClosed()){renderColourCards([],{});return;}const [results,mine]=await Promise.all([loadColourResults(),loadMyColourVotes()]);renderColourCards(results,mine);if(COLOUR_TEST_MODE){const note=document.createElement('div');note.className='colour-poll-note';note.style.cssText='grid-column:1/-1;padding:12px;background:#fff3e8;border:1px solid #e86b36;color:#7b351b;font-weight:700';note.textContent=colourText('TEST MODE · Votes go to a separate test table and will not affect the public poll.','테스트 모드 · 투표는 별도 테스트 테이블에 저장되며 실제 투표 결과에는 반영되지 않습니다.');colourGrid.prepend(note);}}catch(e){console.warn('HLE colour poll:',e);colourGrid.innerHTML=`<p class="colour-poll-note">${colourText('The colour poll is not connected yet. The site owner needs to run the setup SQL in Supabase before voting can begin.','컬러 투표가 아직 연결되지 않았습니다. 사이트 관리자가 Supabase에서 설정 SQL을 실행하면 투표를 시작할 수 있습니다.')}</p>`;}}
  async function submitColourVote(player,card){if(!colourCanVote())return;const color=colourSelections[player];if(!color)return;const button=card.querySelector('[data-colour-submit]'),status=card.querySelector(`[data-colour-status="${player}"]`);button.disabled=true;button.textContent=colourText('SAVING…','저장 중…');status.textContent=colourText('Submitting your vote…','투표를 저장하고 있어요…');try{const {error}=await supabaseClient.rpc(COLOUR_TEST_MODE?'submit_player_colour_test_vote':'submit_player_colour_vote',{p_voter_id:colourVoter,p_player_name:player,p_color_name:color});if(error)throw error;status.textContent=colourText('Your vote has been saved ✓','투표가 저장됐어요 ✓');await refreshColourPoll();}catch(e){console.error(e);button.disabled=false;button.textContent=colourText(colourSubmittedVotes[player]?'CHANGE VOTE':'VOTE',colourSubmittedVotes[player]?'투표 변경':'투표하기');status.textContent=colourText('Could not save. Please try again.','저장하지 못했어요. 다시 시도해 주세요.');}}
  document.getElementById('site-language')?.addEventListener('change',()=>{updateColourClock();refreshColourPoll();});
  refreshColourPoll();
