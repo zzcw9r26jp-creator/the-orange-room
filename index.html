@@ -548,7 +548,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
       <div class="kicker">03 / LATEST VIDEOS</div>
       <h3>YOUTUBE</h3>
       <div class="social-preview youtube-preview">
-        <a href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener" aria-label="Watch the latest HLE video" data-en-aria="Watch the latest HLE video" data-ko-aria="최신 HLE 영상 보기"><img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="Latest HLE video" data-en-alt="Latest HLE video" data-ko-alt="최신 HLE 영상" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"></a>
+        <a href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener" aria-label="Watch the latest HLE video" data-en-aria="Watch the latest HLE video" data-ko-aria="최신 HLE 영상 보기"><img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="Latest HLE video" data-en-alt="Latest HLE video" data-ko-alt="최신 HLE 영상" loading="lazy" style="display:block;width:100%;height:auto;max-height:100%;aspect-ratio:16/9;object-fit:contain;object-position:center center"></a>
       </div>
       <a href="https://www.youtube.com/@HanwhaLifeEsports/videos" target="_blank" rel="noopener">OPEN HLE YOUTUBE ↗</a>
     </article>
@@ -630,10 +630,10 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 #official-updates .x-preview iframe{max-width:100%!important}
 #official-updates .youtube-preview{background:#111;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;height:540px;min-height:0;align-self:start}
 #official-updates .youtube-preview>a{display:flex;width:100%;height:100%;align-items:center;justify-content:center;line-height:0}
-#official-updates .youtube-preview img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;aspect-ratio:16/9;object-fit:contain;object-position:center center}
+#official-updates .youtube-preview img{display:block;width:100%;height:auto;max-width:100%;max-height:100%;aspect-ratio:16/9;object-fit:contain;object-position:center center;flex:0 0 auto}
 #official-updates .youtube-preview iframe{width:100%;height:100%;border:0}
 @media(max-width:980px){#official-updates .official-social-grid{grid-template-columns:1fr 1fr}#official-updates .official-social-card:last-child{grid-column:1/-1}}
-@media(max-width:650px){#official-updates .official-social-grid{grid-template-columns:1fr}#official-updates .official-social-card{grid-template-rows:auto auto auto auto}#official-updates .social-preview:not(.youtube-preview){height:500px}#official-updates .social-preview.youtube-preview{height:auto!important;min-height:0!important;aspect-ratio:16/9;overflow:hidden;display:flex;background:#111;align-items:center;justify-content:center}#official-updates .youtube-preview>a{display:flex;width:100%;height:100%;align-items:center;justify-content:center;line-height:0}#official-updates .youtube-preview img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;object-position:center center}}
+@media(max-width:650px){#official-updates .official-social-grid{grid-template-columns:1fr}#official-updates .official-social-card{grid-template-rows:auto auto auto auto}#official-updates .social-preview:not(.youtube-preview){height:500px}#official-updates .social-preview.youtube-preview{height:auto!important;min-height:0!important;aspect-ratio:16/9;overflow:hidden;display:flex;background:#111;align-items:center;justify-content:center}#official-updates .youtube-preview>a{display:flex;width:100%;height:100%;align-items:center;justify-content:center;line-height:0}#official-updates .youtube-preview img{display:block;width:100%;height:auto;max-height:100%;aspect-ratio:16/9;object-fit:contain;object-position:center center;flex:0 0 auto}}
 </style>
 
 <section class="section" id="players"><div class="section-top"><div><div class="kicker" data-en="The people behind the jersey" data-ko="유니폼 뒤의 사람들">The people behind the jersey</div><h2 data-en="THE ROSTER." data-ko="선수단.">THE ROSTER.</h2></div><p class="section-note" data-en="Choose a season under Player Records to explore its roster and player profiles." data-ko="선수별 기록에서 시즌을 선택해 해당 선수단과 선수 프로필을 확인하세요.">The 2027 KCZGC roster is shown by default. Switch to the 2026 ZKZGD archive whenever you want to revisit that lineup.</p></div><div class="season-label"><small data-en="SELECTED ROSTER" data-ko="선택한 선수단">SELECTED ROSTER</small><strong id="seasonHeading">2027 · KCZGC</strong></div><div class="player-strip" id="playerStrip"></div><div class="profile-panel hidden" id="profilePanel" aria-live="polite"><div><div class="profile-role" id="profileRole">PLAYER ROLE</div><h3 id="profileName">Player</h3><div class="profile-realname" id="profileRealName"></div><div class="mono" id="profileSeason">2026 · ZKZGD</div><p class="profile-copy" id="profileCopy">Season profile and archive collection.</p><div class="profile-links" id="profileLinks"></div><div class="profile-actions"><button class="primary" id="profileFilter" type="button" data-en="View archive entries ↗" data-ko="아카이브 기록 보기 ↗">View archive entries ↗</button><button id="profileClose" type="button" data-en="Close" data-ko="닫기">Close</button></div></div><div><div class="mono" id="profileCollectionLabel">SEASON COLLECTION</div><div class="profile-entries" id="profileEntries"></div></div><div class="profile-dossier" id="profileDossier"></div></div></section>
@@ -905,6 +905,16 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
         <a class="video-card" href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="KCZGC stream highlight" loading="lazy"><b data-en="Stream highlight · Watch ↗" data-ko="스트림 하이라이트 · 영상 보기 ↗">Stream highlight · Watch ↗</b></a>
       </div>
     </div>
+
+    <div class="video-collection" id="collection-kczgc-cheer-song">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="02 / COLLECTION" data-ko="03 / 컬렉션">02 / COLLECTION</div><h3 data-en="CHEER SONG" data-ko="응원가">CHEER SONG</h3></div><span data-en="3 VIDEOS · PLAYLIST ORDER" data-ko="영상 3개 · 제공 순서">3 VIDEOS · PLAYLIST ORDER</span></div>
+      <div class="video-card-grid">
+        <a class="video-card" href="https://youtu.be/1WB2Apmj9p8" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/1WB2Apmj9p8/hqdefault.jpg" alt="KCZGC CHEER SONG video 01" loading="lazy"><b data-en="CHEER SONG · Video 01 ↗" data-ko="응원가 · 영상 01 ↗">CHEER SONG · Video 01 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/MksFAv3Ez_k" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/MksFAv3Ez_k/hqdefault.jpg" alt="KCZGC CHEER SONG video 02" loading="lazy"><b data-en="CHEER SONG · Video 02 ↗" data-ko="응원가 · 영상 02 ↗">CHEER SONG · Video 02 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/CFUPW95jBI4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CFUPW95jBI4/hqdefault.jpg" alt="KCZGC CHEER SONG video 03" loading="lazy"><b data-en="CHEER SONG · Video 03 ↗" data-ko="응원가 · 영상 03 ↗">CHEER SONG · Video 03 ↗</b></a>
+      </div>
+    </div>
+
     <div class="video-era-heading" id="zkzgd-videos">
       <div class="kicker" data-en="2026 ROSTER ARCHIVE" data-ko="2026 선수단 아카이브">2026 ROSTER ARCHIVE</div>
       <h3>ZKZGD</h3>
@@ -1038,8 +1048,66 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
       </div>
     </div>
 
+
+    <div class="video-collection" id="collection-zkzgd-cheer-song">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="11 / COLLECTION" data-ko="12 / 컬렉션">11 / COLLECTION</div><h3 data-en="CHEER SONG" data-ko="응원가">CHEER SONG</h3></div><span data-en="6 VIDEOS · PLAYLIST ORDER" data-ko="영상 6개 · 제공 순서">6 VIDEOS · PLAYLIST ORDER</span></div>
+      <div class="video-card-grid">
+        <a class="video-card" href="https://youtu.be/1WB2Apmj9p8" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/1WB2Apmj9p8/hqdefault.jpg" alt="ZKZGD CHEER SONG video 01" loading="lazy"><b data-en="CHEER SONG · Video 01 ↗" data-ko="응원가 · 영상 01 ↗">CHEER SONG · Video 01 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/MksFAv3Ez_k" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/MksFAv3Ez_k/hqdefault.jpg" alt="ZKZGD CHEER SONG video 02" loading="lazy"><b data-en="CHEER SONG · Video 02 ↗" data-ko="응원가 · 영상 02 ↗">CHEER SONG · Video 02 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/iXpWghFh258" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/iXpWghFh258/hqdefault.jpg" alt="ZKZGD CHEER SONG video 03" loading="lazy"><b data-en="CHEER SONG · Video 03 ↗" data-ko="응원가 · 영상 03 ↗">CHEER SONG · Video 03 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/maOANlKdERI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/maOANlKdERI/hqdefault.jpg" alt="ZKZGD CHEER SONG video 04" loading="lazy"><b data-en="CHEER SONG · Video 04 ↗" data-ko="응원가 · 영상 04 ↗">CHEER SONG · Video 04 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/hPphOaJydDQ" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/hPphOaJydDQ/hqdefault.jpg" alt="ZKZGD CHEER SONG video 05" loading="lazy"><b data-en="CHEER SONG · Video 05 ↗" data-ko="응원가 · 영상 05 ↗">CHEER SONG · Video 05 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/CFUPW95jBI4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CFUPW95jBI4/hqdefault.jpg" alt="ZKZGD CHEER SONG video 06" loading="lazy"><b data-en="CHEER SONG · Video 06 ↗" data-ko="응원가 · 영상 06 ↗">CHEER SONG · Video 06 ↗</b></a>
+      </div>
+    </div>
+
+    <div class="video-collection" id="collection-zkzgd-baeks-soulfood">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="12 / COLLECTION" data-ko="13 / 컬렉션">12 / COLLECTION</div><h3 data-en="Baek's SoulFood" data-ko="힐링식당">Baek's SoulFood</h3></div><span data-en="10 VIDEOS · PLAYLIST ORDER" data-ko="영상 10개 · 제공 순서">10 VIDEOS · PLAYLIST ORDER</span></div>
+      <div class="video-card-grid">
+        <a class="video-card" href="https://youtu.be/PSteDWazlKE" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/PSteDWazlKE/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 01" loading="lazy"><b data-en="Baek's SoulFood · Video 01 ↗" data-ko="힐링식당 · 영상 01 ↗">Baek's SoulFood · Video 01 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/luvxczg8LYA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/luvxczg8LYA/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 02" loading="lazy"><b data-en="Baek's SoulFood · Video 02 ↗" data-ko="힐링식당 · 영상 02 ↗">Baek's SoulFood · Video 02 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/z0nHkuBnhW0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/z0nHkuBnhW0/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 03" loading="lazy"><b data-en="Baek's SoulFood · Video 03 ↗" data-ko="힐링식당 · 영상 03 ↗">Baek's SoulFood · Video 03 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/ReFDT6D3Bko" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/ReFDT6D3Bko/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 04" loading="lazy"><b data-en="Baek's SoulFood · Video 04 ↗" data-ko="힐링식당 · 영상 04 ↗">Baek's SoulFood · Video 04 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/M495tPUnggk" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/M495tPUnggk/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 05" loading="lazy"><b data-en="Baek's SoulFood · Video 05 ↗" data-ko="힐링식당 · 영상 05 ↗">Baek's SoulFood · Video 05 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/bRZ31-717-M" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/bRZ31-717-M/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 06" loading="lazy"><b data-en="Baek's SoulFood · Video 06 ↗" data-ko="힐링식당 · 영상 06 ↗">Baek's SoulFood · Video 06 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/EG_le5uLSf8" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/EG_le5uLSf8/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 07" loading="lazy"><b data-en="Baek's SoulFood · Video 07 ↗" data-ko="힐링식당 · 영상 07 ↗">Baek's SoulFood · Video 07 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/4ERhdq0qlBk" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/4ERhdq0qlBk/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 08" loading="lazy"><b data-en="Baek's SoulFood · Video 08 ↗" data-ko="힐링식당 · 영상 08 ↗">Baek's SoulFood · Video 08 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/5mdaoe2_9po" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/5mdaoe2_9po/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 09" loading="lazy"><b data-en="Baek's SoulFood · Video 09 ↗" data-ko="힐링식당 · 영상 09 ↗">Baek's SoulFood · Video 09 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/CZBDRhWhCN4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CZBDRhWhCN4/hqdefault.jpg" alt="ZKZGD Baek's SoulFood video 10" loading="lazy"><b data-en="Baek's SoulFood · Video 10 ↗" data-ko="힐링식당 · 영상 10 ↗">Baek's SoulFood · Video 10 ↗</b></a>
+      </div>
+    </div>
+
+    <div class="video-collection" id="collection-zkzgd-ideokhu">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="13 / COLLECTION" data-ko="14 / 컬렉션">13 / COLLECTION</div><h3 data-en="이덕후" data-ko="이덕후">이덕후</h3></div><span data-en="8 VIDEOS · PLAYLIST ORDER" data-ko="영상 8개 · 제공 순서">8 VIDEOS · PLAYLIST ORDER</span></div>
+      <div class="video-card-grid">
+        <a class="video-card" href="https://youtu.be/xWtkKIHPJEs" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/xWtkKIHPJEs/hqdefault.jpg" alt="ZKZGD 이덕후 video 01" loading="lazy"><b data-en="이덕후 · Video 01 ↗" data-ko="이덕후 · 영상 01 ↗">이덕후 · Video 01 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/LI4u8BVmifQ" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/LI4u8BVmifQ/hqdefault.jpg" alt="ZKZGD 이덕후 video 02" loading="lazy"><b data-en="이덕후 · Video 02 ↗" data-ko="이덕후 · 영상 02 ↗">이덕후 · Video 02 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/zxrOo2zZ-88" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/zxrOo2zZ-88/hqdefault.jpg" alt="ZKZGD 이덕후 video 03" loading="lazy"><b data-en="이덕후 · Video 03 ↗" data-ko="이덕후 · 영상 03 ↗">이덕후 · Video 03 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/CRiIGS93qAE" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CRiIGS93qAE/hqdefault.jpg" alt="ZKZGD 이덕후 video 04" loading="lazy"><b data-en="이덕후 · Video 04 ↗" data-ko="이덕후 · 영상 04 ↗">이덕후 · Video 04 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/CBB7CXijczk" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CBB7CXijczk/hqdefault.jpg" alt="ZKZGD 이덕후 video 05" loading="lazy"><b data-en="이덕후 · Video 05 ↗" data-ko="이덕후 · 영상 05 ↗">이덕후 · Video 05 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/2edUtIah2fI" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/2edUtIah2fI/hqdefault.jpg" alt="ZKZGD 이덕후 video 06" loading="lazy"><b data-en="이덕후 · Video 06 ↗" data-ko="이덕후 · 영상 06 ↗">이덕후 · Video 06 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/DYX81OhDKhQ" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/DYX81OhDKhQ/hqdefault.jpg" alt="ZKZGD 이덕후 video 07" loading="lazy"><b data-en="이덕후 · Video 07 ↗" data-ko="이덕후 · 영상 07 ↗">이덕후 · Video 07 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/AWlroWk6Rfc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/AWlroWk6Rfc/hqdefault.jpg" alt="ZKZGD 이덕후 video 08" loading="lazy"><b data-en="이덕후 · Video 08 ↗" data-ko="이덕후 · 영상 08 ↗">이덕후 · Video 08 ↗</b></a>
+      </div>
+    </div>
+
+    <div class="video-collection" id="collection-zkzgd-for-fans">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="14 / COLLECTION" data-ko="15 / 컬렉션">14 / COLLECTION</div><h3 data-en="FOR FANS" data-ko="팬들을 위해">FOR FANS</h3></div><span data-en="3 VIDEOS · PLAYLIST ORDER" data-ko="영상 3개 · 제공 순서">3 VIDEOS · PLAYLIST ORDER</span></div>
+      <div class="video-card-grid">
+        <a class="video-card" href="https://youtu.be/K8BWHSd3foY" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/K8BWHSd3foY/hqdefault.jpg" alt="ZKZGD FOR FANS video 01" loading="lazy"><b data-en="FOR FANS · Video 01 ↗" data-ko="팬들을 위해 · 영상 01 ↗">FOR FANS · Video 01 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/9L4F7H1ErUg" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/9L4F7H1ErUg/hqdefault.jpg" alt="ZKZGD FOR FANS video 02" loading="lazy"><b data-en="FOR FANS · Video 02 ↗" data-ko="팬들을 위해 · 영상 02 ↗">FOR FANS · Video 02 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/lQZdxROotbU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/lQZdxROotbU/hqdefault.jpg" alt="ZKZGD FOR FANS video 03" loading="lazy"><b data-en="FOR FANS · Video 03 ↗" data-ko="팬들을 위해 · 영상 03 ↗">FOR FANS · Video 03 ↗</b></a>
+      </div>
+    </div>
+
+    <div class="video-collection" id="collection-zkzgd-variety">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="15 / COLLECTION" data-ko="16 / 컬렉션">15 / COLLECTION</div><h3 data-en="VARIETY" data-ko="버라이어티">VARIETY</h3></div><span data-en="VIDEO 09 · PLAYLIST ORDER" data-ko="영상 09 · 제공 순서">VIDEO 09 · PLAYLIST ORDER</span></div>
+      <div class="video-card-grid">
+        <a class="video-card" href="https://youtu.be/RV_kMglMOxQ" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/RV_kMglMOxQ/hqdefault.jpg" alt="ZKZGD variety video 09" loading="lazy"><b data-en="Variety · Video 09 ↗" data-ko="버라이어티 · 영상 09 ↗">Variety · Video 09 ↗</b></a>
+      </div>
+    </div>
     <div class="video-collection" id="collection-zkzgd-off-the-rift">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="11 / COLLECTION" data-ko="12 / 컬렉션">11 / COLLECTION</div><h3>OFF THE RIFT</h3></div><span data-en="33 VIDEOS · PLAYLIST ORDER" data-ko="영상 33개 · 제공 순서">33 VIDEOS · PLAYLIST ORDER</span></div>
+      <div class="video-collection-heading"><div><div class="kicker" data-en="16 / COLLECTION" data-ko="17 / 컬렉션">16 / COLLECTION</div><h3>OFF THE RIFT</h3></div><span data-en="33 VIDEOS · PLAYLIST ORDER" data-ko="영상 33개 · 제공 순서">33 VIDEOS · PLAYLIST ORDER</span></div>
       <div class="video-card-grid">
         <a class="video-card" href="https://youtu.be/_spmLxe83Eo" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/_spmLxe83Eo/hqdefault.jpg" alt="ZKZGD Off the Rift video 01" loading="lazy"><b data-en="Off the Rift · Video 01 ↗" data-ko="오프 더 리프트 · 영상 01 ↗">Off the Rift · Video 01 ↗</b></a>
         <a class="video-card" href="https://youtu.be/AOR24U3_5So" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/AOR24U3_5So/hqdefault.jpg" alt="ZKZGD Off the Rift video 02" loading="lazy"><b data-en="Off the Rift · Video 02 ↗" data-ko="오프 더 리프트 · 영상 02 ↗">Off the Rift · Video 02 ↗</b></a>
