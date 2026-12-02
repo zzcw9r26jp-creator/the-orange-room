@@ -835,6 +835,8 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 .whats-new-board .alert-card{position:relative;background:#fffdf7;border:1px solid #d9d1c2;padding:24px 26px;box-shadow:0 3px 8px rgba(40,32,20,.07)}
 .whats-new-board .alert-card.newest-notice{border-left:4px solid var(--orange);background:linear-gradient(110deg,#fff7e9 0%,#fffdf7 42%,#fffdf7 100%);box-shadow:0 4px 13px rgba(226,112,35,.12)}
 .whats-new-board .alert-card.newest-notice .notice-stamp{background:#fff0d9;font-weight:800}
+.alert-card.newest-notice{border-left:5px solid #f15a24!important;background:linear-gradient(110deg,#fff0dc 0%,#fff8ed 48%,#fffdf7 100%)!important;box-shadow:0 5px 18px rgba(226,112,35,.2)!important}
+.alert-card.newest-notice .notice-stamp{display:inline-block;margin:0 0 14px;padding:7px 11px;border:1px solid #f15a24;background:#fff0d9;color:#d94b19;font-size:12px;font-weight:800;letter-spacing:.12em}
 .whats-new-board .alert-card.welcome-notice{border-top:4px solid var(--orange);background:linear-gradient(135deg,#fffdf7 0%,#fff9ed 100%)}
 .whats-new-board .alert-card.welcome-notice:before{content:"";position:absolute;top:-10px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:0 1px 3px rgba(0,0,0,.22);transform:translateX(-50%)}
 .whats-new-board .notice-stamp{display:inline-block;margin-bottom:12px;padding:5px 8px;border:1px solid var(--orange);color:var(--orange);font:10px 'DM Mono',monospace;letter-spacing:.12em}
@@ -2211,7 +2213,8 @@ async function loadAlerts(){
  updateAlertUnreadCount(alerts);
  feed.innerHTML=alerts.map(a=>{
   const isWelcome=a.isWelcome===true;
-  const stamp=isWelcome?(ko?"오렌지 룸 · 환영 메시지":"PINNED NOTICE · WELCOME"):"";
+  const isNewest=a.id==="orange-room-video-calendar-update-2026-12-02";
+  const stamp=isWelcome?(ko?"오렌지 룸 · 환영 메시지":"PINNED NOTICE · WELCOME"):(isNewest?(ko?"새 소식 · 2026년 12월 2일":"NEW UPDATE · DECEMBER 2, 2026"):"");
   const category=isWelcome?(ko?"환영 인사":"WELCOME"):(
    ko?({"UPDATE":"업데이트","ANNOUNCEMENT":"공지","SCHEDULE":"일정","WELCOME":"환영 인사"}[String(a.category||"").toUpperCase()]||esc(a.category||"업데이트"))
      :esc(a.category||"Update")
@@ -2220,7 +2223,7 @@ async function loadAlerts(){
   const title=esc(a.title||"");
   const body=esc(a.body||"");
   const linkLabel=ko?"자세히 보기 ↗":"READ MORE ↗";
-  return `<article class="alert-card${isWelcome?" welcome-notice":""}"><div>${isWelcome?`<span class="notice-stamp">${stamp}</span>`:""}<div class="alert-meta">${category} · ${date}</div><h3>${title}</h3><p style="white-space:pre-line">${body}</p></div>${a.link?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${linkLabel}</a>`:""}</article>`;
+  return `<article class="alert-card${isWelcome?" welcome-notice":""}${isNewest?" newest-notice":""}"><div>${stamp?`<span class="notice-stamp">${stamp}</span>`:""}<div class="alert-meta">${category} · ${date}</div><h3>${title}</h3><p style="white-space:pre-line">${body}</p></div>${a.link?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${linkLabel}</a>`:""}</article>`;
  }).join("");
 }
 
