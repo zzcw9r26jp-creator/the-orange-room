@@ -73,16 +73,6 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 .youtube-library-note{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 2px 2px}
 .youtube-library-note a{color:var(--orange);font:11px 'DM Mono';text-transform:uppercase}
 @media(max-width:600px){.youtube-library{width:100%;aspect-ratio:16/9}}
-
-/* Video placement refinements: full-width feature player and vertically centred official preview */
-.youtube-library{width:100%!important;max-width:none!important;aspect-ratio:16/9!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#111!important;overflow:hidden!important}
-.youtube-library iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;border:0!important}
-#official-updates .youtube-preview{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;height:540px!important;min-height:0!important;background:#111!important;overflow:hidden!important}
-#official-updates .youtube-preview iframe{position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;border:0!important;display:block!important}
-#official-updates .youtube-preview>a{position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important}
-#official-updates .youtube-preview img{width:100%!important;height:100%!important;aspect-ratio:16/9!important;object-fit:cover!important}
-@media(max-width:650px){#official-updates .social-preview.youtube-preview{height:auto!important;min-height:0!important;aspect-ratio:16/9!important}#official-updates .youtube-preview iframe,#official-updates .youtube-preview>a{top:0!important;transform:none!important;height:100%!important}}
-
 /* HLE video collection cards */
 .video-folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 .video-folder-card{position:relative;display:block;min-height:210px;aspect-ratio:16/10;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
@@ -554,7 +544,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
       <div class="kicker">03 / LATEST VIDEOS</div>
       <h3>YOUTUBE</h3>
       <div class="social-preview youtube-preview">
-        <iframe src="https://www.youtube-nocookie.com/embed/iizIcsxKUXU" title="Latest HLE video" data-en-title="Latest HLE video" data-ko-title="최신 HLE 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <a href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener" aria-label="Watch the latest HLE video" data-en-aria="Watch the latest HLE video" data-ko-aria="최신 HLE 영상 보기"><img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="Latest HLE video" data-en-alt="Latest HLE video" data-ko-alt="최신 HLE 영상" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"></a>
       </div>
       <a href="https://www.youtube.com/@HanwhaLifeEsports/videos" target="_blank" rel="noopener">OPEN HLE YOUTUBE ↗</a>
     </article>
@@ -886,16 +876,18 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
   <div class="video-collections">
 
 <div class="video-collection" id="collection-hle-official">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="01 / COLLECTION" data-ko="01 / 컬렉션">01 / COLLECTION</div><h3>HLE OFFICIAL</h3></div><span data-en="7 VIDEOS · OLDEST → NEWEST" data-ko="영상 7개 · 오래된 순 → 최신순">7 VIDEOS · OLDEST → NEWEST</span></div>
+      <div class="video-collection-heading"><div><div class="kicker" data-en="01 / COLLECTION" data-ko="01 / 컬렉션">01 / COLLECTION</div><h3>HLE OFFICIAL</h3></div><span data-en="10 VIDEOS · NUMBERED COLLECTION" data-ko="영상 10개 · 번호순 컬렉션">10 VIDEOS · NUMBERED COLLECTION</span></div>
       <div class="video-card-grid">
         <a class="video-card" href="https://youtu.be/W5Hic0SyQng" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/W5Hic0SyQng/hqdefault.jpg" alt="HLE Official video 1" loading="lazy"><b data-en="Watch video 01 ↗" data-ko="영상 01 보기 ↗">Watch video 01 ↗</b></a>
         <a class="video-card" href="https://youtu.be/BTy8WYHRJOc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/BTy8WYHRJOc/hqdefault.jpg" alt="HLE Official video 2" loading="lazy"><b data-en="Watch video 02 ↗" data-ko="영상 02 보기 ↗">Watch video 02 ↗</b></a>
         <a class="video-card" href="https://youtu.be/GTd7sdFDI0A" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/GTd7sdFDI0A/hqdefault.jpg" alt="HLE Official video 3" loading="lazy"><b data-en="Watch video 03 ↗" data-ko="영상 03 보기 ↗">Watch video 03 ↗</b></a>
         <a class="video-card" href="https://youtu.be/CRFFFJPrgoM" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CRFFFJPrgoM/hqdefault.jpg" alt="HLE Official video 4" loading="lazy"><b data-en="Watch video 04 ↗" data-ko="영상 04 보기 ↗">Watch video 04 ↗</b></a>
         <a class="video-card" href="https://youtu.be/BnokuoGxgSc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/BnokuoGxgSc/hqdefault.jpg" alt="HLE Official video 5" loading="lazy"><b data-en="Watch video 05 ↗" data-ko="영상 05 보기 ↗">Watch video 05 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/N1TUH8nlQYA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/N1TUH8nlQYA/hqdefault.jpg" alt="HLE Official video 6" loading="lazy"><b data-en="Watch video 06 ↗" data-ko="영상 06 보기 ↗">Watch video 06 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/HC1UHGlhjt0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/HC1UHGlhjt0/hqdefault.jpg" alt="HLE OFFICIAL #2" loading="lazy"><b data-en="Watch video 07 ↗" data-ko="영상 07 보기 ↗">Watch video 07 ↗</b></a>
-        
+        <a class="video-card" href="https://youtu.be/LBSP6pb9Ijc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/LBSP6pb9Ijc/hqdefault.jpg" alt="HLE Official video 6" loading="lazy"><b data-en="Watch video 06 ↗" data-ko="영상 06 보기 ↗">Watch video 06 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/P_fsQ7Bwh9g" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/P_fsQ7Bwh9g/hqdefault.jpg" alt="HLE Official video 7" loading="lazy"><b data-en="Watch video 07 ↗" data-ko="영상 07 보기 ↗">Watch video 07 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/N1TUH8nlQYA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/N1TUH8nlQYA/hqdefault.jpg" alt="HLE Official video 8" loading="lazy"><b data-en="Watch video 08 ↗" data-ko="영상 08 보기 ↗">Watch video 08 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/HC1UHGlhjt0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/HC1UHGlhjt0/hqdefault.jpg" alt="HLE Official video 9" loading="lazy"><b data-en="Watch video 09 ↗" data-ko="영상 09 보기 ↗">Watch video 09 ↗</b></a>
+        <a class="video-card" href="https://youtu.be/M33sXEAWC1Y" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/M33sXEAWC1Y/hqdefault.jpg" alt="HLE Official video 10" loading="lazy"><b data-en="Watch video 10 ↗" data-ko="영상 10 보기 ↗">Watch video 10 ↗</b></a>
       </div>
     </div>
     <div class="video-era-heading" id="kczgc-videos">
@@ -935,7 +927,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
       </div>
     </div>
     <div class="video-collection" id="collection-zkzgd-stream-highlights">
-      <div class="video-collection-heading"><div><div class="kicker" data-en="04 / COLLECTION" data-ko="05 / 컬렉션">04 / COLLECTION</div><h3>STREAM HIGHLIGHTS</h3></div><span data-en="26 VIDEOS · PLAYLIST ORDER" data-ko="영상 26개 · 제공 순서">26 VIDEOS · PLAYLIST ORDER</span></div>
+      <div class="video-collection-heading"><div><div class="kicker" data-en="04 / COLLECTION" data-ko="05 / 컬렉션">04 / COLLECTION</div><h3>STREAM HIGHLIGHTS</h3></div><span data-en="28 VIDEOS · PLAYLIST ORDER" data-ko="영상 28개 · 제공 순서">26 VIDEOS · PLAYLIST ORDER</span></div>
       <div class="video-card-grid">
         <a class="video-card" href="https://youtu.be/OxcqYf3B0Z0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/OxcqYf3B0Z0/hqdefault.jpg" alt="ZKZGD stream highlight 01" loading="lazy"><b data-en="ZKZGD stream highlight 01 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 01 · 영상 보기 ↗">ZKZGD stream highlight 01 · Watch ↗</b></a>
         <a class="video-card" href="https://youtu.be/8-A25wu1cCU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/8-A25wu1cCU/hqdefault.jpg" alt="ZKZGD stream highlight 02" loading="lazy"><b data-en="ZKZGD stream highlight 02 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 02 · 영상 보기 ↗">ZKZGD stream highlight 02 · Watch ↗</b></a>
@@ -963,6 +955,8 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
         <a class="video-card" href="https://youtu.be/J1hbpmcA8wY" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/J1hbpmcA8wY/hqdefault.jpg" alt="ZKZGD stream highlight 24" loading="lazy"><b data-en="ZKZGD stream highlight 24 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 24 · 영상 보기 ↗">ZKZGD stream highlight 24 · Watch ↗</b></a>
         <a class="video-card" href="https://youtu.be/CopC7aPJPRA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/CopC7aPJPRA/hqdefault.jpg" alt="ZKZGD stream highlight 25" loading="lazy"><b data-en="ZKZGD stream highlight 25 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 25 · 영상 보기 ↗">ZKZGD stream highlight 25 · Watch ↗</b></a>
         <a class="video-card" href="https://youtu.be/MWrFalFFbEY" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/MWrFalFFbEY/hqdefault.jpg" alt="ZKZGD stream highlight 26" loading="lazy"><b data-en="ZKZGD stream highlight 26 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 26 · 영상 보기 ↗">ZKZGD stream highlight 26 · Watch ↗</b></a>
+        <a class="video-card" href="https://youtu.be/g1s64U1z1Lo" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/g1s64U1z1Lo/hqdefault.jpg" alt="ZKZGD stream highlight 27" loading="lazy"><b data-en="ZKZGD stream highlight 27 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 27 · 영상 보기 ↗">ZKZGD stream highlight 27 · Watch ↗</b></a>
+        <a class="video-card" href="https://youtu.be/cdNR0YRbwl4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/cdNR0YRbwl4/hqdefault.jpg" alt="ZKZGD stream highlight 28" loading="lazy"><b data-en="ZKZGD stream highlight 28 · Watch ↗" data-ko="ZKZGD 스트림 하이라이트 28 · 영상 보기 ↗">ZKZGD stream highlight 28 · Watch ↗</b></a>
       </div>
     </div>
   
