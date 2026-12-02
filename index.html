@@ -2397,10 +2397,11 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
  const COLOUR_OPTIONS=[{"key":"blush","name":"Blush Pink","nameKo":"블러시 핑크","hex":"#F4B6C2"},{"key":"rose","name":"Rose","nameKo":"로즈","hex":"#D96C8B"},{"key":"raspberry","name":"Raspberry","nameKo":"라즈베리","hex":"#B83262"},{"key":"crimson","name":"Crimson","nameKo":"크림슨","hex":"#C62845"},{"key":"burgundy","name":"Burgundy","nameKo":"버건디","hex":"#722F45"},{"key":"butter","name":"Butter Yellow","nameKo":"버터 옐로","hex":"#F5E6A8"},{"key":"lemon","name":"Lemon","nameKo":"레몬","hex":"#E8D94A"},{"key":"mint","name":"Mint","nameKo":"민트","hex":"#A8DCC5"},{"key":"sage","name":"Sage","nameKo":"세이지","hex":"#829B78"},{"key":"emerald","name":"Emerald","nameKo":"에메랄드","hex":"#16845B"},{"key":"teal","name":"Teal","nameKo":"틸","hex":"#4E9B98"},{"key":"sky","name":"Sky Blue","nameKo":"스카이 블루","hex":"#87CEEB"},{"key":"periwinkle","name":"Periwinkle","nameKo":"페리윙클","hex":"#929FE0"},{"key":"cobalt","name":"Cobalt","nameKo":"코발트","hex":"#2855B5"},{"key":"navy","name":"Navy","nameKo":"네이비","hex":"#243653"},{"key":"lilac","name":"Lilac","nameKo":"라일락","hex":"#C8A2D8"},{"key":"lavender","name":"Lavender","nameKo":"라벤더","hex":"#9A83C8"},{"key":"plum","name":"Plum","nameKo":"플럼","hex":"#7957A8"},{"key":"mocha","name":"Mocha","nameKo":"모카","hex":"#96745D"},{"key":"charcoal","name":"Charcoal","nameKo":"차콜","hex":"#454545"}];
  const COLOUR_VOTER_KEY='orangeRoomColourVoterV1';
  const COLOUR_TEST_MODE=new URLSearchParams(location.search).get('colour-test')==='1';
+ const COLOUR_VOTING_PAUSED=true; // Temporarily pause public voting while the Supabase issue is investigated.
  const POLL_OPENS_AT=Date.parse('2026-12-02T23:30:00+09:00');
  const POLL_CLOSES_AT=Date.parse('2026-12-05T23:30:00+09:00');
  const pollNow=()=>Date.now(),pollIsOpen=()=>pollNow()>=POLL_OPENS_AT&&pollNow()<POLL_CLOSES_AT,pollIsClosed=()=>pollNow()>=POLL_CLOSES_AT;
- const colourCanVote=()=>COLOUR_TEST_MODE||pollIsOpen();
+ const colourCanVote=()=>COLOUR_TEST_MODE||(!COLOUR_VOTING_PAUSED&&pollIsOpen());
  const colourLang=()=>document.documentElement.lang==='ko';
  const countdownEl=document.getElementById('colourCountdown'),launchPanel=document.getElementById('colourLaunchPanel'),launchHeading=document.getElementById('colourLaunchHeading'),launchDesc=document.getElementById('colourLaunchDescription'),launchStatus=document.getElementById('colourLaunchStatus'),colourSection=document.getElementById('hle-colours');
  function updateColourClock(){
@@ -2409,12 +2410,22 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
   const units=colourLang()?[['일',days],['시간',hours],['분',mins],['초',secs]]:[['Days',days],['Hours',hours],['Minutes',mins],['Seconds',secs]];
   if(countdownEl)countdownEl.innerHTML=units.map(([label,val])=>`<div class="colour-countdown-unit"><strong>${String(val).padStart(2,'0')}</strong><small>${label}</small></div>`).join('');
   if(COLOUR_TEST_MODE){
+   if(countdownEl)countdownEl.hidden=false;
    colourSection?.classList.remove('poll-not-open','poll-closed','poll-results-final');
    launchHeading.textContent=colourText('Test voting is enabled.','테스트 투표가 활성화되었습니다.');
    launchDesc.textContent=colourText('This is a private test. Votes are stored separately and will not affect the public poll.','비공개 테스트입니다. 실제 투표와 별도로 저장되며 공개 투표 결과에는 영향을 주지 않습니다.');
    launchStatus.textContent='TEST MODE';
    return;
   }
+  if(COLOUR_VOTING_PAUSED){
+   if(countdownEl)countdownEl.hidden=true;
+   colourSection?.classList.remove('poll-not-open','poll-closed','poll-results-final');
+   launchHeading.textContent=colourText('Voting is temporarily paused.','투표가 일시적으로 중단되었습니다.');
+   launchDesc.textContent=colourText('We are fixing a technical issue with vote submissions. Existing votes are safe. Voting will reopen once everything is working correctly. Thank you for your patience!','투표 저장과 관련된 기술적인 문제를 해결하고 있습니다. 기존 투표는 안전하게 보관되어 있습니다. 정상 작동을 확인한 후 투표를 다시 시작하겠습니다. 기다려 주셔서 감사합니다!');
+   launchStatus.textContent=colourText('VOTING TEMPORARILY PAUSED','투표 일시 중단');
+   return;
+  }
+  if(countdownEl)countdownEl.hidden=false;
   if(now<POLL_OPENS_AT){
    colourSection?.classList.add('poll-not-open');colourSection?.classList.remove('poll-closed','poll-results-final');
    launchHeading.textContent=colourText('The palette is almost ready.','컬러 투표가 곧 시작됩니다.');
