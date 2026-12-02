@@ -83,7 +83,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 @media(max-width:850px){.video-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.video-folder-grid{grid-template-columns:1fr}.video-folder-card{min-height:190px}}
 
-.video-collections{display:grid;gap:22px;margin-top:30px}.video-collection{background:var(--white);border:1px solid var(--line);padding:22px;scroll-margin-top:100px}.video-collection-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:17px}.video-collection-heading h3{font:700 clamp(24px,4vw,38px)/1 'Space Grotesk';letter-spacing:-.07em;margin:7px 0 0}.video-collection-heading>span{font:10px 'DM Mono';color:var(--muted);text-transform:uppercase}.video-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.video-card{display:block;background:var(--paper);border:1px solid var(--line);padding:8px;transition:transform .2s}.video-card:hover{transform:translateY(-3px)}.video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--soft)}.video-card b{display:block;padding:10px 3px 4px;font:11px 'DM Mono';text-transform:uppercase;color:var(--ink)}.playlist-embed{position:relative;width:100%;aspect-ratio:16/9;max-height:560px;background:var(--ink)}.playlist-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-collection .youtube-library-note{font-size:11px;color:var(--muted);margin:12px 0 0}.video-collection .youtube-library-note a{color:var(--orange);font-weight:700}@media(max-width:700px){.video-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.video-collection{padding:15px}}@media(max-width:420px){.video-card-grid{grid-template-columns:1fr}}
+.video-era-heading{border-top:3px solid var(--orange);padding:26px 0 4px;margin-top:34px}.video-era-heading h3{font:700 clamp(42px,8vw,88px)/.9 "Space Grotesk";letter-spacing:-.09em;margin:8px 0}.video-era-heading p{font-size:12px;color:var(--muted);margin:0 0 4px}.video-collections{display:grid;gap:22px;margin-top:30px}.video-collection{background:var(--white);border:1px solid var(--line);padding:22px;scroll-margin-top:100px}.video-collection-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:17px}.video-collection-heading h3{font:700 clamp(24px,4vw,38px)/1 'Space Grotesk';letter-spacing:-.07em;margin:7px 0 0}.video-collection-heading>span{font:10px 'DM Mono';color:var(--muted);text-transform:uppercase}.video-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.video-card{display:block;background:var(--paper);border:1px solid var(--line);padding:8px;transition:transform .2s}.video-card:hover{transform:translateY(-3px)}.video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--soft)}.video-card b{display:block;padding:10px 3px 4px;font:11px 'DM Mono';text-transform:uppercase;color:var(--ink)}.playlist-embed{position:relative;width:100%;aspect-ratio:16/9;max-height:560px;background:var(--ink)}.playlist-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-collection .youtube-library-note{font-size:11px;color:var(--muted);margin:12px 0 0}.video-collection .youtube-library-note a{color:var(--orange);font-weight:700}@media(max-width:700px){.video-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.video-collection{padding:15px}}@media(max-width:420px){.video-card-grid{grid-template-columns:1fr}}
 #archive,#saved,#admin{display:block!important;scroll-margin-top:92px}
 
 /* Orange Room archive navigation inspired by the supplied archive layout */
@@ -444,6 +444,8 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
     <details>
       <summary data-en="Official" data-ko="공식">Official</summary>
       <a href="#official-updates" data-en="Official updates" data-ko="공식 소식">Official updates</a>
+      <a href="#kczgc-videos" data-en="KCZGC videos" data-ko="KCZGC 영상">KCZGC videos</a>
+      <a href="#zkzgd-videos" data-en="ZKZGD videos" data-ko="ZKZGD 영상">ZKZGD videos</a>
       <a href="#collection-hle-official" data-en="HLE official videos" data-ko="HLE 공식 영상">HLE official videos</a>
     </details>
     <details class="sidebar-calendar-link">
@@ -543,7 +545,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
       <div class="kicker">03 / LATEST VIDEOS</div>
       <h3>YOUTUBE</h3>
       <div class="social-preview youtube-preview">
-        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUrfB1-zWijAYkgfZW7Ehc8Q" title="Latest uploads from Hanwha Life Esports" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <a href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener" aria-label="Watch the latest HLE video" data-en-aria="Watch the latest HLE video" data-ko-aria="최신 HLE 영상 보기"><img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="Latest HLE video" data-en-alt="Latest HLE video" data-ko-alt="최신 HLE 영상" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"></a>
       </div>
       <a href="https://www.youtube.com/@HanwhaLifeEsports/videos" target="_blank" rel="noopener">OPEN HLE YOUTUBE ↗</a>
     </article>
@@ -864,33 +866,15 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
     <p class="section-note" data-en="The most recently published video across the collections." data-ko="전체 컬렉션 중 가장 최근에 공개된 영상입니다.">The most recently published video across the collections.</p>
   </div>
   <div class="youtube-library">
-    <a href="https://youtu.be/M33sXEAWC1Y" target="_blank" rel="noopener" aria-label="Watch the latest HLE OFFICIAL video" data-en-aria="Watch the latest HLE OFFICIAL video" data-ko-aria="최신 HLE OFFICIAL 영상 보기">
-      <img src="https://img.youtube.com/vi/M33sXEAWC1Y/hqdefault.jpg" alt="HLE OFFICIAL #3" data-en-alt="HLE OFFICIAL #3" data-ko-alt="HLE OFFICIAL #3 영상" loading="lazy" style="display:block;width:100%;max-height:480px;object-fit:cover">
+    <a href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener" aria-label="Watch the latest video" data-en-aria="Watch the latest video" data-ko-aria="최신 영상 보기">
+      <img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="HLE OFFICIAL #3" data-en-alt="HLE OFFICIAL #3" data-ko-alt="스트림 하이라이트 영상" loading="lazy" style="display:block;width:100%;max-height:480px;object-fit:cover">
     </a>
-    <p class="youtube-library-note"><a href="https://youtu.be/M33sXEAWC1Y" target="_blank" rel="noopener" data-en="HLE OFFICIAL #3 · Latest upload ↗" data-ko="HLE OFFICIAL #3 · 최신 영상 ↗">HLE OFFICIAL #3 · Latest upload ↗</a></p>
-  </div>
-
-  <div class="video-folder-grid">
-    <a class="video-folder-card" href="#collection-hle-official">
-      <img src="https://img.youtube.com/vi/N1TUH8nlQYA/hqdefault.jpg" alt="HLE Official collection thumbnail" loading="lazy">
-      <span class="video-folder-overlay"><small data-en="01 / COLLECTION · 8 VIDEOS" data-ko="01 / 컬렉션 · 영상 6개">01 / COLLECTION · 8 VIDEOS</small><b>HLE OFFICIAL</b><em data-en="Official HLE uploads ↗" data-ko="HLE 공식 업로드 영상 ↗">Official HLE uploads ↗</em></span>
-    </a>
-    <a class="video-folder-card" href="#collection-beyond-challenge">
-      <img src="https://img.youtube.com/vi/8kEJ0FyBksU/hqdefault.jpg" alt="Beyond the Challenge playlist thumbnail" loading="lazy">
-      <span class="video-folder-overlay"><small data-en="02 / COLLECTION · PLAYLIST" data-ko="02 / 컬렉션 · 재생목록">02 / COLLECTION · PLAYLIST</small><b>Beyond the Challenge</b><em data-en="Open the full playlist ↗" data-ko="전체 재생목록 보기 ↗">Open the full playlist ↗</em></span>
-    </a>
-    <a class="video-folder-card" href="#collection-chzzk">
-      <img src="https://img.youtube.com/vi/oUBvh-IKRSU/hqdefault.jpg" alt="HLE × CHZZK collection thumbnail" loading="lazy">
-      <span class="video-folder-overlay"><small data-en="03 / COLLECTION · 3 VIDEOS" data-ko="03 / 컬렉션 · 영상 3개">03 / COLLECTION · 3 VIDEOS</small><b>HLE × CHZZK</b><em data-en="CHZZK collaboration videos ↗" data-ko="CHZZK 협업 영상 ↗">CHZZK collaboration videos ↗</em></span>
-    </a>
-    <a class="video-folder-card" href="#collection-monster">
-      <img src="https://img.youtube.com/vi/Fmq4d1E-jAU/hqdefault.jpg" alt="HLE × Monster Energy collection thumbnail" loading="lazy">
-      <span class="video-folder-overlay"><small data-en="04 / COLLECTION · 2 VIDEOS" data-ko="04 / 컬렉션 · 영상 2개">04 / COLLECTION · 2 VIDEOS</small><b>HLE × MONSTER ENERGY</b><em data-en="Monster Energy collaboration ↗" data-ko="몬스터 에너지 협업 영상 ↗">Monster Energy collaboration ↗</em></span>
-    </a>
+    <p class="youtube-library-note"><a href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener" data-en="Stream highlight · Latest video ↗" data-ko="스트림 하이라이트 · 최신 영상 ↗">Stream highlight · Latest video ↗</a></p>
   </div>
 
   <div class="video-collections">
-    <div class="video-collection" id="collection-hle-official">
+
+<div class="video-collection" id="collection-hle-official">
       <div class="video-collection-heading"><div><div class="kicker" data-en="01 / COLLECTION" data-ko="01 / 컬렉션">01 / COLLECTION</div><h3>HLE OFFICIAL</h3></div><span data-en="8 VIDEOS · OLDEST → NEWEST" data-ko="영상 8개 · 오래된 순 → 최신순">8 VIDEOS · OLDEST → NEWEST</span></div>
       <div class="video-card-grid">
         <a class="video-card" href="https://youtu.be/W5Hic0SyQng" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/W5Hic0SyQng/hqdefault.jpg" alt="HLE Official video 1" loading="lazy"><b data-en="Watch video 01 ↗" data-ko="영상 01 보기 ↗">Watch video 01 ↗</b></a>
@@ -900,17 +884,31 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
         <a class="video-card" href="https://youtu.be/BnokuoGxgSc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/BnokuoGxgSc/hqdefault.jpg" alt="HLE Official video 5" loading="lazy"><b data-en="Watch video 05 ↗" data-ko="영상 05 보기 ↗">Watch video 05 ↗</b></a>
         <a class="video-card" href="https://youtu.be/N1TUH8nlQYA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/N1TUH8nlQYA/hqdefault.jpg" alt="HLE Official video 6" loading="lazy"><b data-en="Watch video 06 ↗" data-ko="영상 06 보기 ↗">Watch video 06 ↗</b></a>
         <a class="video-card" href="https://youtu.be/HC1UHGlhjt0" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/HC1UHGlhjt0/hqdefault.jpg" alt="HLE OFFICIAL #2" loading="lazy"><b data-en="HLE OFFICIAL #2 · Watch video 07 ↗" data-ko="HLE OFFICIAL #2 · 영상 07 보기 ↗">HLE OFFICIAL #2 · Watch video 07 ↗</b></a>
-        <a class="video-card" href="https://youtu.be/M33sXEAWC1Y" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/M33sXEAWC1Y/hqdefault.jpg" alt="HLE OFFICIAL #3" loading="lazy"><b data-en="HLE OFFICIAL #3 · Newest ↗" data-ko="HLE OFFICIAL #3 · 최신 영상 ↗">HLE OFFICIAL #3 · Newest ↗</b></a>
+        <a class="video-card" href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="HLE OFFICIAL #3" loading="lazy"><b data-en="HLE OFFICIAL #3 · Newest ↗" data-ko="스트림 하이라이트 · 최신 영상 ↗">HLE OFFICIAL #3 · Newest ↗</b></a>
       </div>
     </div>
-
-    <div class="video-collection" id="collection-beyond-challenge">
+    <div class="video-era-heading" id="kczgc-videos">
+      <div class="kicker" data-en="2027 ROSTER ARCHIVE" data-ko="2027 선수단 아카이브">2027 ROSTER ARCHIVE</div>
+      <h3>KCZGC</h3>
+      <p data-en="Videos from the KCZGC roster era." data-ko="KCZGC 선수단 시기의 영상을 모았습니다.">Videos from the KCZGC roster era.</p>
+    </div>
+    <div class="video-collection" id="collection-kczgc-stream-highlights">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="01 / COLLECTION" data-ko="01 / 컬렉션">01 / COLLECTION</div><h3>STREAM HIGHLIGHTS</h3></div><span data-en="1 VIDEO · LATEST" data-ko="영상 1개 · 최신">1 VIDEO · LATEST</span></div>
+      <div class="video-card-grid">
+        <a class="video-card" href="https://youtu.be/iizIcsxKUXU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/iizIcsxKUXU/hqdefault.jpg" alt="KCZGC stream highlight" loading="lazy"><b data-en="Stream highlight · Watch ↗" data-ko="스트림 하이라이트 · 영상 보기 ↗">Stream highlight · Watch ↗</b></a>
+      </div>
+    </div>
+    <div class="video-era-heading" id="zkzgd-videos">
+      <div class="kicker" data-en="2026 ROSTER ARCHIVE" data-ko="2026 선수단 아카이브">2026 ROSTER ARCHIVE</div>
+      <h3>ZKZGD</h3>
+      <p data-en="Videos from the ZKZGD roster era." data-ko="ZKZGD 선수단 시기의 영상을 모았습니다.">Videos from the ZKZGD roster era.</p>
+    </div>
+<div class="video-collection" id="collection-beyond-challenge">
       <div class="video-collection-heading"><div><div class="kicker" data-en="02 / COLLECTION" data-ko="02 / 컬렉션">02 / COLLECTION</div><h3>BEYOND THE CHALLENGE</h3></div><span data-en="FULL PLAYLIST" data-ko="전체 재생목록">FULL PLAYLIST</span></div>
       <div class="playlist-embed"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLeQuf4PjJtC7O_PYQIe4Ch-nwP3c-3_Ux" title="Beyond the Challenge — HLE playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       <p class="youtube-library-note"><a href="https://youtube.com/playlist?list=PLeQuf4PjJtC7O_PYQIe4Ch-nwP3c-3_Ux" target="_blank" rel="noopener" data-en="Open the full Beyond the Challenge playlist on YouTube ↗" data-ko="유튜브에서 Beyond the Challenge 전체 재생목록 보기 ↗">Open the full Beyond the Challenge playlist on YouTube ↗</a></p>
     </div>
-
-    <div class="video-collection" id="collection-chzzk">
+<div class="video-collection" id="collection-chzzk">
       <div class="video-collection-heading"><div><div class="kicker" data-en="03 / COLLECTION" data-ko="03 / 컬렉션">03 / COLLECTION</div><h3>HLE × CHZZK</h3></div><span data-en="3 VIDEOS · OLDEST → NEWEST" data-ko="영상 3개 · 오래된 순 → 최신순">3 VIDEOS · OLDEST → NEWEST</span></div>
       <div class="video-card-grid">
         <a class="video-card" href="https://youtu.be/gon1P6QQ_o4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/gon1P6QQ_o4/hqdefault.jpg" alt="HLE × CHZZK video 1" loading="lazy"><b data-en="Watch video 01 ↗" data-ko="영상 01 보기 ↗">Watch video 01 ↗</b></a>
@@ -918,14 +916,18 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
         <a class="video-card" href="https://youtu.be/oUBvh-IKRSU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/oUBvh-IKRSU/hqdefault.jpg" alt="HLE × CHZZK video 3" loading="lazy"><b data-en="Watch video 03 · Newest ↗" data-ko="영상 03 보기 · 최신 ↗">Watch video 03 · Newest ↗</b></a>
       </div>
     </div>
-
-    <div class="video-collection" id="collection-monster">
+<div class="video-collection" id="collection-monster">
       <div class="video-collection-heading"><div><div class="kicker" data-en="04 / COLLECTION" data-ko="04 / 컬렉션">04 / COLLECTION</div><h3>HLE × MONSTER ENERGY</h3></div><span data-en="2 VIDEOS · OLDEST → NEWEST" data-ko="영상 2개 · 오래된 순 → 최신순">2 VIDEOS · OLDEST → NEWEST</span></div>
       <div class="video-card-grid">
         <a class="video-card" href="https://youtu.be/-kVlS9SMKHc" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/-kVlS9SMKHc/hqdefault.jpg" alt="HLE × Monster Energy video 1" loading="lazy"><b data-en="Watch video 01 ↗" data-ko="영상 01 보기 ↗">Watch video 01 ↗</b></a>
         <a class="video-card" href="https://youtu.be/Fmq4d1E-jAU" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/Fmq4d1E-jAU/hqdefault.jpg" alt="HLE × Monster Energy video 2" loading="lazy"><b data-en="Watch video 02 · Newest ↗" data-ko="영상 02 보기 · 최신 ↗">Watch video 02 · Newest ↗</b></a>
       </div>
     </div>
+    <div class="video-collection" id="collection-zkzgd-stream-highlights">
+      <div class="video-collection-heading"><div><div class="kicker" data-en="05 / COLLECTION" data-ko="05 / 컬렉션">05 / COLLECTION</div><h3>STREAM HIGHLIGHTS</h3></div><span data-en="READY FOR VIDEOS" data-ko="영상 추가 예정">READY FOR VIDEOS</span></div>
+      <p class="youtube-library-note" data-en="Stream highlights from the ZKZGD roster will be collected here." data-ko="ZKZGD 선수단의 스트림 하이라이트를 이곳에 모을 예정입니다.">Stream highlights from the ZKZGD roster will be collected here.</p>
+    </div>
+  
   </div>
   <div class="hidden-video-panel" id="hiddenVideoPanel" hidden>
     <h3 data-en="Hidden videos" data-ko="숨긴 영상">Hidden videos</h3>
