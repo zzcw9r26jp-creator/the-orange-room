@@ -579,6 +579,24 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
   <div class="orange-cal-legend"><span><i class="birthday-dot"></i> <span data-en="Birthdays" data-ko="생일">Birthdays</span></span><span><i class="stream-dot"></i> <span data-en="Streams" data-ko="방송">Streams</span></span></div>
   <div class="orange-calendar-grid" id="orangeCalendarGrid"></div>
  </div>
+ <section class="see-where-to-watch" id="see-where-to-watch" aria-labelledby="seeWhereHeading" style="margin:28px 0 30px;padding:24px;border:1px solid var(--line,#d8d3c9);background:var(--paper,#f4f1e9)">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px">
+   <div>
+    <div class="kicker" data-en="PLAYER SCHEDULES · WATCH LINKS" data-ko="선수 일정 · 시청 링크">PLAYER SCHEDULES · WATCH LINKS</div>
+    <h3 id="seeWhereHeading" style="margin:7px 0 0;font:clamp(24px,3vw,36px) Georgia,serif" data-en="SEE WHERE TO WATCH." data-ko="어디서 볼 수 있을까요?">SEE WHERE TO WATCH.</h3>
+   </div>
+   <p style="margin:0;max-width:390px;color:var(--muted);font-size:14px" data-en="Find upcoming player schedules and go straight to the stream or broadcast." data-ko="선수들의 예정된 일정과 방송 정보를 확인하고 바로 시청 링크로 이동해 보세요.">Find upcoming player schedules and go straight to the stream or broadcast.</p>
+  </div>
+  <article style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 18px;background:#fffdfa;border:1px solid var(--line,#d8d3c9)">
+   <div>
+    <div class="mono" style="color:var(--orange,#f15a24);font-size:11px;letter-spacing:.08em" data-en="04 DECEMBER 2026" data-ko="2026년 12월 4일">04 DECEMBER 2026</div>
+    <h4 style="margin:7px 0 3px;font-size:17px" data-en="Gumayusi · YouTube Live" data-ko="구마유시 · 유튜브 라이브">Gumayusi · YouTube Live</h4>
+    <p style="margin:0;color:var(--muted);font-size:13px" data-en="Official livestream" data-ko="공식 라이브 방송">Official livestream</p>
+   </div>
+   <a href="https://www.youtube.com/live/HnjeCOo0iaM?si=IlsAN-woSNpX0xpc" target="_blank" rel="noopener" style="display:inline-block;padding:11px 16px;background:var(--ink,#171717);color:var(--paper,#f4f1e9);text-decoration:none;font:11px 'DM Mono',monospace;letter-spacing:.07em" data-en="WATCH LIVE ↗" data-ko="라이브 시청하기 ↗">WATCH LIVE ↗</a>
+  </article>
+ </section>
+
  <p class="admin-editor-private-note" data-en="Archive editing tools are available to signed-in administrators only." data-ko="아카이브 편집 기능은 관리자 로그인 후 이용할 수 있습니다.">Archive editing tools are available to signed-in administrators only.</p>
  <div id="privateArchiveEditors" class="hidden" aria-hidden="true">
  <div class="orange-calendar-admin game-highlight-admin"><div class="kicker">FAN FAVOURITE · HIGHLIGHT EDITOR</div><p>Add the featured match and official highlight video here. Visitors will only see the match title and video preview, then rate it with orange stars.</p><form id="gameHighlightAdminForm"><input id="adminSeriesTitle" required maxlength="100" placeholder="Match / series title"><input id="adminSeriesVideo" type="url" required placeholder="YouTube / Vimeo highlight link"><button type="submit">＋ Publish game highlights</button></form><p class="orange-local-note">Saved in this browser for now. Connect this editor to Supabase for a shared admin-published highlight.</p></div>
@@ -661,11 +679,11 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
   <p class="section-note" data-en="Find the players’ streaming channels in one place." data-ko="선수들의 개인 방송 채널을 한곳에서 확인하세요.">Find the players’ streaming channels in one place.</p>
  </div>
  <div class="streams-directory-grid">
-  <article class="stream-player-card"><div class="stream-player-name"><span>🐸</span><b>Kiin</b></div><div class="stream-player-links"><a href="https://youtube.com/@kiin0528" target="_blank" rel="noopener">YouTube ↗</a></div></article>
-  <article class="stream-player-card"><div class="stream-player-name"><span>🐻‍❄️</span><b>Canyon</b></div><p data-en="Official streaming link coming soon." data-ko="공식 방송 채널 링크 공개 예정">Official streaming link coming soon.</p></article>
+  <article class="stream-player-card"><div class="stream-player-name"><span>🐸</span><b>Kiin</b></div><div class="stream-player-links"><a href="https://chzzk.naver.com/8290089b4cc92dab6240054444cc17cc" target="_blank" rel="noopener">CHZZK ↗</a><a href="https://youtube.com/@kiin0528" target="_blank" rel="noopener">YouTube ↗</a></div></article>
+  <article class="stream-player-card"><div class="stream-player-name"><span>🐻‍❄️</span><b>Canyon</b></div><div class="stream-player-links"><a href="https://chzzk.naver.com/e4f1529133882bff7947ef005abc3117" target="_blank" rel="noopener">CHZZK ↗</a></div></article>
   <article class="stream-player-card"><div class="stream-player-name"><span>🐣</span><b>Zeka</b></div><div class="stream-player-links"><a href="https://m.chzzk.naver.com/a121dab6835c0613dd5f8ef5acd1f155" target="_blank" rel="noopener">CHZZK ↗</a><a href="https://youtube.com/@zeka_77" target="_blank" rel="noopener">YouTube ↗</a></div></article>
   <article class="stream-player-card"><div class="stream-player-name"><span>🐻</span><b>Gumayusi</b></div><div class="stream-player-links"><a href="https://m.chzzk.naver.com/7c802d1b0c9c2872952fe1b8ba4268bd" target="_blank" rel="noopener">CHZZK ↗</a><a href="https://youtube.com/@gumayusi_official" target="_blank" rel="noopener">YouTube ↗</a></div></article>
-  <article class="stream-player-card"><div class="stream-player-name"><span>🦊</span><b>Career</b></div><p data-en="Official streaming link coming soon." data-ko="공식 방송 채널 링크 공개 예정">Official streaming link coming soon.</p></article>
+  <article class="stream-player-card"><div class="stream-player-name"><span>🦊</span><b>Career</b></div><div class="stream-player-links"><a href="https://chzzk.naver.com/b121cd6447268fb7e7f158b21e4a49cb" target="_blank" rel="noopener">CHZZK ↗</a></div></article>
   <article class="stream-player-card"><div class="stream-player-name"><span>🧡</span><b>HLE</b></div><div class="stream-player-links"><a href="https://m.chzzk.naver.com/f9efe02de54eb648130476ea6903d575" target="_blank" rel="noopener">CHZZK ↗</a></div></article>
  </div>
  <p class="streams-update-note" data-en="New official channel links will be added as HLE releases them." data-ko="한화생명에서 새로운 공식 방송 채널 링크를 공개하면 추가할 예정입니다.">New official channel links will be added as HLE releases them.</p>
@@ -2194,6 +2212,14 @@ async function loadAlerts(){
   created_at:"2026-11-30T09:00:00+05:30",
   link:"https://n.news.naver.com/article/003/0014354234?lfrom=twitter"
  };
+ const careerProfileAnnouncement={
+  id:"orange-room-career-profile-announcement-2026-12-03",
+  title:ko?"커리어 선수 프로필 영상 공개 🦊":"Career Player Profile Announcement 🦊",
+  category:ko?"공지":"ANNOUNCEMENT",
+  body:ko?"커리어 선수의 공식 프로필 영상을 오렌지 룸에 추가했습니다. 아래 링크에서 영상을 확인해 주세요.":"Career’s player profile announcement video has been added to The Orange Room. Watch the official video through the link below.",
+  created_at:"2026-12-03T16:45:00+05:30",
+  link:"https://youtu.be/M33sXEAWC1Y?si=G2LLYtXPUzDqv7yv"
+ };
  const videoCalendarUpdate={
   id:"orange-room-video-calendar-update-2026-12-02",
   title:ko?"비디오룸 & 오렌지 캘린더 업데이트 🧡":"Video Room & Orange Calendar Update 🧡",
@@ -2202,6 +2228,16 @@ async function loadAlerts(){
    ?"비디오룸을 기존 로스터(ZKZGD)와 현재 로스터(KCZGC)로 나누고, 각 로스터 아래에 컬렉션을 정리해 원하는 영상을 더 쉽고 편하게 찾을 수 있도록 했습니다. 비디오 아카이브도 최신 영상까지 업데이트했습니다. 또한 12월 16일 LCK 어워즈 중계 일정이 오렌지 캘린더에 추가되었으며, 시간은 방문자의 현지 시간대로 자동 변환됩니다."
    :"The Video Room has been organised into Past Roster (ZKZGD) and Present Roster (KCZGC), with collections grouped under each roster to make browsing and finding videos easier. The video archive has also been brought up to date with the latest available videos. The LCK Awards broadcast schedule on December 16 has been added to the Orange Calendar, with the time automatically converted to each visitor’s local timezone.",
   created_at:"2026-12-02T16:00:00+05:30",
+  link:null
+ };
+ const whereToWatchUpdate={
+  id:"orange-room-where-to-watch-update-2026-12-03",
+  title:ko?"더 오렌지 룸 — 웹사이트 업데이트 🧡":"The Orange Room — Website Update 🧡",
+  category:ko?"웹사이트 업데이트":"WEBSITE UPDATE",
+  body:ko
+   ?"오렌지 캘린더 아래에 새로운 시청 안내 섹션이 추가되었습니다! 선수들의 향후 일정과 방송 정보를 한곳에서 확인하고, 관련 시청 링크도 바로 이용하실 수 있어요. 또한 방송 안내 섹션에 기인, 캐니언, 커리어 선수의 치지직 채널 링크도 추가했습니다! 앞으로도 조금씩 더 알차게 업데이트하겠습니다. 더 오렌지 룸을 방문해 주시고 응원해 주셔서 감사합니다! 🧡"
+   :"A new See Where to Watch section has been added below the Orange Calendar! You can now easily check the players’ schedules, see what they’ll be appearing in, and follow the links to watch their streams and broadcasts. Kiin, Canyon, and Career’s CHZZK channel links have also been added to the Streams section for easier access. More updates coming soon. Thank you for supporting The Orange Room! 🧡",
+  created_at:"2026-12-03T17:00:00+05:30",
   link:null
  };
  const streamingScheduleUpdate={
@@ -2223,14 +2259,14 @@ async function loadAlerts(){
  };
  const published=(error?[]:(data||[])).filter(a=>!isOldWelcome(a));
  // Keep the welcome notice pinned first; sort only the remaining published updates newest-first.
- const alerts=[welcome,videoCalendarUpdate,streamingScheduleUpdate,recentUpdate,...published.sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).filter(a=>a.id!=="orange-room-update-2026-11-30")];
+ const alerts=[welcome,whereToWatchUpdate,careerProfileAnnouncement,videoCalendarUpdate,streamingScheduleUpdate,recentUpdate,...published.sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).filter(a=>a.id!=="orange-room-update-2026-11-30")];
  window.__orangeRoomAlerts=alerts;
  window.__orangeRoomLatestAlertTime=alerts.reduce((latest,a)=>Math.max(latest,new Date(a.created_at).getTime()||0),0)||Date.now();
  updateAlertUnreadCount(alerts);
  feed.innerHTML=alerts.map(a=>{
   const isWelcome=a.isWelcome===true;
-  const isNewest=a.id==="orange-room-video-calendar-update-2026-12-02";
-  const stamp=isWelcome?(ko?"오렌지 룸 · 환영 메시지":"PINNED NOTICE · WELCOME"):(isNewest?(ko?"새 소식 · 2026년 12월 2일":"NEW UPDATE · DECEMBER 2, 2026"):"");
+  const isNewest=a.id==="orange-room-where-to-watch-update-2026-12-03";
+  const stamp=isWelcome?(ko?"오렌지 룸 · 환영 메시지":"PINNED NOTICE · WELCOME"):(isNewest?(ko?"새 소식 · 2026년 12월 3일":"NEW UPDATE · DECEMBER 3, 2026"):"");
   const category=isWelcome?(ko?"환영 인사":"WELCOME"):(
    ko?({"UPDATE":"업데이트","ANNOUNCEMENT":"공지","SCHEDULE":"일정","WELCOME":"환영 인사"}[String(a.category||"").toUpperCase()]||esc(a.category||"업데이트"))
      :esc(a.category||"Update")
@@ -2296,12 +2332,12 @@ loadAlerts();
  const featuredStream=existingCalendarRows.find(x=>x.source==="featured-gumayusi-stream-2026-11-29");if(featuredStream){featuredStream.titleKo="방송 · 오후 9~10시경 (한국 시간)";featuredStream.title="Stream · Around 9–10 PM KST";featuredStream.url="https://m.chzzk.naver.com/7c802d1b0c9c2872952fe1b8ba4268bd";}
  // Gumayusi's 2026 off-season schedule, supplied by the archive owner.
  const gumayusiOffseason=[
-  {type:"event",player:"Gumayusi",date:"2026-12-04",title:"Seoul International Esports Forum",titleKo:"서울 국제 이스포츠 포럼"},
+  {type:"event",player:"Gumayusi",date:"2026-12-04",title:"Seoul International Esports Forum",titleKo:"서울 국제 이스포츠 포럼",url:"https://www.youtube.com/live/HnjeCOo0iaM?si=IlsAN-woSNpX0xpc"},
   {type:"event",player:"Gumayusi",date:"2026-12-05",title:"Corsair × Gumayusi Pop-up Store · Hyundai Department Store Pangyo",titleKo:"커세어 × 구마유시 팝업스토어 · 현대백화점 판교점"},
   {type:"event",player:"Gumayusi",date:"2026-12-12",title:"Talk Show · Seobinggo Onnuri Church Youth Center",titleKo:"서빙고 온누리교회 청소년센터 토크쇼"},
   {type:"event",player:"Gumayusi",date:"2026-12-19",title:"Hong Kong Fan Meeting",titleKo:"홍콩 팬미팅"}
  ].map((x,i)=>({...x,emoji:"🐻",source:"gumayusi-offseason-2026-"+(i+1)}));
- gumayusiOffseason.forEach(event=>{if(!existingCalendarRows.some(x=>x.source===event.source))existingCalendarRows.push(event);});
+ gumayusiOffseason.forEach(event=>{const existing=existingCalendarRows.find(x=>x.source===event.source);if(!existing)existingCalendarRows.push(event);else if(event.url)existing.url=event.url;});
  const profileBirthdayNames=new Set(existingCalendarRows.filter(x=>x.source==="player-profile").map(x=>x.player));
  roster2027Birthdays.forEach(x=>{if(!profileBirthdayNames.has(x.player))existingCalendarRows.push(x);});
  write(calendarKey,existingCalendarRows);
