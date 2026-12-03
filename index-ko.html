@@ -1790,7 +1790,8 @@ function openProfile(name,playEmojiRain=true){
    Zeka:{"2026":"W5Hic0SyQng","2027":"W5Hic0SyQng"},
    Gumayusi:{"2026":"BnokuoGxgSc","2027":"BnokuoGxgSc"},
    Delight:{"2026":"GTd7sdFDI0A"},
-   Canyon:{"2027":"N1TUH8nlQYA"}
+   Canyon:{"2027":"N1TUH8nlQYA"},
+   Career:{"2027":"M33sXEAWC1Y"}
   };
   const announcementId=(announcementVideos[name]||{})[activeSeason];
   const achievements=(achievementData[name]||{})[lang]||[];
@@ -2205,14 +2206,6 @@ async function loadAlerts(){
   created_at:"2026-11-30T09:00:00+05:30",
   link:"https://n.news.naver.com/article/003/0014354234?lfrom=twitter"
  };
- const careerProfileAnnouncement={
-  id:"orange-room-career-profile-announcement-2026-12-03",
-  title:ko?"커리어 선수 프로필 영상 공개 🦊":"Career Player Profile Announcement 🦊",
-  category:ko?"공지":"ANNOUNCEMENT",
-  body:ko?"커리어 선수의 공식 프로필 영상을 오렌지 룸에 추가했습니다. 아래 링크에서 영상을 확인해 주세요.":"Career’s player profile announcement video has been added to The Orange Room. Watch the official video through the link below.",
-  created_at:"2026-12-03T16:45:00+05:30",
-  link:"https://youtu.be/M33sXEAWC1Y?si=G2LLYtXPUzDqv7yv"
- };
  const videoCalendarUpdate={
   id:"orange-room-video-calendar-update-2026-12-02",
   title:ko?"비디오룸 & 오렌지 캘린더 업데이트 🧡":"Video Room & Orange Calendar Update 🧡",
@@ -2252,7 +2245,7 @@ async function loadAlerts(){
  };
  const published=(error?[]:(data||[])).filter(a=>!isOldWelcome(a));
  // Keep the welcome notice pinned first; sort only the remaining published updates newest-first.
- const alerts=[welcome,whereToWatchUpdate,careerProfileAnnouncement,videoCalendarUpdate,streamingScheduleUpdate,recentUpdate,...published.sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).filter(a=>a.id!=="orange-room-update-2026-11-30")];
+ const alerts=[welcome,whereToWatchUpdate,videoCalendarUpdate,streamingScheduleUpdate,recentUpdate,...published.sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).filter(a=>a.id!=="orange-room-update-2026-11-30")];
  window.__orangeRoomAlerts=alerts;
  window.__orangeRoomLatestAlertTime=alerts.reduce((latest,a)=>Math.max(latest,new Date(a.created_at).getTime()||0),0)||Date.now();
  updateAlertUnreadCount(alerts);
@@ -2444,7 +2437,7 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
  const colourLang=()=>document.documentElement.lang==='ko';
  const countdownEl=document.getElementById('colourCountdown'),launchPanel=document.getElementById('colourLaunchPanel'),launchHeading=document.getElementById('colourLaunchHeading'),launchDesc=document.getElementById('colourLaunchDescription'),launchStatus=document.getElementById('colourLaunchStatus'),colourSection=document.getElementById('hle-colours');
  function updateColourClock(){
-  const now=pollNow(),target=now<POLL_OPENS_AT?POLL_OPENS_AT:now<POLL_LEADER_REVEAL_AT?POLL_LEADER_REVEAL_AT:POLL_CLOSES_AT,remaining=Math.max(0,target-now);
+  const now=pollNow(),target=now<POLL_OPENS_AT?POLL_OPENS_AT:POLL_CLOSES_AT,remaining=Math.max(0,target-now);
   const days=Math.floor(remaining/86400000),hours=Math.floor(remaining%86400000/3600000),mins=Math.floor(remaining%3600000/60000),secs=Math.floor(remaining%60000/1000);
   const units=colourLang()?[['일',days],['시간',hours],['분',mins],['초',secs]]:[['Days',days],['Hours',hours],['Minutes',mins],['Seconds',secs]];
   if(countdownEl)countdownEl.innerHTML=units.map(([label,val])=>`<div class="colour-countdown-unit"><strong>${String(val).padStart(2,'0')}</strong><small>${label}</small></div>`).join('');
