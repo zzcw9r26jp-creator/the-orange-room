@@ -502,7 +502,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
     <details>
       <summary data-en="Press Room" data-ko="프레스룸">Press Room</summary>
       <a href="#press-room" data-en="Interviews & features" data-ko="인터뷰 및 특집">Interviews & features</a>
-      <a href="#press-room" data-en="Articles & coverage" data-ko="기사 및 보도">Articles & coverage</a>
+      <a href="#press-articles" data-en="Articles & coverage" data-ko="기사 및 보도">Articles & coverage</a>
     </details>
 
     <div class="sidebar-group-label" data-en="04 — COMMUNITY" data-ko="04 — 커뮤니티">04 — COMMUNITY</div>
@@ -837,6 +837,18 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 }
 .sidebar-group-label:first-child{margin-top:4px!important}
 .sidebar-library-label{margin-top:22px!important}
+
+.press-room-feature{display:block;margin:14px 0 12px;padding:0;border:1px solid var(--line);background:var(--card,#fff);overflow:hidden;max-width:565px}
+.press-room-preview-link{display:block;color:inherit;text-decoration:none}
+.press-room-preview-copy{padding:22px 26px 18px}
+.press-room-feature .mono{font:10px/1.4 monospace;letter-spacing:.14em;color:var(--orange);text-transform:uppercase}
+.press-room-feature h3{font:clamp(22px,2.5vw,30px)/1.2 Georgia,serif;margin:10px 0 8px}
+.press-room-feature .press-room-url{font-size:14px;color:#2585cf;overflow-wrap:anywhere;margin:0}
+.press-room-feature .press-room-description{font-size:14px;line-height:1.6;color:var(--muted);margin:9px 0 0}
+.press-room-feature img{display:block;width:100%;height:240px;max-height:240px;object-fit:cover;object-position:center}
+.press-room-preview-link:hover h3{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+.press-room-feature .press-room-open{display:block;padding:9px 20px;color:var(--orange);font-size:11px;font-weight:700;letter-spacing:.08em}
+
 .press-room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 14px}
 .press-room-card{border:1px solid var(--line);background:var(--card,#fff);padding:22px;min-height:190px}
 .press-room-card .mono{font-size:10px;color:var(--orange);letter-spacing:.12em}
@@ -891,6 +903,17 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 @media(max-width:650px){.alerts-admin-form,.suggestion-form{grid-template-columns:1fr}.alerts-admin-form textarea,.suggestion-form label:nth-child(2){grid-column:auto}.alert-card{grid-template-columns:1fr}}
 .show-more-videos{margin-top:14px;padding:12px 16px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:11px 'DM Mono';text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.show-more-videos:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
 .collection-extra-video{display:none!important}
+
+.press-room-article-card{aspect-ratio:1/1;min-height:0;padding:22px;overflow:hidden}
+.press-room-article-link{display:flex;flex-direction:column;gap:7px;height:100%;color:inherit;text-decoration:none}
+.press-room-article-card h3{font:clamp(18px,2vw,24px)/1.12 Georgia,serif;margin:8px 0 0}
+.press-room-article-card .press-room-url{font-size:11px;color:#2585cf;overflow-wrap:anywhere;margin:0}
+.press-room-article-card .press-room-description{font-size:12px;line-height:1.45;color:var(--muted);margin:0}
+.press-room-article-card img{display:block;width:100%;height:100px;min-height:100px;object-fit:cover;object-position:center 35%;margin-top:auto}
+.press-room-article-card .press-room-open{color:var(--orange);font-size:10px;font-weight:700;letter-spacing:.08em}
+.press-room-article-link:hover h3{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+@media(max-width:700px){.press-room-article-card{aspect-ratio:auto;min-height:300px}}
+
 </style>
 
 <section class="section" id="videos">
@@ -1197,9 +1220,33 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
  </div>
  <div class="press-room-grid">
   <article class="press-room-card"><span class="mono">01 / INTERVIEWS</span><h3 data-en="Player Interviews" data-ko="선수 인터뷰">Player Interviews</h3><p data-en="Conversations, media days and translated interviews featuring the 2027 roster." data-ko="2027 선수단의 인터뷰, 미디어데이 및 번역 인터뷰">Conversations, media days and translated interviews featuring the 2027 roster.</p></article>
-  <article class="press-room-card"><span class="mono">02 / PRESS</span><h3 data-en="Press & Coverage" data-ko="언론 및 보도">Press & Coverage</h3><p data-en="Press conferences, media coverage and source-linked articles." data-ko="기자회견, 언론 보도 및 원문 링크가 포함된 기사">Press conferences, media coverage and source-linked articles.</p></article>
  </div>
- <p class="press-room-empty" data-en="Press room entries can be added as the collection grows." data-ko="컬렉션이 확장되면 프레스룸 콘텐츠를 추가할 수 있습니다.">Press room entries can be added as the collection grows.</p>
+
+
+ <div class="press-room-articles" id="press-articles">
+  <div class="press-room-grid press-room-article-grid">
+   <article class="press-room-card press-room-article-card">
+    <a class="press-room-article-link" href="https://kbmaeil.com/article/20261130500557" target="_blank" rel="noopener noreferrer" aria-label="제카의 경북매일 기사 보기">
+     <span class="mono">01 / 기사 및 보도 · 경북매일</span>
+     <h3>포항시, LoL 금메달리스트 프로게이머 ‘제카’ 김건우 홍보대사 위촉</h3>
+     <p class="press-room-url">kbmaeil.com/article/20261130500557</p>
+     <p class="press-room-description">포항시가 포항 출신 프로게이머 제카를 홍보대사로 위촉했습니다. 제카 선수는 앞으로 2년간 시정 홍보와 지역 축제, 문화·관광 홍보 활동에 참여할 예정입니다.</p>
+     <img src="./assets/zeka-pohang.jpg" alt="포항시 홍보대사 위촉식에 참석한 제카">
+     <span class="press-room-open">원문 기사 보기 ↗</span>
+    </a>
+   </article>
+   <article class="press-room-card press-room-article-card">
+    <a class="press-room-article-link" href="https://m.fomos.kr/esports/news_view?entry_id=157899&amp;time=1796375103" target="_blank" rel="noopener noreferrer" aria-label="구마유시 관련 포모스 기사 보기">
+     <span class="mono">02 / ARTICLES &amp; COVERAGE · FOMOS</span>
+     <h3>'구마유시' 이민형, "서울 대표 e스포츠 경기장 필요...치열한 경기가 리그 발전"</h3>
+     <p class="press-room-url">m.fomos.kr/esports/news_view…</p>
+     <p class="press-room-description">구마유시가 서울을 대표하는 e스포츠 경기장의 필요성과 치열한 경기가 리그 발전에 기여할 수 있다는 생각을 전했습니다.</p>
+     <img src="./assets/gumayusi-fomos.jpg" alt="e스포츠 행사에서 마이크를 들고 발언하는 구마유시, 사진 제공 FOMOS">
+     <span class="press-room-open">원문 기사 보기 ↗</span>
+    </a>
+   </article>
+  </div>
+ </div>
 </section>
 
 
