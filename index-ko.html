@@ -591,7 +591,15 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
    </div>
    <a href="https://www.youtube.com/live/HnjeCOo0iaM?si=IlsAN-woSNpX0xpc" target="_blank" rel="noopener" style="display:inline-block;padding:11px 16px;background:var(--ink,#171717);color:var(--paper,#f4f1e9);text-decoration:none;font:11px 'DM Mono',monospace;letter-spacing:.07em" data-en="WATCH LIVE ↗" data-ko="라이브 시청하기 ↗">WATCH LIVE ↗</a>
   </article>
- </section>
+   <article style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 18px;background:#fffdfa;border:1px solid var(--line,#d8d3c9)">
+   <div>
+    <div class="mono" style="color:var(--orange,#f15a24);font-size:11px;letter-spacing:.08em">2026년 12월 6일 · 오후 1시 (한국 시간)</div>
+    <h4 style="margin:7px 0 3px;font-size:17px">HLE · 미니 치지직컵</h4>
+    <p style="margin:0;color:var(--muted);font-size:13px">팀 일정</p>
+   </div>
+   <a href="https://m.chzzk.naver.com/04b9076004dfe8cb119835eb28dcc747" target="_blank" rel="noopener" style="display:inline-block;padding:11px 16px;background:var(--ink,#171717);color:var(--paper,#f4f1e9);text-decoration:none;font:11px 'DM Mono',monospace;letter-spacing:.07em">시청하기 ↗</a>
+  </article>
+</section>
 
  <p class="admin-editor-private-note" data-en="Archive editing tools are available to signed-in administrators only." data-ko="아카이브 편집 기능은 관리자 로그인 후 이용할 수 있습니다.">Archive editing tools are available to signed-in administrators only.</p>
  <div id="privateArchiveEditors" class="hidden" aria-hidden="true">
@@ -2349,6 +2357,8 @@ loadAlerts();
  const existingCalendarRows=read(calendarKey);
  // Official team-wide event: LCK Awards broadcast begins at 19:00 KST on December 16.
  if(!existingCalendarRows.some(x=>x.source==="lck-awards-2026-12-16"))existingCalendarRows.push({type:"event",player:"HLE",date:"2026-12-16",timeKst:"19:00",title:"LCK Awards · Broadcast start",titleKo:"LCK 어워즈 · 생중계 시작",source:"lck-awards-2026-12-16"});
+ // Official HLE team schedule: Mini CHZZK Cup at 13:00 KST on December 6, 2026.
+ if(!existingCalendarRows.some(x=>x.source==="mini-chzzk-cup-2026-12-06"))existingCalendarRows.push({type:"event",player:"HLE",date:"2026-12-06",timeKst:"13:00",title:"Mini CHZZK Cup",titleKo:"미니 치지직컵",source:"mini-chzzk-cup-2026-12-06"});
  // Featured schedule entry supplied by the archive owner.
  if(!existingCalendarRows.some(x=>x.source==="featured-gumayusi-stream-2026-11-29"))existingCalendarRows.push({type:"stream",player:"Gumayusi",date:"2026-11-29",title:"Stream · Around 9–10 PM KST",titleKo:"방송 · 오후 9~10시경 (한국 시간)",url:"https://m.chzzk.naver.com/7c802d1b0c9c2872952fe1b8ba4268bd",emoji:PLAYER_PROFILE_EMOJIS.Gumayusi,source:"featured-gumayusi-stream-2026-11-29"});
  const featuredStream=existingCalendarRows.find(x=>x.source==="featured-gumayusi-stream-2026-11-29");if(featuredStream){featuredStream.titleKo="방송 · 오후 9~10시경 (한국 시간)";featuredStream.title="Stream · Around 9–10 PM KST";featuredStream.url="https://m.chzzk.naver.com/7c802d1b0c9c2872952fe1b8ba4268bd";}
