@@ -420,9 +420,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 .colour-vote-section.poll-not-open .colour-swatch,.colour-vote-section.poll-not-open .colour-vote-button,.colour-vote-section.poll-closed .colour-swatch,.colour-vote-section.poll-closed .colour-vote-button{opacity:.48;pointer-events:none}
 .colour-vote-section.poll-not-open .colour-vote-button,.colour-vote-section.poll-closed .colour-vote-button{display:none}
 .colour-vote-section.poll-not-open .colour-swatch{cursor:default}
-.colour-modal-backdrop{position:fixed;inset:0;z-index:10050;background:rgba(18,17,15,.72);display:flex;align-items:center;justify-content:center;padding:18px}
-.colour-modal-backdrop[hidden]{display:none!important}.colour-modal{position:relative;width:min(620px,100%);background:var(--paper);color:var(--ink);padding:clamp(24px,5vw,42px);box-shadow:0 22px 80px #0005}
-.colour-modal-close{position:absolute;right:14px;top:12px;border:1px solid var(--line);background:transparent;padding:7px 10px;cursor:pointer;font:11px 'DM Mono'}
+
 .colour-modal .kicker{margin-bottom:12px}.colour-modal h2{font:700 clamp(38px,7vw,68px)/.88 'Space Grotesk';letter-spacing:-.08em;margin:12px 0 16px}.colour-modal p{font-size:13px;line-height:1.8;color:var(--muted);max-width:490px}.colour-modal p strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 58%,rgba(255,112,67,.28) 58%);padding:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}.colour-modal-highlight{display:flex;flex-direction:column;gap:7px;margin-top:20px;padding:16px 18px;background:var(--ink);border-left:5px solid #ff7043;color:#fff}
 .colour-modal-highlight span{font:11px 'DM Mono';letter-spacing:.12em;color:#ff7043}
 .colour-modal-highlight strong{font-size:15px;line-height:1.5;color:#fff}
@@ -2529,22 +2527,6 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
   }
  }
  updateColourClock();const getColourPhase=()=>pollNow()<POLL_OPENS_AT?'before':pollNow()<POLL_LEADER_REVEAL_AT?'hidden':pollNow()<POLL_CLOSES_AT?'live':'closed';let lastPollPhase=getColourPhase(),lastLeaderRefresh=0;setInterval(()=>{updateColourClock();const phase=getColourPhase(),now=Date.now();if(phase!==lastPollPhase){lastPollPhase=phase;if(window.supabase&&window.supabase.createClient&&typeof supabaseClient!=='undefined')refreshColourPoll();}else if(phase==='live'&&now-lastLeaderRefresh>=30000){lastLeaderRefresh=now;if(window.supabase&&window.supabase.createClient&&typeof supabaseClient!=='undefined')refreshColourPoll();}},1000);
- // The modal markup is placed after this script, so bind after the document is parsed.
- document.addEventListener('DOMContentLoaded',()=>{
-   const inviteModal=document.getElementById('colourInviteModal');
-   if(!inviteModal)return;
-   const closeColourInvite=()=>{inviteModal.hidden=true;};
-   const openColourInvite=()=>{inviteModal.hidden=false;};
-   document.getElementById('colourInviteClose')?.addEventListener('click',closeColourInvite);
-   document.getElementById('colourInviteLater')?.addEventListener('click',closeColourInvite);
-   document.getElementById('colourInviteGo')?.addEventListener('click',()=>{
-     closeColourInvite();
-     document.getElementById('hle-colours')?.scrollIntoView({behavior:'smooth'});
-   });
-   inviteModal.addEventListener('click',e=>{if(e.target===inviteModal)closeColourInvite();});
-   // Show on every fresh website load; closing only dismisses it for this visit.
-   setTimeout(openColourInvite,650);
- });
 
  const COLOUR_NAMES={Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'};
  const colourSafe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2598,15 +2580,5 @@ async function initializeOrangeSkyAdmin(){if(!window.__orangeSkyAdmin)return;try
 </script>
 
 
-<div class="colour-modal-backdrop" id="colourInviteModal" hidden role="dialog" aria-modal="true" aria-labelledby="colourInviteTitle">
- <div class="colour-modal">
-  <button type="button" class="colour-modal-close" id="colourInviteClose" aria-label="Close">✕</button>
-  <div class="kicker" data-en="A FAN-CHOSEN COLOUR PROJECT" data-ko="팬들이 직접 만드는 컬러 프로젝트">A FAN-CHOSEN COLOUR PROJECT</div>
-  <h2 id="colourInviteTitle" data-en="THE COLOURS<br>OF HLE." data-ko="HLE의<br>컬러.">THE COLOURS<br>OF HLE.</h2>
-  <p data-en="What colour feels most like each HLE player? <strong>The Colours of HLE is a community project where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career.</strong> <strong>The winning colour for each player will mark their solo schedules</strong> in the Orange Calendar, while team events stay HLE orange." data-ko="우리 선수들에게 가장 잘 어울리는 색은 어떤 색일까요? <strong>팬 여러분이 기인, 캐니언, 제카, 구마유시, 커리어 선수의 컬러를 직접 골라주는 프로젝트</strong>예요. 선수마다 한 가지 색을 선택해 주세요. <strong>가장 많은 선택을 받은 컬러는 오렌지 캘린더에서 해당 선수의 개인 일정을 표시하는 색</strong>으로 사용되고, 팀 일정은 기존 HLE 오렌지색으로 유지됩니다.">What colour feels most like each HLE player? <strong>The Colours of HLE is a community project where you choose one colour for Kiin, Canyon, Zeka, Gumayusi and Career.</strong> <strong>The winning colour for each player will mark their solo schedules</strong> in the Orange Calendar, while team events stay HLE orange.</p>
-  <div class="colour-modal-highlight"><span data-en="VOTING SCHEDULE" data-ko="투표 일정">VOTING SCHEDULE</span><strong data-en="Opens December 2 · 11:30 PM KST" data-ko="12월 2일 밤 11시 30분 (KST) 시작">Opens December 2 · 11:30 PM KST</strong><b data-en="Open for 72 hours only!" data-ko="단 72시간 동안 진행돼요!">Open for 72 hours only!</b></div>
-  <div class="colour-modal-actions"><button type="button" id="colourInviteGo" data-en="EXPLORE THE PROJECT ↗" data-ko="투표 프로젝트 보기 ↗">EXPLORE THE PROJECT ↗</button><button type="button" class="secondary" id="colourInviteLater" data-en="MAYBE LATER" data-ko="다음에 보기">MAYBE LATER</button></div>
- </div>
-</div>
 
 </body></html>
