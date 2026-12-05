@@ -242,10 +242,10 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 #orange-calendar .orange-cal-day{min-height:100px;padding:8px;background:#fffdfa;transition:background .18s ease}
 #orange-calendar .orange-cal-day.today{background:#fff4ed}
 #orange-calendar .cal-day-number{display:block;font:600 13px 'DM Mono',monospace;margin-bottom:6px}
-#orange-calendar .orange-cal-event.team-stream-event{padding:7px 8px;border:1px solid #a8f5d9;border-left:3px solid #00FFA3;border-radius:7px;background:#eafff6;color:#17634b;font:10px/1.4 'DM Sans',Arial,sans-serif;overflow-wrap:normal}
-#orange-calendar .team-stream-event b{display:block;color:#009b68;font:700 9px 'DM Mono',monospace;letter-spacing:.06em}
+#orange-calendar .orange-cal-event.team-stream-event{padding:7px 8px;border:1px solid #9af2c5;border-left:3px solid #00E676;border-radius:7px;background:#eafff2;color:#126b45;font:10px/1.4 'DM Sans',Arial,sans-serif;overflow-wrap:normal}
+#orange-calendar .team-stream-event b{display:block;color:#00a85a;font:700 9px 'DM Mono',monospace;letter-spacing:.06em}
 #orange-calendar .team-stream-players{display:block;margin-top:4px;font-size:10px;line-height:1.55}
-#orange-calendar .team-stream-event small{display:block;margin-top:5px;color:#28745b;font:600 10px 'DM Mono',monospace}
+#orange-calendar .team-stream-event small{display:block;margin-top:5px;color:#167a4c;font:600 10px 'DM Mono',monospace}
 @media(max-width:600px){
  #orange-calendar .orange-cal-day{min-height:82px;padding:5px 3px}
  #orange-calendar .orange-cal-event.team-stream-event{padding:5px 4px;font-size:8px}
@@ -301,6 +301,9 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
 .colour-result-bar span{display:block;height:100%;transition:width .2s}
 .colour-poll-note{margin-top:15px;color:var(--muted);font:10px/1.6 'DM Sans',Arial,sans-serif}
 #orange-calendar .orange-cal-event.player-event{border-left:3px solid var(--player-event-color,#ed6b32);background:color-mix(in srgb,var(--player-event-color,#ed6b32) 9%,white);color:var(--ink)}
+#orange-calendar .orange-cal-event.player-birthday{border-left:3px solid var(--player-event-color);background:color-mix(in srgb,var(--player-event-color) 15%,white);color:var(--ink)}
+#orange-calendar .orange-cal-event.hle-event{border-left:3px solid #ed6b32;background:#fff3eb;color:var(--ink)}
+#orange-calendar .orange-cal-event.hle-event b{color:#d95b27}
 #orange-calendar .orange-cal-event.player-event b{color:var(--player-event-color,#d95b27)}
 @media(max-width:700px){.colour-vote-grid{grid-template-columns:1fr}.colour-player-card{padding:15px}.colour-swatch-name{font-size:8px}}
 
@@ -574,7 +577,7 @@ footer{padding:30px 5vw;background:var(--ink);color:#aaa79d;display:flex;justify
  <div class="section-top"><div><div class="kicker" data-en="The 2027 roster · dates to celebrate" data-ko="2027 선수단 · 함께 기념할 날짜">The 2027 roster · dates to celebrate</div><h2 data-en="ORANGE<br>CALENDAR." data-ko="오렌지<br>캘린더.">ORANGE<br>CALENDAR.</h2></div><p class="section-note" data-en="A calendar of birthdays and streams for the 2027 KCZGC roster." data-ko="2027 KCZGC 선수단의 생일과 방송 일정을 모아둔 캘린더입니다.">A calendar of birthdays and streams for the 2027 KCZGC roster.</p></div>
  <div class="orange-month-view">
   <div class="orange-month-toolbar"><button type="button" id="orangeCalPrev" aria-label="Previous month">←</button><h3 id="orangeCalMonth">November 2026</h3><button type="button" id="orangeCalNext" aria-label="Next month">→</button></div>
-  <div class="orange-cal-legend"><span><i class="birthday-dot"></i> <span data-en="Birthdays" data-ko="생일">Birthdays</span></span><span><i class="stream-dot"></i> <span data-en="Streams" data-ko="방송">Streams</span></span></div>
+  <div class="orange-cal-legend"><span><i class="stream-dot"></i> <span data-en="Streams" data-ko="방송">Streams</span></span></div>
   <div class="orange-calendar-grid" id="orangeCalendarGrid"></div>
  </div>
  <section class="see-where-to-watch" id="see-where-to-watch" aria-labelledby="seeWhereHeading" style="margin:28px 0 30px;padding:24px;border:1px solid var(--line,#d8d3c9);background:var(--paper,#f4f1e9)">
@@ -2428,8 +2431,8 @@ loadAlerts();
    const streams=valid?rows.filter(x=>x.type==='stream'&&x.date===date):[];
    const isToday=valid&&today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===n;
    const streamSummary=streams.length?`<span class="orange-cal-event stream team-stream-event"><b>▶ ${ko?'팀 방송':'TEAM STREAM'}</b><span class="team-stream-players">${streams.map(x=>`${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}`).join(' · ')}</span><small>${safe(formatVisitorStreamTime(streams[0].date,streams[0].timeKst,streams[0].endTimeKst))}</small></span>`:'';
-   const eventCards=events.map(x=>{const playerColour=FINAL_PLAYER_COLOURS[x.player];const colourHex=({blush:"#F4B6C2",rose:"#D96C8B",raspberry:"#B83262",crimson:"#C62845",burgundy:"#722F45",butter:"#F5E6A8",lemon:"#E8D94A",mint:"#A8DCC5",sage:"#829B78",emerald:"#16845B",teal:"#4E9B98",sky:"#87CEEB",periwinkle:"#929FE0",cobalt:"#2855B5",navy:"#243653",lilac:"#C8A2D8",lavender:"#9A83C8",plum:"#7957A8",mocha:"#96745D",charcoal:"#454545"})[playerColour]||"#888888";return `<span class="orange-cal-event player-event" style="--player-event-color:${colourHex}"><b>🗓 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}</b><small>${safe(ko?(x.titleKo||x.title):x.title)}${x.timeKst?` · ${safe(formatVisitorStreamTime(x.date,x.timeKst,x.endTimeKst))}`:""}</small></span>`;}).join('');
-   out+=`<div class="orange-cal-day ${valid?'':'muted'} ${isToday?'today':''}">${valid?`<span class="cal-day-number">${n}</span>`:''}${streamSummary}${eventCards}${ev.map(x=>`<span class="orange-cal-event birthday">🎂 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}${x.title?' · '+safe(ko?(x.title==='Birthday'?'생일':x.title):x.title):''}</span>`).join('')}</div>`;
+   const eventCards=events.map(x=>{const playerColour=FINAL_PLAYER_COLOURS[x.player];const colourHex=({blush:"#F4B6C2",rose:"#D96C8B",raspberry:"#B83262",crimson:"#C62845",burgundy:"#722F45",butter:"#F5E6A8",lemon:"#E8D94A",mint:"#A8DCC5",sage:"#829B78",emerald:"#16845B",teal:"#4E9B98",sky:"#87CEEB",periwinkle:"#929FE0",cobalt:"#2855B5",navy:"#243653",lilac:"#C8A2D8",lavender:"#9A83C8",plum:"#7957A8",mocha:"#96745D",charcoal:"#454545"})[playerColour]||"#ed6b32";const playerEvent=!!playerColour;return `<span class="orange-cal-event ${playerEvent?'player-event':'hle-event'}" style="--player-event-color:${colourHex}"><b>🗓 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player||'HLE')}</b><small>${safe(ko?(x.titleKo||x.title):x.title)}${x.timeKst?` · ${safe(formatVisitorStreamTime(x.date,x.timeKst,x.endTimeKst))}`:""}</small></span>`;}).join('');
+   out+=`<div class="orange-cal-day ${valid?'':'muted'} ${isToday?'today':''}">${valid?`<span class="cal-day-number">${n}</span>`:''}${streamSummary}${eventCards}${ev.map(x=>{const birthdayHex=({blush:"#F4B6C2",rose:"#D96C8B",raspberry:"#B83262",crimson:"#C62845",burgundy:"#722F45",butter:"#F5E6A8",lemon:"#E8D94A",mint:"#A8DCC5",sage:"#829B78",emerald:"#16845B",teal:"#4E9B98",sky:"#87CEEB",periwinkle:"#929FE0",cobalt:"#2855B5",navy:"#243653",lilac:"#C8A2D8",lavender:"#9A83C8",plum:"#7957A8",mocha:"#96745D",charcoal:"#454545"})[FINAL_PLAYER_COLOURS[x.player]]||'#ed6b32';return `<span class="orange-cal-event birthday player-birthday" style="--player-event-color:${birthdayHex}">🎂 ${x.emoji||PLAYER_PROFILE_EMOJIS[x.player]||''} ${safe(ko?({Kiin:'기인',Canyon:'캐니언',Zeka:'제카',Gumayusi:'구마유시',Career:'커리어'}[x.player]||x.player):x.player)}${x.title?' · '+safe(ko?(x.title==='Birthday'?'생일':x.title):x.title):''}</span>`;}).join('')}</div>`;
   }
   grid.innerHTML=out;
  }
